@@ -7,6 +7,10 @@ require_once 'admin/config.php';
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Uji Kesiapsiagaan Mitigasi Bencana &amp; E-Sertifikat - SafeSiaga</title>
+  <!-- Favicon (SafeSiaga Shield Logo Mark) -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
   
   <!-- Google Fonts & Material Symbols -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
