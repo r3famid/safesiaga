@@ -16,10 +16,8 @@ jobs:
           host: velostern.idserverhost.com
           username: safesiag
           key: ${{ secrets.HOSTNIC_SSH_KEY }}
-          port: 22
+          port: 2216
           script: |
             cd /home/safesiag/safesiaga
             git pull --ff-only origin main
-            rm -rf /home/safesiag/public_html/*
-            cp -a /home/safesiag/safesiaga/. /home/safesiag/public_html/
-            echo "SafeSiaga deployment selesai."
+            /home/safesiag/deploy-safesiaga.sh
