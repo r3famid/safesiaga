@@ -342,19 +342,19 @@ if ($conn && !$conn->connect_error) {
   <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-slate-950/80 via-slate-950/30 to-transparent"></div>
 
   <!-- TOP BAR: Architectural Brand & Action HUD -->
-  <header class="absolute top-0 inset-x-0 z-40 flex items-center justify-between px-6 sm:px-10 py-5 pointer-events-auto">
+  <header class="absolute top-0 inset-x-0 z-40 flex items-center justify-between px-3.5 sm:px-10 py-3 sm:py-5 pointer-events-auto">
     <!-- Brand Logo SafeSiaga -->
     <div class="flex items-center">
       <a href="#home" class="flex items-center transition-opacity hover:opacity-90">
-        <img src="assets/logosafesiaga_white.png" alt="SafeSiaga Logo" class="h-10 sm:h-12 md:h-14 w-auto object-contain drop-shadow-lg" onerror="this.src='assets/logosafesiaga.png'">
+        <img src="assets/logosafesiaga_white.png" alt="SafeSiaga Logo" class="h-8 sm:h-10 md:h-12 w-auto object-contain drop-shadow-md" onerror="this.src='assets/logosafesiaga.png'">
       </a>
     </div>
 
     <!-- Quick Skip Action (Sleek Ghost Button) -->
-    <div class="flex items-center gap-3">
-      <button id="btn-quick-skip" type="button" class="group flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button id="btn-quick-skip" type="button" class="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
         <span>Masuk ke Dashboard</span>
-        <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+        <span class="material-symbols-outlined text-xs sm:text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
       </button>
     </div>
   </header>
@@ -409,39 +409,42 @@ if ($conn && !$conn->connect_error) {
       </button>
     </div></aside>
 
-  <!-- BOTTOM-LEFT: Editorial Narrative Block (Leaves the mountain summit completely unobstructed!) -->
-  <div id="splash-top-brand" class="absolute bottom-8 left-6 sm:left-10 md:left-12 max-w-lg z-30 pointer-events-auto transition-all duration-700">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-headline-lg leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
-      Anatomi Gunung Api
-    </h1>
-    <p class="text-xs sm:text-sm text-slate-200 font-normal leading-relaxed mt-2 max-w-md drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
-      Eksplorasi struktur geologi lereng, sistem uap fumarol, dan dinamika magma aktif Indonesia untuk kesiapsiagaan mitigasi dini.
-    </p>
-  </div>
-
-  <!-- BOTTOM-CENTER: ONE Unified, Ultra-Refined Scroll Indicator (No redundant stacked buttons!) -->
-  <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-30 pointer-events-auto flex flex-col items-center">
-    <!-- Loading State -->
-    <div id="splash-loading-box" class="w-60 flex flex-col items-center transition-opacity duration-500">
-      <div class="flex items-center justify-between w-full text-[11px] font-mono text-slate-300 mb-2">
-        <span id="splash-loading-text" class="flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping"></span>
-          Memuat simulasi 3D...
-        </span>
-        <span id="splash-loading-pct" class="text-orange-400 font-bold">0%</span>
-      </div>
-      <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden">
-        <div id="splash-progress-bar" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%"></div>
-      </div>
+  <!-- BOTTOM SECTION: Responsive Flow on Mobile, Editorial HUD on Desktop -->
+  <div class="absolute inset-x-3.5 bottom-3.5 sm:inset-x-0 sm:bottom-0 sm:contents z-30 pointer-events-none flex flex-col items-start gap-2.5 sm:block">
+    <!-- Title & Narrative Block -->
+    <div id="splash-top-brand" class="pointer-events-auto max-w-xs sm:max-w-md md:max-w-lg transition-all duration-700 sm:absolute sm:bottom-8 sm:left-8 md:left-12">
+      <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-headline-lg leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+        Anatomi Gunung Api
+      </h1>
+      <p class="text-[11px] sm:text-sm text-slate-200 font-normal leading-relaxed mt-1 sm:mt-2 line-clamp-2 sm:line-clamp-none drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+        Eksplorasi struktur geologi lereng, sistem uap fumarol, dan dinamika magma aktif Indonesia untuk kesiapsiagaan mitigasi dini.
+      </p>
     </div>
 
-    <!-- Minimalist Scroll Cue (Clickable or Scrollable, matched with top dashboard button) -->
-    <button id="splash-scroll-hint" type="button" class="hidden opacity-0 group flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg">
-      <span>Gulir untuk Mendaki</span>
-      <span class="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">arrow_downward</span>
-    </button>
+    <!-- Center Scroll Indicator & Loading HUD -->
+    <div class="pointer-events-auto w-full sm:w-auto flex flex-col items-center sm:absolute sm:bottom-7 sm:left-1/2 sm:-translate-x-1/2">
+      <!-- Loading State -->
+      <div id="splash-loading-box" class="w-48 sm:w-60 flex flex-col items-center transition-opacity duration-500">
+        <div class="flex items-center justify-between w-full text-[10px] sm:text-[11px] font-mono text-slate-300 mb-1.5 sm:mb-2">
+          <span id="splash-loading-text" class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping"></span>
+            Memuat simulasi 3D...
+          </span>
+          <span id="splash-loading-pct" class="text-orange-400 font-bold">0%</span>
+        </div>
+        <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="splash-progress-bar" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
 
-<!-- Hidden dummy container for JS reference compatibility -->
+      <!-- Minimalist Scroll Cue (Clickable or Scrollable) -->
+      <button id="splash-scroll-hint" type="button" class="hidden opacity-0 group flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
+        <span>Gulir untuk Mendaki</span>
+        <span class="material-symbols-outlined text-xs sm:text-sm group-hover:translate-y-0.5 transition-transform">arrow_downward</span>
+      </button>
+    </div>
+
+    <!-- Hidden dummy container for JS reference compatibility -->
     <div id="splash-action-box" class="hidden">
       <button id="btn-start-exploration" type="button" class="hidden"></button>
     </div>
@@ -489,7 +492,7 @@ if ($conn && !$conn->connect_error) {
   </div>
 
   <!-- Educational Crater Panel (National Geographic / Geological Field Dossier) -->
-  <aside id="crater-edu-panel" class="absolute bottom-5 left-4 right-4 md:left-auto md:right-8 md:bottom-8 md:w-[490px] bg-slate-950/95 border border-slate-800 rounded-2xl p-5 md:p-6 text-white shadow-2xl backdrop-blur-md transition-all duration-700 opacity-0 translate-y-6 pointer-events-none z-40">
+  <aside id="crater-edu-panel" class="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-auto sm:right-8 sm:w-[460px] md:w-[490px] max-h-[82vh] overflow-y-auto bg-slate-950/95 border border-slate-800 rounded-2xl p-4 sm:p-6 text-white shadow-2xl backdrop-blur-md transition-all duration-700 opacity-0 translate-y-6 pointer-events-none z-40">
     <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3.5">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
@@ -501,7 +504,7 @@ if ($conn && !$conn->connect_error) {
       <span>Karakteristik &amp; Bahaya Vulkanik</span>
     </h2>
     <!-- Tab Navigation -->
-    <div class="grid grid-cols-6 gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 mb-4">
+    <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800 mb-3 sm:mb-4">
       <button type="button" data-tab="kawah" class="edu-tab-btn active px-1 py-1.5 rounded-lg text-center font-medium text-[10px] md:text-xs transition-all flex flex-col items-center gap-0.5 bg-orange-600 text-white shadow-sm">
         <span class="material-symbols-outlined text-sm">volcano</span>
         <span class="truncate w-full text-[10px]">Kawah</span>

@@ -136,9 +136,16 @@ class SafeSiagaScrollExploration {
         this.scene.add(this.volcanoGroup);
     }
 
+    getEffectiveFov() {
+        const aspect = window.innerWidth / window.innerHeight;
+        if (aspect < 0.65) return 48; // Phone portrait (e.g. 339x689)
+        if (aspect < 0.95) return 38; // Tablet portrait
+        return 30; // Desktop widescreen
+    }
+
     setupCamera() {
         const aspect = window.innerWidth / window.innerHeight;
-        this.camera = new THREE.PerspectiveCamera(30, aspect, 0.08, 160);
+        this.camera = new THREE.PerspectiveCamera(this.getEffectiveFov(), aspect, 0.08, 160);
         this.camera.position.copy(this.currentCamPos);
         this.camera.lookAt(this.currentLookAt);
     }
@@ -493,6 +500,7 @@ class SafeSiagaScrollExploration {
         window.addEventListener('resize', () => {
             if (this.camera && this.renderer) {
                 this.camera.aspect = window.innerWidth / window.innerHeight;
+                this.camera.fov = this.getEffectiveFov();
                 this.camera.updateProjectionMatrix();
                 this.renderer.setSize(window.innerWidth, window.innerHeight);
                 this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
