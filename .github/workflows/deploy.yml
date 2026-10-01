@@ -1,0 +1,25 @@
+name: Deploy SafeSiaga
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Hostnic
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: velostern.idserverhost.com
+          username: safesiag
+          key: ${{ secrets.HOSTNIC_SSH_KEY }}
+          port: 22
+          script: |
+            cd /home/safesiag/safesiaga
+            git pull --ff-only origin main
+            rm -rf /home/safesiag/public_html/*
+            cp -a /home/safesiag/safesiaga/. /home/safesiag/public_html/
+            echo "SafeSiaga deployment selesai."
