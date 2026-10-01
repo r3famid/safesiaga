@@ -3277,3 +3277,4 @@ document.addEventListener('DOMContentLoaded', () => {
 <script type="module" src="assets/js/splash-3d.js"></script>
 </body>
 </html>
+<!-- deploy-test-2026 -->
