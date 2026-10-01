@@ -19,9 +19,9 @@ if (isset($conn)) {
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Admin Dashboard SafeSiaga - Tata Kelola Konten Edukasi Bencana</title>
 <!-- Favicon (SafeSiaga Shield Logo Mark) -->
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png?v=2">
+<link rel="shortcut icon" href="../favicon.ico?v=2" type="image/x-icon">
+<link rel="apple-touch-icon" href="../assets/favicon.png?v=2">
 <!-- Material Symbols Outlined -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 <!-- Google Fonts: Plus Jakarta Sans & Inter -->
