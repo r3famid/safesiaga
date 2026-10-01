@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.bak*
+*_backup.php
+
+# Temporary files
+scratch/
+
+# Local test files
+client_logs.txt
+
+# Runtime cache
+uploads/*_cache.json
+uploads/*_sync_meta.json

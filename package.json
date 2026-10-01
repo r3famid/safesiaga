@@ -1,0 +1,16 @@
+{
+  "name": "safesiaga",
+  "version": "1.0.0",
+  "description": "",
+  "main": "extract_script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer": "^25.11.0"
+  }
+}

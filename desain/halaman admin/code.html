@@ -1,0 +1,1111 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Admin Dashboard SafeSiaga - Tata Kelola Konten Edukasi Bencana</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "on-background": "#131b2e",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#00201d",
+            "on-surface": "#131b2e",
+            "tertiary-fixed": "#ffdcc3",
+            "surface-bright": "#faf8ff",
+            "on-primary-container": "#fefcff",
+            "on-secondary-container": "#006f66",
+            "on-surface-variant": "#424754",
+            "secondary-container": "#86f2e4",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#d2d9f4",
+            "on-primary-fixed-variant": "#004395",
+            "outline-variant": "#c2c6d6",
+            "surface-variant": "#dae2fd",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-tertiary-fixed": "#2f1500",
+            "on-tertiary-container": "#fffbff",
+            "inverse-on-surface": "#eef0ff",
+            "primary": "#0058be",
+            "on-primary-fixed": "#001a42",
+            "secondary-fixed": "#89f5e7",
+            "surface-container-lowest": "#ffffff",
+            "background": "#faf8ff",
+            "primary-fixed": "#d8e2ff",
+            "primary-fixed-dim": "#adc6ff",
+            "secondary": "#006a61",
+            "surface": "#faf8ff",
+            "surface-container-low": "#f2f3ff",
+            "surface-container-highest": "#dae2fd",
+            "surface-tint": "#005ac2",
+            "surface-container-high": "#e2e7ff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#adc6ff",
+            "tertiary": "#8d4b00",
+            "tertiary-container": "#b15f00",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#6bd8cb",
+            "outline": "#727785",
+            "inverse-surface": "#283044",
+            "primary-container": "#2170e4",
+            "surface-container": "#eaedff",
+            "on-secondary-fixed-variant": "#005049"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "margin-desktop": "4rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "gutter-desktop": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-badge": ["Plus Jakarta Sans"],
+            "label-stat": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-btn": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-hero-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-badge": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "label-stat": ["32px", { "lineHeight": "36px", "fontWeight": "800" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["38px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-btn": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Smooth custom scrollbar for dashboard tables */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f2f3ff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c2c6d6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #727785;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SIDEBAR NAVIGATION -->
+<aside class="w-72 bg-surface-container-low border-r border-outline-variant/30 flex flex-col justify-between shrink-0 fixed inset-y-0 left-0 z-30 transition-all duration-300">
+<!-- Brand Logo Header -->
+<div class="p-space-lg border-b border-outline-variant/20">
+<a class="block focus:outline-none" href="#">
+<img alt="Logo SafeSiaga Portal Resmi" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5j8vqZKkeMmptfdrrvIFleIXcUzYS2d09mSHsTc40TqTisoajV8MYSKnjoLI2KhC8GJQ4MmXj5WnNZfwC3Jc6EEXj4yZukw0kDW_bVi0Z44RUNGidIYP03Ps_enBnLgj-mJc96ONQjmOcXlf1Vz7H5QeuUIVRRL4werSv9M99f2Dm8raQTUGQhOCxKhh_3rOXxgOffFEGarGuGjcvvQVpz1ntUzPPsEt4rA7N27axLUCg5aDQ8af-bqhPqpx_qmoWZQ">
+</a>
+<div class="mt-space-sm flex items-center justify-between">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-secondary font-bold bg-secondary-fixed/50 px-2 py-0.5 rounded">
+          Admin Portal v2.4
+        </span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping inline-block"></span>
+          Online
+        </span>
+</div>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex-1 px-space-md py-space-lg space-y-1.5 overflow-y-auto">
+<div class="px-space-sm pb-2 font-label-badge text-label-badge uppercase text-outline tracking-wider">
+        Modul Utama (CRUD)
+      </div>
+<!-- Menu 1: Saran Masuk (Set default active to reflect reference) -->
+<button class="nav-item w-full flex items-center justify-between px-space-md py-space-sm rounded-lg font-label-btn text-label-btn transition-all duration-200 bg-primary text-on-primary shadow-sm shadow-primary/20" id="nav-saran" onclick="switchTab('saran')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined fill-icon text-lg">inbox</span>
+<span>Kelola Saran Masuk</span>
+</div>
+<span class="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full font-bold">14 Baru</span>
+</button>
+<!-- Menu 2: Kelola Bencana -->
+<button class="nav-item w-full flex items-center justify-between px-space-md py-space-sm rounded-lg font-label-btn text-label-btn text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all duration-200" id="nav-bencana" onclick="switchTab('bencana')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg">warning</span>
+<span>Kelola Bencana</span>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+</button>
+<!-- Menu 3: Kelola Banner Utama -->
+<button class="nav-item w-full flex items-center justify-between px-space-md py-space-sm rounded-lg font-label-btn text-label-btn text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all duration-200" id="nav-banner" onclick="switchTab('banner')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg">view_carousel</span>
+<span>Kelola Banner Utama</span>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+</button>
+<!-- Menu 4: Kelola Suara Kemanusiaan -->
+<button class="nav-item w-full flex items-center justify-between px-space-md py-space-sm rounded-lg font-label-btn text-label-btn text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all duration-200" id="nav-suara" onclick="switchTab('suara')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-lg">format_quote</span>
+<span>Suara Kemanusiaan</span>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+</button>
+<div class="pt-space-md px-space-sm pb-1 font-label-badge text-label-badge uppercase text-outline tracking-wider">
+        Sistem &amp; Navigasi
+      </div>
+<!-- Kembali ke web utama -->
+<a class="w-full flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-btn text-label-btn text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" href="https://safesiaga.id" target="_blank">
+<span class="material-symbols-outlined text-lg">public</span>
+<span>Kembali ke Website Utama</span>
+</a>
+<a class="w-full flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-btn text-label-btn text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors" href="#logs">
+<span class="material-symbols-outlined text-lg">history</span>
+<span>Audit Log Mitigasi</span>
+</a>
+</nav>
+<!-- Admin Profile Footer Widget -->
+<div class="p-space-md border-t border-outline-variant/20 bg-surface-container/50">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary font-bold flex items-center justify-center shrink-0 border border-primary/20">
+          AS
+        </div>
+<div class="flex-1 min-w-0">
+<p class="font-headline-sm text-xs font-bold text-on-surface truncate">Administrator Siaga</p>
+<p class="font-body-sm text-body-sm text-outline truncate">admin@safesiaga.id</p>
+</div>
+<button class="text-on-surface-variant hover:text-error p-1.5 rounded-lg hover:bg-error-container/40 transition-colors" title="Keluar Akun">
+<span class="material-symbols-outlined text-xl">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT WRAPPER -->
+<div class="pl-72 flex-1 flex flex-col min-h-screen bg-background">
+<!-- TOPBAR -->
+<header class="h-20 bg-surface-container-lowest/80 backdrop-blur-md border-b border-outline-variant/20 px-space-xl flex items-center justify-between sticky top-0 z-20 shadow-sm">
+<div class="flex items-center gap-space-md">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface" id="page-heading">Kelola Saran Masuk</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="page-subheading">Tinjau, moderasi masukan publik, dan hapus pengiriman aspirasi mitigasi.</p>
+</div>
+</div>
+<!-- Quick Action Badges & Live Status -->
+<div class="flex items-center gap-space-md">
+<!-- Live Database Badge -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-fixed/40 border border-secondary/20 text-on-secondary-fixed text-xs font-semibold">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span>DB SafeSiaga: Terhubung (MySQL Live)</span>
+</div>
+<!-- Quick Emergency Alert Toggle Indicator -->
+<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary-fixed/40 border border-tertiary/20 text-on-tertiary-fixed text-xs font-semibold">
+<span class="material-symbols-outlined text-sm text-tertiary">notification_important</span>
+<span>Status Siaga: Level 2 Waspada</span>
+</div>
+<!-- Notification Bell -->
+<button class="relative p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+</div>
+</header>
+<!-- CONTENT BODY -->
+<main class="p-space-xl flex-1 max-w-7xl w-full mx-auto space-y-space-lg">
+<!-- ================= SECTION 1: KELOLA SARAN MASUK (DEFAULT TAB) ================= -->
+<section class="tab-content space-y-space-lg block" id="tab-saran">
+<!-- Overview Reference Card & Quick Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+<div class="p-space-md bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">mark_email_unread</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-outline">Total Saran</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">32</h3>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl">task_alt</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-outline">Sudah Divalidasi</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">18</h3>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl">contact_support</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-outline">Perlu Respons</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">14</h3>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl">delete_sweep</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-outline">Dibersihkan (Bulan ini)</p>
+<h3 class="font-headline-md text-headline-md text-on-surface">8</h3>
+</div>
+</div>
+</div>
+<!-- Modernized Table Card - Direct Upgrade of Reference https://lh3.googleusercontent.com/aida-public/AB6AXuD-lFknIaYo-h8_1TqXvAxoqAtTuDB5EO9INjj8WgtFK304RL-ZSt7jkQQ8lU9NtvpvT8xqOWvsB5Vlu7FCjhnonozeU4LU8OoTskGBGbdqWr8DJzuxGlnVb92bQcRI6t-I61aHeaupmb7ZKv-G_BxOxGBCrXxM-uI99AOSH6-NajfxSUVcIqf3hTTLElgzOZLXSQWzBcpAtrPJEPEOz7GxRanyNbjCKi3QHKVF2iUHxvwlweDyi2KN27WdpG5TZjRggw -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
+<!-- Table Toolbar -->
+<div class="p-space-md border-b border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-low/50">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">feedback</span>
+                Daftar Saran Masuk SafeSiaga
+              </span>
+<span class="text-xs px-2 py-0.5 rounded bg-primary-fixed text-primary font-bold">Sinkronisasi Otomatis</span>
+</div>
+<!-- Search & Actions -->
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="pl-9 pr-3 py-1.5 text-sm rounded-lg border border-outline-variant/40 bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none w-64" placeholder="Cari nama, email, pesan..." type="text">
+</div>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/40 text-sm font-semibold hover:bg-surface-container flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-base">filter_list</span> Filter
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary text-sm font-semibold hover:opacity-90 flex items-center gap-1 shadow-sm" onclick="exportCSV()">
+<span class="material-symbols-outlined text-base">download</span> Unduh Data
+              </button>
+</div>
+</div>
+<!-- The Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="table-saran">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-high/40 text-on-surface font-headline-sm text-xs uppercase tracking-wider">
+<th class="py-3.5 px-4 font-bold text-center w-14">No</th>
+<th class="py-3.5 px-4 font-bold">Nama Lengkap</th>
+<th class="py-3.5 px-4 font-bold">Email</th>
+<th class="py-3.5 px-4 font-bold w-2/5">Isi Pesan Masukan</th>
+<th class="py-3.5 px-4 font-bold whitespace-nowrap">Tanggal Masuk</th>
+<th class="py-3.5 px-4 font-bold text-center w-28">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-sm text-body-sm text-on-surface-variant">
+<!-- Row 1 (Reference: obi@gmail.com) -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-4 px-4 text-center font-bold text-on-surface">1</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">O</span>
+                      Obi Pratama
+                    </div>
+</td>
+<td class="py-4 px-4 font-mono text-xs text-primary font-medium">obi@gmail.com</td>
+<td class="py-4 px-4">
+<p class="line-clamp-2 text-on-surface">
+                      Tolong tambahkan checklist tas siaga bencana yang bisa dicentang langsung secara interaktif di halaman panduan gempa bumi.
+                    </p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-xs text-outline font-mono">14 Feb 2025, 09:21</span>
+</td>
+<td class="py-4 px-4 text-center">
+<button class="p-2 rounded-lg bg-error-container/60 hover:bg-error hover:text-on-error text-error transition-all duration-150 inline-flex items-center justify-center shadow-sm" onclick="confirmDelete(1, 'Obi Pratama')" title="Hapus Saran">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Reference: yuma@gmail.com) -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-4 px-4 text-center font-bold text-on-surface">2</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-bold text-xs">Y</span>
+                      Yuma Danendra
+                    </div>
+</td>
+<td class="py-4 px-4 font-mono text-xs text-primary font-medium">yuma@gmail.com</td>
+<td class="py-4 px-4">
+<p class="line-clamp-2 text-on-surface">
+                      Informasi sirine tsunami di pesisir Selatan Jawa sangat edukatif. Mohon cantumkan juga frekuensi radio darurat RRI / BPBD setempat.
+                    </p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-xs text-outline font-mono">13 Feb 2025, 14:15</span>
+</td>
+<td class="py-4 px-4 text-center">
+<button class="p-2 rounded-lg bg-error-container/60 hover:bg-error hover:text-on-error text-error transition-all duration-150 inline-flex items-center justify-center shadow-sm" onclick="confirmDelete(2, 'Yuma Danendra')" title="Hapus Saran">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Reference: dona@gmail.com) -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-4 px-4 text-center font-bold text-on-surface">3</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center font-bold text-xs">D</span>
+                      Dona Kusuma
+                    </div>
+</td>
+<td class="py-4 px-4 font-mono text-xs text-primary font-medium">dona@gmail.com</td>
+<td class="py-4 px-4">
+<p class="line-clamp-2 text-on-surface">
+                      Apakah materi simulasi mandiri kebakaran pemukiman bisa diunduh dalam bentuk poster cetak ukuran A3 untuk dipajang di balai RT?
+                    </p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-xs text-outline font-mono">12 Feb 2025, 18:40</span>
+</td>
+<td class="py-4 px-4 text-center">
+<button class="p-2 rounded-lg bg-error-container/60 hover:bg-error hover:text-on-error text-error transition-all duration-150 inline-flex items-center justify-center shadow-sm" onclick="confirmDelete(3, 'Dona Kusuma')" title="Hapus Saran">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-4 px-4 text-center font-bold text-on-surface">4</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">B</span>
+                      Bambang Suryo
+                    </div>
+</td>
+<td class="py-4 px-4 font-mono text-xs text-primary font-medium">bambang.suryo@relawan.org</td>
+<td class="py-4 px-4">
+<p class="line-clamp-2 text-on-surface">
+                      Kami dari Forum Relawan Merapi mengusulkan penambahan peta jalur evakuasi terbaru lereng Merapi sektor Sleman.
+                    </p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-xs text-outline font-mono">11 Feb 2025, 11:02</span>
+</td>
+<td class="py-4 px-4 text-center">
+<button class="p-2 rounded-lg bg-error-container/60 hover:bg-error hover:text-on-error text-error transition-all duration-150 inline-flex items-center justify-center shadow-sm" onclick="confirmDelete(4, 'Bambang Suryo')" title="Hapus Saran">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-4 px-4 text-center font-bold text-on-surface">5</td>
+<td class="py-4 px-4">
+<div class="font-semibold text-on-surface flex items-center gap-2">
+<span class="w-7 h-7 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-bold text-xs">A</span>
+                      Anisa Wulandari
+                    </div>
+</td>
+<td class="py-4 px-4 font-mono text-xs text-primary font-medium">anisa.wulan@kemenkes.go.id</td>
+<td class="py-4 px-4">
+<p class="line-clamp-2 text-on-surface">
+                      Pemberitahuan P3K darurat luka bakar sudah sangat akurat. Disarankan menambahkan nomor call center PSC 119 di tiap modul.
+                    </p>
+</td>
+<td class="py-4 px-4 whitespace-nowrap">
+<span class="text-xs text-outline font-mono">10 Feb 2025, 08:33</span>
+</td>
+<td class="py-4 px-4 text-center">
+<button class="p-2 rounded-lg bg-error-container/60 hover:bg-error hover:text-on-error text-error transition-all duration-150 inline-flex items-center justify-center shadow-sm" onclick="confirmDelete(5, 'Anisa Wulandari')" title="Hapus Saran">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Bar -->
+<div class="p-space-md border-t border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-lowest">
+<p class="font-body-sm text-body-sm text-outline">
+              Menampilkan <span class="font-bold text-on-surface">1 - 5</span> dari <span class="font-bold text-on-surface">32</span> aspirasi publik
+            </p>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1.5 rounded-lg border border-outline-variant/30 text-xs font-semibold text-outline hover:bg-surface-container disabled:opacity-50" disabled="">
+                Sebelumnya
+              </button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container border border-outline-variant/30 text-xs font-bold text-on-surface">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container border border-outline-variant/30 text-xs font-bold text-on-surface">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container border border-outline-variant/30 text-xs font-bold text-on-surface">7</button>
+<button class="px-2.5 py-1.5 rounded-lg border border-outline-variant/30 text-xs font-semibold text-on-surface hover:bg-surface-container">
+                Berikutnya
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= SECTION 2: KELOLA BENCANA (CRUD) ================= -->
+<section class="tab-content space-y-space-lg hidden" id="tab-bencana">
+<!-- Top Action Bar -->
+<div class="flex flex-col sm:flex-row justify-between sm:items-center gap-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Katalog Edukasi Ciri &amp; Mitigasi Bencana</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kelola materi identifikasi awal, foto visual bencana, dan pedoman mitigasi 3-tahap.</p>
+</div>
+<button class="px-space-md py-space-sm rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-label-btn text-label-btn flex items-center gap-2 shadow-sm transition-transform active:scale-95" onclick="openBencanaModal()">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+<span>Tambah Data Bencana Baru</span>
+</button>
+</div>
+<!-- Bencana Grid Bento Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Card Gempa Bumi -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
+<div class="relative h-44 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A vivid and realistic high-angle photograph showing post-earthquake structural preparedness and seismic building monitoring equipment with a soft blue morning glow. The composition features clean urban geometry and disaster mitigation devices set against a crisp sky. Soft ambient light illuminates the scene with deep navy and azure hues consistent with emergency response aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWI6lGkmvAqX4nXyAsTGPmnNzZMfRbk83no6rF3jsyReVyxCmnCo6sKjr2GmMzPgnerPsA6kxnF1nvHsYRlXmjgegNJz1dc8W-bmRc5J7fqPrlVj7TMsHnUicayHlfye7itXS86Tos2fACSxMWoXaG1YwmkUnJcEfljOMCoM1j8A4ZOLI-YXqio2i2l6QEohB_nHTV2Z4g07WK8EL9pNQwmVLfcHtMiYQ0ZUoGxllxudwJ5XC235w1">
+<span class="absolute top-3 left-3 bg-primary text-on-primary text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
+                Tektonik &amp; Vulkanik
+              </span>
+<span class="absolute bottom-3 right-3 bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface text-xs font-medium px-2 py-0.5 rounded">
+                ID: DIS-01
+              </span>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Gempa Bumi (Earthquake)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Getaran tiba-tiba pada permukaan bumi akibat pelepasan energi mendadak dari dalam litosfer.
+                </p>
+<div class="mt-3 pt-3 border-t border-outline-variant/20 space-y-1">
+<p class="font-label-badge text-label-badge text-outline uppercase">Ciri-ciri Utama Terdaftar:</p>
+<ul class="text-xs text-on-surface space-y-1 pl-1">
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Bunyi gemuruh berfrekuensi rendah</li>
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Lampu gantung berayun kuat</li>
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Perilaku gelisah hewan domestik</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="text-xs text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Panduan Lengkap Aktif
+                </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-primary hover:bg-primary-fixed/40 rounded" title="Edit Konten">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container/40 rounded" title="Hapus Bencana">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Tsunami -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
+<div class="relative h-44 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A dramatic photograph of coastal wave break monitoring and shoreline tsunami warning sensor buoys anchored in deep blue waters. Natural daylight casts subtle reflections across the sea surface, styled with clean civic utility and oceanic deep navy tones. High clarity, professional emergency management photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf_UvMD1NegBoHOgl19p92f1Drv-oIqy3P9qQoMckDoPhCWOn6iknEY6LNxn3M-ahlL-0Xorv82Qc8xmFpOVbe56dmrmQNXtZ16yF7Y5OieLa28BpsduCH8wAZK1vKSubnyQhKSjIn3LM_OARMlukizpzQPkRgBrUi1QoJCbp5myus7NgyYCQocBJ6qWLLP8R80q1NcjfD_gOtUOKUMWvT8f2sNfftu0QaMdQ7oDNWQ9BvpflHad4c">
+<span class="absolute top-3 left-3 bg-secondary text-on-secondary text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
+                Kelautan Pesisir
+              </span>
+<span class="absolute bottom-3 right-3 bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface text-xs font-medium px-2 py-0.5 rounded">
+                ID: DIS-02
+              </span>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tsunami Samudera</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Gelombang laut dahsyat dipicu gempa dangkal dasar laut, longsor bawah air, atau erupsi gunung api.
+                </p>
+<div class="mt-3 pt-3 border-t border-outline-variant/20 space-y-1">
+<p class="font-label-badge text-label-badge text-outline uppercase">Ciri-ciri Utama Terdaftar:</p>
+<ul class="text-xs text-on-surface space-y-1 pl-1">
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Surutnya air laut secara drastis</li>
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Bau amis garam laut pekat menyengat</li>
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Suara gemuruh seperti pesawat jet</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="text-xs text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Panduan Lengkap Aktif
+                </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-primary hover:bg-primary-fixed/40 rounded" title="Edit Konten">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container/40 rounded" title="Hapus Bencana">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Erupsi Gunung Berapi -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-shadow">
+<div class="relative h-44 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A striking documentary photo of a dormant volcano crest surrounded by meteorological monitoring instruments with a peaceful morning sky. The atmospheric composition showcases crisp mountain edges, soft clouds, and subtle amber warning lights, capturing civic vigilance and environmental geology in a balanced color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlUAWOQZViNK5c4WnQu5nKZkUMtw-PKLV_FEfTVuOcJ2GaWXJSc3Ph_W1vDSMbiosF99s1wUJKfIoSvrgulxa1XFVi44SVhEqUvceVp3o84fqX3q9gcfl7RK5IVeeeed9BJK0ToVSTEvWWMuMMcUGGJRd-q6umZ9CHQTDTXyafSDhszjEeXgWyuuxGtNP3KvIcM4F0ksW5yehpEmhKA0Wdwtfi8UnLLO88mX-cDf2bh9vQm0McAeAO">
+<span class="absolute top-3 left-3 bg-tertiary text-on-tertiary text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow">
+                Vulkanologi
+              </span>
+<span class="absolute bottom-3 right-3 bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface text-xs font-medium px-2 py-0.5 rounded">
+                ID: DIS-03
+              </span>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Erupsi Vulkanik</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Keluarnya magma, abu piroklastik, dan gas beracun dari kepundan gunung api aktif.
+                </p>
+<div class="mt-3 pt-3 border-t border-outline-variant/20 space-y-1">
+<p class="font-label-badge text-label-badge text-outline uppercase">Ciri-ciri Utama Terdaftar:</p>
+<ul class="text-xs text-on-surface space-y-1 pl-1">
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Suhu sekitar kawah melonjak naik</li>
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Sumber mata air mengering mendadak</li>
+<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Kawanan satwa liar turun lereng</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="text-xs text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Panduan Lengkap Aktif
+                </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-primary hover:bg-primary-fixed/40 rounded" title="Edit Konten">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container/40 rounded" title="Hapus Bencana">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline CRUD Form Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-space-lg shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+            Form Tambah / Perbarui Informasi Bencana
+          </h3>
+<p class="font-body-sm text-body-sm text-outline mb-space-lg">Lengkapi data agar materi langsung tayang di segmen 'Ciri-ciri' dan 'Panduan Mitigasi' halaman publik.</p>
+<form class="space-y-space-md" onsubmit="handleFormSubmit(event, 'Data Bencana berhasil disimpan!')">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Nama Bencana Alam *</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" type="text" value="Banjir Bandang &amp; Longsor">
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Kategori Bencana *</label>
+<select class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm">
+<option>Hidrometeorologi Ekstrem</option>
+<option>Geologis / Vulkanis</option>
+<option>Kebakaran Hutan &amp; Lahan</option>
+<option>Biologis / Pandemi</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Deskripsi Ringkas Edukatif *</label>
+<textarea class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" rows="2">Arus air deras bercampur lumpur, batang pohon, dan bebatuan yang turun dari daerah hulu pegunungan pasca hujan lebat berdurasi lama.</textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Poin Ciri-ciri Utama (Pisahkan dengan baris baru)</label>
+<textarea class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" rows="3">Air sungai mendadak keruh pekat kekuningan
+Hujan lebat di daerah hulu tanpa henti &gt;3 jam
+Suara gemuruh deburan batu dan ranting pohon dari arah bukit</textarea>
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Langkah Evakuasi Prioritas</label>
+<textarea class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" rows="3">Segera tinggalkan bantaran sungai menuju dataran tinggi
+Matikan aliran listrik dan gas rumah
+Bawa tas siaga bencana yang telah disiapkan</textarea>
+</div>
+</div>
+<!-- Upload Field -->
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Unggah Foto Dokumentasi &amp; Panduan Grafis</label>
+<div class="border-2 border-dashed border-outline-variant/50 rounded-xl p-space-md text-center bg-surface-container-low/40 hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-4xl text-primary mb-1">cloud_upload</span>
+<p class="font-headline-sm text-sm text-on-surface font-semibold">Klik atau seret file gambar ke sini</p>
+<p class="font-body-sm text-xs text-outline">Format JPG, PNG atau WEBP (Maks. 4MB, rasio rekomendasi 16:9)</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant/40 text-on-surface font-semibold text-sm hover:bg-surface-container" type="reset">Reset Form</button>
+<button class="px-5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-semibold text-sm shadow-sm flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-base">save</span> Simpan Perubahan Bencana
+              </button>
+</div>
+</form>
+</div>
+</section>
+<!-- ================= SECTION 3: KELOLA BANNER UTAMA ================= -->
+<section class="tab-content space-y-space-lg hidden" id="tab-banner">
+<div class="flex flex-col sm:flex-row justify-between sm:items-center gap-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Kelola Hero Banner &amp; Alert Darurat Beranda</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Atur 3 banner carousel visual utama, headline terkini, serta baris notifikasi bahaya live.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-outline">Preview Mode:</span>
+<span class="px-2.5 py-1 rounded bg-secondary-fixed text-secondary font-bold text-xs">Live Sync Aktif</span>
+</div>
+</div>
+<!-- Emergency Alert Banner Setting Card -->
+<div class="bg-gradient-to-r from-tertiary-fixed/30 via-surface-container-lowest to-surface-container-lowest rounded-xl border border-tertiary/30 p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 shadow">
+<span class="material-symbols-outlined text-2xl">campaign</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Status Banner Peringatan Dini (Alert Banner)</h4>
+<span class="px-2 py-0.5 rounded text-xs font-bold bg-error text-on-error uppercase">Penting</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Menampilkan strip merah/oranye bergerak di atas navbar beranda untuk bencana darurat berskala nasional.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-12 h-6 bg-outline-variant/50 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+<span class="ml-2 font-headline-sm text-xs text-on-surface font-bold">Aktifkan di Beranda</span>
+</label>
+</div>
+</div>
+<!-- Banner Form Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-space-lg shadow-sm space-y-space-lg">
+<form class="space-y-space-lg" onsubmit="handleFormSubmit(event, 'Banner Beranda berhasil diperbarui!')">
+<!-- Headline and Subtitle -->
+<div class="space-y-space-md">
+<h4 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/20 pb-2">
+                1. Teks Narasi &amp; Peringatan Terkini
+              </h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="md:col-span-2">
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Judul Utama Banner (Headline) *</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface font-semibold focus:ring-2 focus:ring-primary focus:outline-none text-sm" type="text" value="Peringatan Dini Cuaca Ekstrem &amp; Siklon Tropis Jawa-Bali">
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Tingkat Status Bencana Terkini</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface font-semibold focus:ring-2 focus:ring-primary focus:outline-none text-sm">
+<option>Level 1 - Normal / Hijau</option>
+<option selected="">Level 2 - Waspada / Kuning</option>
+<option>Level 3 - Siaga / Oranye</option>
+<option>Level 4 - Awas Darurat / Merah</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Subjudul / Deskripsi Pesan Mitigasi *</label>
+<textarea class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" rows="2">Potensi curah hujan sangat tinggi disertai angin kencang hingga 48 jam ke depan. Simak panduan evakuasi dini dan jalur aman sekarang.</textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Teks Tombol Aksi (CTA Button)</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" type="text" value="Buka Panduan Evakuasi Cepat">
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Tautan URL Tombol</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm font-mono" type="text" value="#panduan-evakuasi-resmi">
+</div>
+</div>
+</div>
+<!-- 3 Gambar Banner Utama Slot -->
+<div class="space-y-space-md pt-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/20 pb-2 flex items-center justify-between">
+<span>2. Kelola 3 File Gambar Carousel Banner Beranda</span>
+<span class="text-xs font-normal text-outline">Rasio ideal: 1920x800 px</span>
+</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Slot Gambar 1 -->
+<div class="border border-outline-variant/40 rounded-xl p-space-sm bg-surface-container-low/60 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">looks_one</span> Banner Slide #1 (Aktif)
+                      </span>
+<span class="text-[11px] text-outline font-mono">banner-01.webp</span>
+</div>
+<div class="relative h-32 rounded-lg overflow-hidden border border-outline-variant/30 mb-2">
+<img class="w-full h-full object-cover" data-alt="A clean modern digital graphic showing emergency rescue teams prepared for flood response with rescue zodiac boats illuminated by early morning soft blue light. The composition reflects civic calm, professional authority, and resilience with deep navy and subtle teal accents in a high-resolution format." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqubvokTkeQgpXfrz8bHJV9Hvq1nLPrFGe35ShQDwe_ZnIatQH4-u7IWmE0h3QWqgIU_MCsUmvqHMS6CSMV-LhuZjHpkBDZIedQnfSgZbdgvWM3Bk8sbkVG8nP1cUvequVvR-cpEjJUaT85llW4bqQpVVtwN_OCvFxwzuBx-GcAT7IjFt1UOhZdWRJsjwGdpT7FUS8jQCeYZzCIekkYgped0ZaPjIcOl0chRjB2EMKwQyy4gsNbEk0">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2">
+<span class="text-white text-xs font-medium">Tim SAR Patroli Siaga</span>
+</div>
+</div>
+</div>
+<div>
+<input class="text-xs text-outline file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary-fixed file:text-primary hover:file:bg-primary-fixed/80 cursor-pointer w-full" type="file">
+</div>
+</div>
+<!-- Slot Gambar 2 -->
+<div class="border border-outline-variant/40 rounded-xl p-space-sm bg-surface-container-low/60 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">looks_two</span> Banner Slide #2
+                      </span>
+<span class="text-[11px] text-outline font-mono">banner-02.webp</span>
+</div>
+<div class="relative h-32 rounded-lg overflow-hidden border border-outline-variant/30 mb-2">
+<img class="w-full h-full object-cover" data-alt="An expansive panoramic view of an emergency coordination operations center with large data screens displaying meteorological satellite radar maps and weather updates. The space is illuminated by modern, calm cyan and navy lighting, creating a professional command center atmosphere with high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD8DX4JLOm-8r5SHIPD8YcY8mXvFYCxkG-dnEWseMxOfEvFYmSiev0h0kXUXcYsV6XcLioX4TyvNM4nhElMmmAgljG8znlJXKuXc38V2khLe9mUVherxl6AQBZdGbGKgFW8-JZ4PUf0TtKPBbX7iVaQT8FRTzXo8Fv1jKnd876fiRA79u0yWiInTHhS3OMTe8boomY2noJXwxBfCFX9sy88fNH109ztu7FIpAaNJ819n6HKVNyvf5F">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2">
+<span class="text-white text-xs font-medium">Pusat Komando Radar BMKG</span>
+</div>
+</div>
+</div>
+<div>
+<input class="text-xs text-outline file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary-fixed file:text-primary hover:file:bg-primary-fixed/80 cursor-pointer w-full" type="file">
+</div>
+</div>
+<!-- Slot Gambar 3 -->
+<div class="border border-outline-variant/40 rounded-xl p-space-sm bg-surface-container-low/60 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">looks_3</span> Banner Slide #3
+                      </span>
+<span class="text-[11px] text-outline font-mono">banner-03.webp</span>
+</div>
+<div class="relative h-32 rounded-lg overflow-hidden border border-outline-variant/30 mb-2">
+<img class="w-full h-full object-cover" data-alt="A warm and respectful scene of Indonesian disaster preparedness volunteers conducting an evacuation drill for school children in a modern outdoor open courtyard. Bright clear daylight, empathetic atmosphere, featuring navy blue safety vests and protective gear with structured clean aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM3GO-3LW6PX4r49noZZ6okFQTOl6_q_azMHJEM8L3HUre21ZLqQgmiF5QKvZHMfXixt4UVVGNtmnfZgj5otDzFr_XTJfhw2hOVB0tyWeQE7iwX5uvxRttZ5nsLpWHnBrLil9CB2IsnGOGnjU7aiNBctlBfcW5jDZKy0u-9ADso_Sg78IAUa1oEtM0MZazqOBYncfEtrChpiXsLDxKYOqprz46RIDzljLLbZooA4V8LA6svyRPRA2S">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2">
+<span class="text-white text-xs font-medium">Edukasi Simulasi Sekolah</span>
+</div>
+</div>
+</div>
+<div>
+<input class="text-xs text-outline file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary-fixed file:text-primary hover:file:bg-primary-fixed/80 cursor-pointer w-full" type="file">
+</div>
+</div>
+</div>
+</div>
+<!-- Submit Button Bar -->
+<div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/20">
+<button class="px-4 py-2 rounded-lg border border-outline-variant/40 text-on-surface font-semibold text-sm hover:bg-surface-container flex items-center gap-1.5" onclick="previewBanner()" type="button">
+<span class="material-symbols-outlined text-base">visibility</span> Pratinjau Tampilan Beranda
+              </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-semibold text-sm shadow-md flex items-center gap-1.5 transition-transform active:scale-95" type="submit">
+<span class="material-symbols-outlined text-base">publish</span> Publikasikan Banner Utama
+              </button>
+</div>
+</form>
+</div>
+</section>
+<!-- ================= SECTION 4: KELOLA SUARA KEMANUSIAAN ================= -->
+<section class="tab-content space-y-space-lg hidden" id="tab-suara">
+<div class="flex flex-col sm:flex-row justify-between sm:items-center gap-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Kelola Suara Kemanusiaan &amp; Refleksi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kutipan kata-kata mutiara inspiratif dari relawan, tokoh kebencanaan, dan penyintas tangguh.</p>
+</div>
+<button class="px-space-md py-space-sm rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-label-btn text-label-btn flex items-center gap-2 shadow-sm" onclick="toggleModal('modal-suara')">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>Tambah Kutipan Baru</span>
+</button>
+</div>
+<!-- Quotes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Quote Card 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-6xl text-surface-variant/40 absolute -right-2 -bottom-2 pointer-events-none">format_quote</span>
+<div>
+<div class="flex items-center gap-3 mb-space-md">
+<div class="w-12 h-12 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center text-base border border-primary/20">
+                  SD
+                </div>
+<div>
+<h4 class="font-headline-sm text-sm font-bold text-on-surface">Sutopo Purwo Nugroho</h4>
+<p class="font-body-sm text-xs text-outline">Pahlawan Kemanusiaan BNPB</p>
+</div>
+</div>
+<p class="font-body-md text-sm italic text-on-surface leading-relaxed">
+                "Bencana tidak bisa kita tolak, tetapi risiko dan jatuhnya korban jiwa dapat kita tekan serendah mungkin melalui kesiapsiagaan bersama yang berakar pada ilmu pengetahuan."
+              </p>
+</div>
+<div class="mt-space-md pt-3 border-t border-outline-variant/20 flex items-center justify-between text-xs">
+<span class="text-secondary font-semibold">Tayang di Beranda</span>
+<div class="flex items-center gap-1">
+<button class="p-1 text-primary hover:bg-primary-fixed/40 rounded"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-error hover:bg-error-container/40 rounded"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Quote Card 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-6xl text-surface-variant/40 absolute -right-2 -bottom-2 pointer-events-none">format_quote</span>
+<div>
+<div class="flex items-center gap-3 mb-space-md">
+<div class="w-12 h-12 rounded-full bg-secondary/15 text-secondary font-bold flex items-center justify-center text-base border border-secondary/20">
+                  RN
+                </div>
+<div>
+<h4 class="font-headline-sm text-sm font-bold text-on-surface">Rian Nurhidayat</h4>
+<p class="font-body-sm text-xs text-outline">Koordinator Lapangan Relawan Tagana</p>
+</div>
+</div>
+<p class="font-body-md text-sm italic text-on-surface leading-relaxed">
+                "Ketika sirine berbunyi, bukan rasa takut yang harus menguasai pikiran kita, melainkan ketenangan langkah evakuasi yang sudah terlatih sejak masa damai."
+              </p>
+</div>
+<div class="mt-space-md pt-3 border-t border-outline-variant/20 flex items-center justify-between text-xs">
+<span class="text-secondary font-semibold">Tayang di Beranda</span>
+<div class="flex items-center gap-1">
+<button class="p-1 text-primary hover:bg-primary-fixed/40 rounded"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-error hover:bg-error-container/40 rounded"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Quote Card 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm flex flex-col justify-between relative overflow-hidden group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-6xl text-surface-variant/40 absolute -right-2 -bottom-2 pointer-events-none">format_quote</span>
+<div>
+<div class="flex items-center gap-3 mb-space-md">
+<div class="w-12 h-12 rounded-full bg-tertiary/15 text-tertiary font-bold flex items-center justify-center text-base border border-tertiary/20">
+                  DR
+                </div>
+<div>
+<h4 class="font-headline-sm text-sm font-bold text-on-surface">Dr. Raditya Jati</h4>
+<p class="font-body-sm text-xs text-outline">Pakar Sistem Peringatan Dini</p>
+</div>
+</div>
+<p class="font-body-md text-sm italic text-on-surface leading-relaxed">
+                "Kearifan lokal seperti 'Smong' di Simeulue telah membuktikan bahwa memori kolektif dan budaya siaga adalah teknologi mitigasi tertua sekaligus paling ampuh."
+              </p>
+</div>
+<div class="mt-space-md pt-3 border-t border-outline-variant/20 flex items-center justify-between text-xs">
+<span class="text-secondary font-semibold">Tayang di Beranda</span>
+<div class="flex items-center gap-1">
+<button class="p-1 text-primary hover:bg-primary-fixed/40 rounded"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-error hover:bg-error-container/40 rounded"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Input New Quote Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-space-lg shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">add_comment</span>
+            Form Tambah Kutipan Suara Kemanusiaan
+          </h3>
+<p class="font-body-sm text-body-sm text-outline mb-space-lg">Kutipan akan ditampilkan secara bergantian pada bagian footer/refleksi website publik SafeSiaga.</p>
+<form class="space-y-space-md" onsubmit="handleFormSubmit(event, 'Kutipan Suara Kemanusiaan berhasil diterbitkan!')">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Nama Tokoh / Relawan / Sumber *</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" placeholder="Contoh: Tri Rismaharini / Kepala Pelaksana BPBD" required="" type="text">
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Jabatan / Instansi / Komunitas *</label>
+<input class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" placeholder="Contoh: Relawan Palang Merah Indonesia (PMI)" required="" type="text">
+</div>
+</div>
+<div>
+<label class="block font-headline-sm text-xs text-on-surface mb-1.5">Teks Kutipan Inspiratif *</label>
+<textarea class="w-full px-3 py-2 rounded-lg border border-outline-variant/40 bg-surface-container-low text-on-surface focus:ring-2 focus:ring-primary focus:outline-none text-sm" placeholder="Tuliskan kata-kata mutiara, ajakan empati, atau pesan kesiapsiagaan..." required="" rows="3"></textarea>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant/40 text-on-surface font-semibold text-sm hover:bg-surface-container" type="reset">Batal</button>
+<button class="px-5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-semibold text-sm shadow-sm flex items-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-base">check_circle</span> Simpan &amp; Tayangkan
+              </button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- ADMIN FOOTER -->
+<footer class="bg-surface-container-high/40 border-t border-outline-variant/20 px-space-xl py-space-md mt-auto">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-outline">
+<p>© 2025 SafeSiaga Indonesia. Panel Tata Kelola Edukasi Kebencanaan Mandiri.</p>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1 text-secondary font-semibold">
+<span class="material-symbols-outlined text-sm">security</span> Protokol Data Terenkripsi
+          </span>
+<span>Waktu Server: <span class="font-mono" id="server-time">15 Feb 2025 14:08:22 WIB</span></span>
+</div>
+</div>
+</footer>
+</div>
+<!-- ================= DELETE CONFIRMATION MODAL ================= -->
+<div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4" id="delete-modal">
+<div class="bg-surface-container-lowest max-w-md w-full rounded-2xl p-space-lg shadow-2xl border border-outline-variant/30 transform transition-all">
+<div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center mx-auto mb-space-md">
+<span class="material-symbols-outlined text-3xl">warning</span>
+</div>
+<h3 class="font-headline-md text-lg text-center text-on-surface font-bold">Konfirmasi Hapus Saran</h3>
+<p class="font-body-md text-sm text-center text-on-surface-variant mt-2">
+        Apakah Anda yakin ingin menghapus saran dari <span class="font-bold text-on-surface" id="delete-name">pengguna ini</span>? Tindakan ini tidak dapat dibatalkan dari database SafeSiaga.
+      </p>
+<div class="mt-space-lg flex items-center justify-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant/40 text-on-surface font-semibold text-sm hover:bg-surface-container" onclick="closeDeleteModal()">
+          Batal
+        </button>
+<button class="px-5 py-2 rounded-lg bg-error hover:bg-error/90 text-on-error font-semibold text-sm shadow-md flex items-center gap-1.5" onclick="executeDelete()">
+<span class="material-symbols-outlined text-sm">delete</span> Hapus Sekarang
+        </button>
+</div>
+</div>
+</div>
+<!-- TOAST NOTIFICATION -->
+<div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed text-xl">check_circle</span>
+<span class="text-sm font-medium" id="toast-message">Data berhasil diperbarui</span>
+</div>
+<!-- INLINE JAVASCRIPT LOGIC -->
+<script>
+    let activeDeleteRowId = null;
+
+    // Switch between 4 CRUD tabs
+    function switchTab(tabId) {
+      // Hide all contents
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('block'));
+
+      // Remove active classes on nav
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'shadow-primary/20');
+        btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-primary');
+      });
+
+      // Show selected content
+      const targetContent = document.getElementById('tab-' + tabId);
+      if (targetContent) {
+        targetContent.classList.remove('hidden');
+        targetContent.classList.add('block');
+      }
+
+      // Highlight active nav
+      const targetNav = document.getElementById('nav-' + tabId);
+      if (targetNav) {
+        targetNav.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'shadow-primary/20');
+        targetNav.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-primary');
+      }
+
+      // Update Topbar headings
+      const headingEl = document.getElementById('page-heading');
+      const subheadingEl = document.getElementById('page-subheading');
+
+      if (tabId === 'saran') {
+        headingEl.textContent = 'Kelola Saran Masuk';
+        subheadingEl.textContent = 'Tinjau, moderasi masukan publik, dan hapus pengiriman aspirasi mitigasi.';
+      } else if (tabId === 'bencana') {
+        headingEl.textContent = 'Kelola Ciri & Data Bencana';
+        subheadingEl.textContent = 'Perbarui identifikasi tanda-tanda awal, visual bencana, dan pedoman mitigasi publik.';
+      } else if (tabId === 'banner') {
+        headingEl.textContent = 'Kelola Banner Utama & Alert';
+        subheadingEl.textContent = 'Atur headline darurat, carousel visual beranda, dan status kewaspadaan nasional.';
+      } else if (tabId === 'suara') {
+        headingEl.textContent = 'Kelola Suara Kemanusiaan';
+        subheadingEl.textContent = 'Moderasi kutipan mutiara inspiratif dari tokoh kebencanaan dan relawan tangguh.';
+      }
+    }
+
+    // Modal Delete Handlers
+    function confirmDelete(id, name) {
+      activeDeleteRowId = id;
+      document.getElementById('delete-name').textContent = name;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').classList.add('hidden');
+      activeDeleteRowId = null;
+    }
+
+    function executeDelete() {
+      if (activeDeleteRowId !== null) {
+        // Find and delete the table row smoothly
+        const rows = document.querySelectorAll('#table-saran tbody tr');
+        if (rows[activeDeleteRowId - 1]) {
+          rows[activeDeleteRowId - 1].remove();
+        }
+        showToast('Data saran masukan berhasil dihapus dari database!');
+      }
+      closeDeleteModal();
+    }
+
+    // Toast Trigger
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3500);
+    }
+
+    // Form submission wrapper
+    function handleFormSubmit(event, successMessage) {
+      event.preventDefault();
+      showToast(successMessage);
+    }
+
+    function previewBanner() {
+      showToast('Pratinjau banner beranda sedang dimuat di tab baru...');
+    }
+
+    function exportCSV() {
+      showToast('Mengunduh data saran (Format CSV/Excel)...');
+    }
+
+    function openBencanaModal() {
+      showToast('Membuka formulir entri bencana baru...');
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Live Server Clock
+    setInterval(() => {
+      const now = new Date();
+      const timeStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + 
+                      ' ' + now.toTimeString().split(' ')[0] + ' WIB';
+      const el = document.getElementById('server-time');
+      if (el) el.textContent = timeStr;
+    }, 1000);
+  </script>
+</body></html>

@@ -1,0 +1,1326 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SafeSiaga - Edukasi Mitigasi &amp; Kesiapsiagaan Bencana Indonesia</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration verbatim as required -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#dae2fd",
+            "on-secondary-container": "#006f66",
+            "on-surface": "#131b2e",
+            "primary-fixed": "#d8e2ff",
+            "on-surface-variant": "#424754",
+            "secondary": "#006a61",
+            "tertiary-fixed": "#ffdcc3",
+            "primary-container": "#2170e4",
+            "on-primary-container": "#fefcff",
+            "on-tertiary-fixed": "#2f1500",
+            "tertiary": "#8d4b00",
+            "surface-container": "#eaedff",
+            "on-primary-fixed": "#001a42",
+            "on-primary-fixed-variant": "#004395",
+            "surface": "#faf8ff",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-primary": "#ffffff",
+            "on-background": "#131b2e",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#adc6ff",
+            "on-error": "#ffffff",
+            "surface-dim": "#d2d9f4",
+            "surface-bright": "#faf8ff",
+            "on-secondary": "#ffffff",
+            "background": "#faf8ff",
+            "surface-container-highest": "#dae2fd",
+            "secondary-container": "#86f2e4",
+            "secondary-fixed-dim": "#6bd8cb",
+            "outline-variant": "#c2c6d6",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "inverse-surface": "#283044",
+            "on-secondary-fixed-variant": "#005049",
+            "on-tertiary-container": "#fffbff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#adc6ff",
+            "inverse-on-surface": "#eef0ff",
+            "surface-tint": "#005ac2",
+            "primary": "#0058be",
+            "error": "#ba1a1a",
+            "tertiary-container": "#b15f00",
+            "surface-container-high": "#e2e7ff",
+            "on-secondary-fixed": "#00201d",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#89f5e7",
+            "outline": "#727785"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "margin-desktop": "4rem",
+            "space-xl": "2.5rem",
+            "margin": "1.5rem",
+            "gutter-desktop": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "display-hero": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-badge": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-btn": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-stat": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-badge": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-btn": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["38px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-stat": ["32px", { "lineHeight": "36px", "fontWeight": "800" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-hero-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-primary">
+<!-- ==================== TOP NAV BAR (Shared Component Execution) ==================== -->
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl rounded-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md border border-outline-variant/30 shadow-md hover:shadow-lg transition-shadow duration-300">
+<div class="flex justify-between items-center px-space-lg py-space-sm w-full">
+<!-- Logo SafeSiaga with literal icon shield_with_heart -->
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary flex items-center gap-space-xs tracking-tight" href="#home"><img alt="SafeSiaga Logo" class="h-8 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqzzYYnkkofHV4NzWgEzxU4xByJPzm-Nbr5M6Do783UT1a3M8GDufQYIPBkGoYEooDDXsgp90ePf1XguIuaHKO6_zoPcwacTF4h1q43P1-bi8MLEEIRxDFGuG29e-fZ0d17KnXenNK5ur0rtQx9B1pAG20kE0XXpmLewdDwAKu52-A6I58HKsTARFuJfvjf0k0iZTquRItdDnbcF2tV2y-Mc-fX69ZUau-GKps_rRQAMCfkUvAUoCEIfaNyg5CcJuRNQ"></a>
+<!-- Navigation Links from JSON Anchor -->
+<nav class="hidden md:flex items-center gap-6"><a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 font-label-btn text-label-btn transition-colors" href="#home">Beranda</a><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-label-btn text-label-btn" href="#ingat-kembali">Ayo Ingat</a><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-label-btn text-label-btn" href="#ciri-ciri">Ciri-ciri</a><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-label-btn text-label-btn" href="#antisipasi">Panduan</a><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-label-btn text-label-btn" href="#evaluasi">Fase Evaluasi</a><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-label-btn text-label-btn" href="#inspirasi">Kisah</a><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-label-btn text-label-btn" href="#tim">Tim</a><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 font-label-btn text-label-btn" href="#saran">Saran</a></nav>
+<!-- Trailing Primary Action from JSON -->
+</div>
+</header>
+<!-- ==================== SEKSI 1: BERANDA / HERO (#home) ==================== -->
+<section class="relative pt-36 pb-24 md:pt-44 md:pb-32 overflow-hidden bg-gradient-to-b from-[#172554] via-[#1e3a8a] to-[#2563eb] text-on-primary" id="home">
+<!-- Atmospheric Ambient Glow Orbs -->
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-primary-container/25 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/3 right-10 w-96 h-96 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-gutter-desktop relative z-10 text-center">
+<!-- Badge Pill -->
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-lowest/15 backdrop-blur-md border border-surface-container-lowest/30 text-surface font-label-badge text-label-badge uppercase tracking-wider mb-6 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+<span>Edukasi Mitigasi Bencana Nasional</span>
+</div>
+<!-- Headline -->
+<h1 class="font-display-hero text-display-hero-mobile md:text-display-hero max-w-4xl mx-auto mb-6 text-surface-container-lowest leading-tight">
+        Indonesia Siaga &amp; Tangguh Menghadapi Bencana Alam
+      </h1>
+<!-- Subtitle -->
+<p class="font-body-lg text-body-lg text-surface-container-high/90 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Platform interaktif terpadu untuk memahami langkah pencegahan, pengenalan dini potensi bencana, dan panduan keselamatan darurat bagi seluruh masyarakat Indonesia.
+      </p>
+<!-- CTA Buttons -->
+<!-- Quick Highlights & Statistical Bento Blocks -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+<div class="p-6 rounded-2xl bg-surface-container-lowest/10 backdrop-blur-lg border border-surface-container-lowest/20 hover:bg-surface-container-lowest/15 transition-all text-left">
+<div class="font-label-stat text-label-stat text-surface-bright mb-1">24+</div>
+<div class="font-headline-sm text-headline-sm text-surface-container-high font-semibold mb-1">Ragam Bencana Terdata</div>
+<p class="font-body-sm text-body-sm text-surface-container-high/80">Katalogisasi geologis dan hidrometeorologi terlengkap.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-lowest/10 backdrop-blur-lg border border-surface-container-lowest/20 hover:bg-surface-container-lowest/15 transition-all text-left">
+<div class="font-label-stat text-label-stat text-secondary-fixed mb-1">100%</div>
+<div class="font-headline-sm text-headline-sm text-surface-container-high font-semibold mb-1">Edukasi Terbuka &amp; Gratis</div>
+<p class="font-body-sm text-body-sm text-surface-container-high/80">Akses terbuka untuk warga, sekolah, dan relawan relawan.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-lowest/10 backdrop-blur-lg border border-surface-container-lowest/20 hover:bg-surface-container-lowest/15 transition-all text-left">
+<div class="font-label-stat text-label-stat text-tertiary-fixed mb-1">38</div>
+<div class="font-headline-sm text-headline-sm text-surface-container-high font-semibold mb-1">Provinsi Terjangkau</div>
+<p class="font-body-sm text-body-sm text-surface-container-high/80">Sinkronisasi data wilayah rawan dari Sabang hingga Merauke.</p>
+</div>
+</div>
+</div>
+</section><section class="py-24 md:py-32 bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a] text-on-primary relative overflow-hidden" id="ingat-kembali"><div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 32px 32px;"></div><div class="max-w-7xl mx-auto px-gutter-desktop relative z-10"><div class="text-center max-w-3xl mx-auto mb-16"><span class="inline-block px-3.5 py-1 rounded-full bg-primary-container/30 text-surface-variant font-label-badge text-label-badge uppercase tracking-widest mb-3 border border-surface-container-lowest/15">MEMORI KEBENCANAAN NASIONAL</span><h2 class="font-headline-lg text-headline-lg text-surface-container-lowest mb-4">Ayo Ingat Kembali: Kilas Jejak Bencana Indonesia</h2><p class="font-body-md text-body-md text-surface-variant leading-relaxed">Mengenang peristiwa kebencanaan besar yang pernah menguji ketangguhan bangsa Indonesia sebagai refleksi pentingnya mitigasi dan kesiapsiagaan terpadu.</p></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><div class="rounded-2xl bg-surface-container-lowest/5 backdrop-blur-xl border border-surface-container-lowest/15 hover:border-primary-fixed/40 transition-all duration-300 flex flex-col overflow-hidden group"><div class="relative h-48 w-full overflow-hidden"><img alt="Tsunami Samudra Hindia Aceh 2004" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn0dTTTf8FF8kxo-vQcgMo-ZR7BRTY0TPTuvHoOu8jRUaOeCN95cnEdaWHfUtZohuRSRSxANbOcg6Jd7dbGkr8x0jsD6DOmXmg6K717iDptFpyFXkKdCEdL-8AUNkrHRmJVx21U_CqKYS5FVlkDfEDxnZqcxauHP92IfoGcfVHNUPfKA941oXavhYnezPu0K7AeuK51RiAdiMDyVF58q2zh3APIkF-AlIwbusThcmSHQ8bB3nJ_yUr"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div><span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-error text-on-error font-label-badge text-xs font-bold">26 Des 2004</span><span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-white text-xs font-semibold">Banda Aceh &amp; Nias</span></div><div class="p-5 flex flex-col flex-1 justify-between"><div><h3 class="font-headline-sm text-base font-bold text-surface-bright mb-2">Tsunami Aceh &amp; Nias</h3><p class="font-body-sm text-xs text-surface-variant mb-4 leading-relaxed">Gempa megathrust M9.1 memicu gelombang tsunami raksasa setinggi 30 meter di sepanjang pesisir Aceh.</p><div class="bg-surface-container-lowest/10 p-3 rounded-xl mb-4 border border-surface-container-lowest/10"><div class="text-xs text-secondary-fixed font-semibold mb-1">Dampak Tercatat:</div><p class="text-xs text-surface-container-high/80">&gt;220.000 korban jiwa serta pembangunan kembali tata ruang pesisir berstandar mitigasi internasional.</p></div></div><button class="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-btn text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95" onclick="openHistoryModal('aceh')"><span>Pelajari Selengkapnya (Learn More)</span><span class="material-symbols-outlined text-base">arrow_forward</span></button></div></div><div class="rounded-2xl bg-surface-container-lowest/5 backdrop-blur-xl border border-surface-container-lowest/15 hover:border-primary-fixed/40 transition-all duration-300 flex flex-col overflow-hidden group"><div class="relative h-48 w-full overflow-hidden"><img alt="Erupsi Gunung Merapi 2010" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwJwPD6OJdOjQkufDakICGwGU4hqwZ5W4_cXiODSuHw2XwUEmHjKX7o63h-eMIgfhaBk_CNGoLg0JtP0xF8ZqEZwtF1MtSz3T-__UpmSoUm0Zp5bCEOC5QUb2yKSllI_95GdQCgjHejOS3st44LuU1YJ3EzAOLDUFW7u3n3n-t5biZ7Jar-KfM3Rq3fRbkM-pdfnLM5mTD1tMnhCETpI83EBPWPNtHYSCyq8MjbnHBXFryLQ2AJKQE"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div><span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-tertiary text-on-tertiary font-label-badge text-xs font-bold">Okt - Nov 2010</span><span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-white text-xs font-semibold">D.I. Yogyakarta &amp; Jateng</span></div><div class="p-5 flex flex-col flex-1 justify-between"><div><h3 class="font-headline-sm text-base font-bold text-surface-bright mb-2">Letusan Gunung Merapi</h3><p class="font-body-sm text-xs text-surface-variant mb-4 leading-relaxed">Erupsi eksplosif 100 tahunan Merapi dengan lontaran awan panas guguran (wedhus gembel) mencapai radius 15 km.</p><div class="bg-surface-container-lowest/10 p-3 rounded-xl mb-4 border border-surface-container-lowest/10"><div class="text-xs text-tertiary-fixed font-semibold mb-1">Dampak Tercatat:</div><p class="text-xs text-surface-container-high/80">353 korban jiwa dan evakuasi massif lebih dari 350.000 warga di 4 kabupaten lingkar Merapi.</p></div></div><button class="w-full py-2.5 px-4 rounded-xl bg-tertiary hover:bg-tertiary-container text-on-tertiary font-label-btn text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95" onclick="openHistoryModal('merapi')"><span>Pelajari Selengkapnya (Learn More)</span><span class="material-symbols-outlined text-base">arrow_forward</span></button></div></div><div class="rounded-2xl bg-surface-container-lowest/5 backdrop-blur-xl border border-surface-container-lowest/15 hover:border-primary-fixed/40 transition-all duration-300 flex flex-col overflow-hidden group"><div class="relative h-48 w-full overflow-hidden"><img alt="Gempa dan Likuifaksi Palu Donggala 2018" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCFG9ycD6ehRNUFGsAJylqxPhmg8sjAUm9Ehf_Qblg0Ttfd2XHH7f45fpSAaQAbPvVqzXMaot6tZo0_M8Jnc-P4FefUGbIULFF8B7vevs68ZAp3pifJNC5iBxPsuz13uj3KgtaT5HFwMt4WvRztgGfqzyshxeOCzw6gOEP2Ib6LqHWLCKqgJrQsmhyRxy9fjqVW1jPC_VKF3nFJnSSDpKC7pLBB6ixskddegtv30xY6g6WZjShZK-t"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div><span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-error text-on-error font-label-badge text-xs font-bold">28 Sep 2018</span><span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-white text-xs font-semibold">Palu &amp; Donggala, Sulteng</span></div><div class="p-5 flex flex-col flex-1 justify-between"><div><h3 class="font-headline-sm text-base font-bold text-surface-bright mb-2">Gempa &amp; Likuifaksi Palu</h3><p class="font-body-sm text-xs text-surface-variant mb-4 leading-relaxed">Gempa M7.4 disusul fenomena likuifaksi masif di Petobo dan Balaroa serta tsunami di Teluk Palu.</p><div class="bg-surface-container-lowest/10 p-3 rounded-xl mb-4 border border-surface-container-lowest/10"><div class="text-xs text-secondary-fixed font-semibold mb-1">Dampak Tercatat:</div><p class="text-xs text-surface-container-high/80">Lebih dari 4.340 korban jiwa, menenggelamkan ribuan hunian ke dalam lumpur cair tanah labil.</p></div></div><button class="w-full py-2.5 px-4 rounded-xl bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-btn text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95" onclick="openHistoryModal('palu')"><span>Pelajari Selengkapnya (Learn More)</span><span class="material-symbols-outlined text-base">arrow_forward</span></button></div></div><div class="rounded-2xl bg-surface-container-lowest/5 backdrop-blur-xl border border-surface-container-lowest/15 hover:border-primary-fixed/40 transition-all duration-300 flex flex-col overflow-hidden group"><div class="relative h-48 w-full overflow-hidden"><img alt="Gempa Tektonik Bantul DIY 2006" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1h3aStfZnXWFRY74Ep1jMy8jZ0McqjbKM1ndnpS27tJHrUzUqFDj9PwquC4oU4nzp-cftwJTi54C1y0gLy2sLezBBXR5PTiao8keoLD9cdxRUOZbcE7wx2ayMU-wr9hwWt86yjma3Ad09lIBSTceZW8FTHLx1j-biQvHxoGnRYmHWN5SED-Mq5s_LeKQNPqGcxnNRfjdSkWAle88kaOI8QDE5QrCW9DprZbZ_Cvag1EPek4syrr5F"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div><span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-primary-container text-on-primary font-label-badge text-xs font-bold">27 Mei 2006</span><span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-white text-xs font-semibold">Bantul &amp; Klaten</span></div><div class="p-5 flex flex-col flex-1 justify-between"><div><h3 class="font-headline-sm text-base font-bold text-surface-bright mb-2">Gempa Tektonik Bantul-DIY</h3><p class="font-body-sm text-xs text-surface-variant mb-4 leading-relaxed">Gempa dangkal M5.9 berpusat di patahan Sesar Opak meratakan ribuan rumah tradisional dalam 57 detik.</p><div class="bg-surface-container-lowest/10 p-3 rounded-xl mb-4 border border-surface-container-lowest/10"><div class="text-xs text-primary-fixed font-semibold mb-1">Dampak Tercatat:</div><p class="text-xs text-surface-container-high/80">6.234 jiwa meninggal dan &gt;300.000 bangunan luluh lantak, melahirkan gerakan rumah tahan gempa.</p></div></div><button class="w-full py-2.5 px-4 rounded-xl bg-on-surface-variant hover:bg-on-surface text-surface font-label-btn text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95" onclick="openHistoryModal('bantul')"><span>Pelajari Selengkapnya (Learn More)</span><span class="material-symbols-outlined text-base">arrow_forward</span></button></div></div></div></div></section>
+<!-- ==================== SEKSI 2: CIRI-CIRI BENCANA ALAM (#ciri-ciri) ==================== -->
+<section class="py-24 md:py-32 bg-gradient-to-b from-[#e0f2fe] via-[#f0f9ff] to-surface relative" id="ciri-ciri">
+<div class="max-w-7xl mx-auto px-gutter-desktop">
+<!-- Section Header -->
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-badge text-label-badge uppercase tracking-widest mb-3">
+          MATERI EDUKASI UTAMA
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+          Mengenal Ciri &amp; Gejala Awal Bencana Alam di Indonesia
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Pahami tanda-tanda alamiah sebelum bencana terjadi demi menyelamatkan diri dan keluarga dengan respon sedini mungkin. Klik pada kartu untuk membuka panduan komprehensif.
+        </p>
+</div>
+<!-- 6 Disaster Grid Bento Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Gempa Bumi -->
+<div class="rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Dampak dan retakan gempa bumi tektonik pada infrastruktur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCFG9ycD6ehRNUFGsAJylqxPhmg8sjAUm9Ehf_Qblg0Ttfd2XHH7f45fpSAaQAbPvVqzXMaot6tZo0_M8Jnc-P4FefUGbIULFF8B7vevs68ZAp3pifJNC5iBxPsuz13uj3KgtaT5HFwMt4WvRztgGfqzyshxeOCzw6gOEP2Ib6LqHWLCKqgJrQsmhyRxy9fjqVW1jPC_VKF3nFJnSSDpKC7pLBB6ixskddegtv30xY6g6WZjShZK-t">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-error text-on-error font-label-badge text-label-badge shadow-md">Tingkat: Tinggi</span>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 text-white">
+<div class="w-8 h-8 rounded-lg bg-primary/80 backdrop-blur-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">earthquake</span>
+</div>
+<span class="text-xs font-semibold drop-shadow">Geologis</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Gempa Bumi (Tektonik &amp; Vulkanik)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Goncangan mendadak kerak bumi akibat pergeseran lempeng tektonik atau aktivitas magma vulkanik aktif.
+            </p>
+<div class="space-y-2 mb-4 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+<div class="text-xs font-semibold text-primary">Ciri-ciri Utama:</div>
+<ul class="text-xs text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Hewan ternak gelisah dan berperilaku tak lazim</li>
+<li>Suara dentuman gemuruh dari dalam perut bumi</li>
+<li>Lampu gantung berayun kuat dan air tergenang bergelombang</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs text-primary font-semibold">
+<span>Tindakan: Merunduk, Lindungi, Bertahan</span>
+<span class="material-symbols-outlined text-sm">shield</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-btn text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-1.5 active:scale-95" onclick="openDisasterModal('gempa')">
+<span>Pelajari Selengkapnya (Learn More)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Tsunami -->
+<div class="rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Gelombang tsunami dahsyat mendekati pesisir pantai" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiN0jUwYbJ8e9zqWMfJ0nYSRyw-ETUy5up35bE-U9zXdRloKaNJcXX3kySUFR1egD404uWL6HiNo25kNP-9Kpo4QcKzppuq8zCkpjz1f0hyFAVcj-6Ons52hbJ0oj4jiZSEXabXc_Hg8sL-xUQPYXMbkSnJkHN_PysDjHmcoN0XtOh1YUUCqvr-vQjwJiOd_rI39Blkgr4_QP1M3QBCtHM17M5ExOtfQAckknpl1zPZPDftRE9Ga8A">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-error text-on-error font-label-badge text-label-badge shadow-md">Tingkat: Kritis</span>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 text-white">
+<div class="w-8 h-8 rounded-lg bg-secondary/80 backdrop-blur-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">tsunami</span>
+</div>
+<span class="text-xs font-semibold drop-shadow">Samudera &amp; Pesisir</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Tsunami</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Gelombang laut raksasa yang menerjang daratan setelah gempa dangkal berdaya dorong vertikal di palung laut lepas.
+            </p>
+<div class="space-y-2 mb-4 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+<div class="text-xs font-semibold text-secondary">Ciri-ciri Utama:</div>
+<ul class="text-xs text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Air laut mendadak surut drastis hingga karang terekspos</li>
+<li>Aroma belerang garam pekat menusuk hidung</li>
+<li>Terdengar deru gelegar seperti kereta ekspres mendekat</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs text-secondary font-semibold">
+<span>Tindakan: Lari ke tempat tinggi &gt;20 meter</span>
+<span class="material-symbols-outlined text-sm">height</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-btn text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-1.5 active:scale-95" onclick="openDisasterModal('tsunami')">
+<span>Pelajari Selengkapnya (Learn More)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Gunung Meletus -->
+<div class="rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Erupsi kolom abu vulkanik dan aliran lava pijar gunung berapi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwJwPD6OJdOjQkufDakICGwGU4hqwZ5W4_cXiODSuHw2XwUEmHjKX7o63h-eMIgfhaBk_CNGoLg0JtP0xF8ZqEZwtF1MtSz3T-__UpmSoUm0Zp5bCEOC5QUb2yKSllI_95GdQCgjHejOS3st44LuU1YJ3EzAOLDUFW7u3n3n-t5biZ7Jar-KfM3Rq3fRbkM-pdfnLM5mTD1tMnhCETpI83EBPWPNtHYSCyq8MjbnHBXFryLQ2AJKQE">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-tertiary-container text-on-tertiary-container font-label-badge text-label-badge shadow-md">Tingkat: Waspada</span>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 text-white">
+<div class="w-8 h-8 rounded-lg bg-tertiary/80 backdrop-blur-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">volcano</span>
+</div>
+<span class="text-xs font-semibold drop-shadow">Vulkanologi</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Gunung Meletus (Erupsi)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Pelepasan material vulkanik berupa awan panas (wedhus gembel), lava pijar, dan lontaran batu pijar kawah.
+            </p>
+<div class="space-y-2 mb-4 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+<div class="text-xs font-semibold text-tertiary">Ciri-ciri Utama:</div>
+<ul class="text-xs text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Suhu lereng melonjak drastis dan mata air mengering</li>
+<li>Tumbuhan di puncak mendadak layu terpapar uap panas</li>
+<li>Gempa vulkanik berkala dengan frekuensi kian rapat</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs text-tertiary font-semibold">
+<span>Tindakan: Kenakan masker &amp; jauhi radius KRB</span>
+<span class="material-symbols-outlined text-sm">masks</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-tertiary hover:bg-tertiary-container text-on-tertiary font-label-btn text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-1.5 active:scale-95" onclick="openDisasterModal('gunung-meletus')">
+<span>Pelajari Selengkapnya (Learn More)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banjir Bandang -->
+<div class="rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Evakuasi perahu karet dalam kepungan banjir bandang berarus deras" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjgSwOgx0e7AJjFzakm7U6avSVCD8tFOZUH8ZCENXDO5dMJor0uRQggEMJr6rypcRFmZGRa-NDLLhkvEvL1LbTJLwxJgk6Ca2jWo_DffXDUVE-OWqSLyP2A-mO2FhlLYnNO1CLTgwoGUY-BTbKhy9NIO5LDP2p8_tDuM-i8obfeQahU3X0doTBdv6PHBDW2-mUzodxiEhOc4oBoLKhzD6lM6IDet8zBe5UkRXoS6tscre1xbC2RlE_">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-primary text-on-primary font-label-badge text-label-badge shadow-md">Tingkat: Tinggi</span>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 text-white">
+<div class="w-8 h-8 rounded-lg bg-primary-container/80 backdrop-blur-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">flood</span>
+</div>
+<span class="text-xs font-semibold drop-shadow">Hidrometeorologi</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Banjir Bandang</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Aliran air bervolume luar biasa besar dari hulu yang menyapu lembah sungai secara mendadak membawa sedimen kayu.
+            </p>
+<div class="space-y-2 mb-4 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+<div class="text-xs font-semibold text-primary">Ciri-ciri Utama:</div>
+<ul class="text-xs text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Air sungai berubah pekat kecokelatan membawa ranting</li>
+<li>Debit sungai menyusut drastis akibat terbendung di hulu</li>
+<li>Suara benturan batu-batu besar terbawa derasnya arus</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs text-primary font-semibold">
+<span>Tindakan: Evakuasi menjauh dari bantaran sungai</span>
+<span class="material-symbols-outlined text-sm">nordic_walking</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-btn text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-1.5 active:scale-95" onclick="openDisasterModal('banjir')">
+<span>Pelajari Selengkapnya (Learn More)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Tanah Longsor -->
+<div class="rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Tanah longsor meruntuhkan lereng perbukitan dan menutupi badan jalan raya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1h3aStfZnXWFRY74Ep1jMy8jZ0McqjbKM1ndnpS27tJHrUzUqFDj9PwquC4oU4nzp-cftwJTi54C1y0gLy2sLezBBXR5PTiao8keoLD9cdxRUOZbcE7wx2ayMU-wr9hwWt86yjma3Ad09lIBSTceZW8FTHLx1j-biQvHxoGnRYmHWN5SED-Mq5s_LeKQNPqGcxnNRfjdSkWAle88kaOI8QDE5QrCW9DprZbZ_Cvag1EPek4syrr5F">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-error text-on-error font-label-badge text-label-badge shadow-md">Tingkat: Tinggi</span>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 text-white">
+<div class="w-8 h-8 rounded-lg bg-tertiary/80 backdrop-blur-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">landslide</span>
+</div>
+<span class="text-xs font-semibold drop-shadow">Geomorfologi</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Tanah Longsor</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Pergerakan massa batuan atau tanah menuruni lereng tebing terjal akibat jenuh air hujan terus menerus.
+            </p>
+<div class="space-y-2 mb-4 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+<div class="text-xs font-semibold text-tertiary">Ciri-ciri Utama:</div>
+<ul class="text-xs text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Muncul retakan memanjang di jalan setapak atau lereng</li>
+<li>Tiang listrik, tiang telepon, dan pohon tampak miring</li>
+<li>Pintu dan jendela rumah di sekitar lereng macet membuka</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs text-tertiary font-semibold">
+<span>Tindakan: Segera tinggalkan zona lereng rawan</span>
+<span class="material-symbols-outlined text-sm">directions_run</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-tertiary hover:bg-tertiary-container text-on-tertiary font-label-btn text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-1.5 active:scale-95" onclick="openDisasterModal('longsor')">
+<span>Pelajari Selengkapnya (Learn More)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Puting Beliung -->
+<div class="rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/30 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container">
+<img alt="Pusaran angin puting beliung corong hitam menjulang dari awan cumulonimbus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpHWimWS09WVmzZlzmgAZvGcj1W1czshsJMwwrF2Bn6lVtQyJKKmD8bfb9alqHn5JtsjLOvfhAv12_moHf9oexWZIYRruFE9eeLZjiGNdAHcnZbU-IZK-OebmUIPtjhGzeOp1zyGJ35TYl7mxjjZ8rpwIMjlW3zWHwjH6j7dkoFTY0MH8K2kvHY1rX1SU_iav7F2tQ-EGU292kyGQ2yf2ySHJSF_QIJOUSJEMmA7clS4GzmEkU9BKx">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-badge text-label-badge shadow-md">Tingkat: Lokal Ekstrem</span>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 text-white">
+<div class="w-8 h-8 rounded-lg bg-on-surface-variant/80 backdrop-blur-sm flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">cyclone</span>
+</div>
+<span class="text-xs font-semibold drop-shadow">Atmosferik</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col flex-1 justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Angin Puting Beliung</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Pusaran angin lokal berkecepatan tinggi yang berputar keluar dari dasar awan Cumulonimbus (Cb) pekat.
+            </p>
+<div class="space-y-2 mb-4 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+<div class="text-xs font-semibold text-on-surface">Ciri-ciri Utama:</div>
+<ul class="text-xs text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Udara terasa luar biasa gerah dan menyengat sejak pagi</li>
+<li>Awan hitam berbentuk bunga kol menjulang tinggi pekat</li>
+<li>Dahan pohon bergoyang hebat diikuti pusaran belalai angin</li>
+</ul>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs text-on-surface font-semibold">
+<span>Tindakan: Masuk ke bangunan kokoh, jauhi jendela</span>
+<span class="material-symbols-outlined text-sm">roofing</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-on-surface-variant hover:bg-on-surface text-surface font-label-btn text-xs font-semibold transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-1.5 active:scale-95" onclick="openDisasterModal('puting-beliung')">
+<span>Pelajari Selengkapnya (Learn More)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== POP-UP MODAL EDUKASI BENCANA DETAIL ==================== -->
+<div aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300 ease-out" id="historyModal"><div class="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity duration-300" onclick="closeHistoryModal()"></div><div class="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-surface-container-lowest rounded-3xl shadow-2xl border border-outline-variant/40 overflow-hidden transform scale-95 transition-all duration-300 ease-out z-10" id="historyModalBox"><div class="px-6 py-4 border-b border-outline-variant/30 flex items-center justify-between bg-surface-container-low/60 backdrop-blur-md sticky top-0 z-20"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center" id="histIconWrap"><span class="material-symbols-outlined text-2xl" id="histIcon">history_edu</span></div><div><div class="flex items-center gap-2"><h3 class="font-headline-md text-xl md:text-2xl font-bold text-on-surface" id="histTitle">Kilas Sejarah Bencana</h3><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-error text-on-error" id="histYear">2004</span></div><p class="text-xs text-on-surface-variant" id="histLocation">Lokasi Kejadian Bencana</p></div></div><button aria-label="Tutup Dialog" class="w-10 h-10 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" onclick="closeHistoryModal()"><span class="material-symbols-outlined">close</span></button></div><div class="overflow-y-auto px-6 py-6 space-y-6 flex-1 text-on-surface"><div class="grid grid-cols-1 md:grid-cols-3 gap-3"><div class="md:col-span-2 h-64 rounded-2xl overflow-hidden relative shadow-sm"><img alt="Dokumentasi Kejadian" class="w-full h-full object-cover" id="histMainImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOGKXXh1dVH3YnogouVo-heyVgO2euucy55A7_hB2HHrOAPr8B6GfkePjzLTHulMbuHDODlJgxnBmj9iD9VD7TowOAV4RifsEe6YbZWI7NDGEcWvSDrx3kfAq8_8mJhgXBcF9HiKHwckA0tt1LIbiwJqya3TYQNVWhV2hEhRqIE_9PrYddpjxgj1gJXX-tcsC5mRbAWX9dYK7IstVN6LPIYMlZS6NUzVBfmb6Eu8hc1h5SbAjMV-5R"><div class="absolute bottom-2 left-2 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white text-xs" id="histMainCap">Foto Dokumentasi Utama Lapangan</div></div><div class="h-64 rounded-2xl overflow-hidden relative shadow-sm"><img alt="Dokumentasi Penyelamatan" class="w-full h-full object-cover" id="histSecImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAnlpCX7ciKvQ4q-l56uM81RfB1p9GZ_sf5O04TFTrSWWiHEM-rH6Du5M6S7yNpzYfhlabYH255zmZHXge58eVLWi_WzQi7VVosU8irEUV_D6exhGkYFJqQQb4gy2V1lNAUzVe8jpq_WIA9VMdDq_zUPvTeJwg9TpFMrISYApIj864MVIJhOc-vj7Bf2hJFBf_zrycrRwsQ9DwV9ygWtGyd2G3TDZ_yNZPpon9z7_Cm9Qlzs9CgtNZ"><div class="absolute bottom-2 left-2 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white text-xs" id="histSecCap">Foto Penanganan dan Evakuasi</div></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="histMetrics"><div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20"><div class="text-xs text-on-surface-variant mb-1">Kekuatan / Skala</div><div class="font-headline-sm text-lg font-bold text-primary" id="metricMagnitude">M 9.1 - 9.3</div></div><div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20"><div class="text-xs text-on-surface-variant mb-1">Korban Jiwa / Terdampak</div><div class="font-headline-sm text-lg font-bold text-error" id="metricCasualties">&gt;220.000 Jiwa</div></div><div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/20"><div class="text-xs text-on-surface-variant mb-1">Waktu &amp; Tanggal</div><div class="font-headline-sm text-lg font-bold text-secondary" id="metricDate">26 Desember 2004</div></div></div><div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/20"><h4 class="font-headline-sm text-sm font-bold text-primary mb-2 flex items-center gap-1.5"><span class="material-symbols-outlined text-base">schedule</span><span>Kronologi Peristiwa Bencana</span></h4><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" id="histChronology">Kronologi kejadian terperinci.</p></div><div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 shadow-sm"><h4 class="font-headline-sm text-base font-bold text-on-surface mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-secondary">lightbulb</span><span>Pelajaran Berharga &amp; Tonggak Mitigasi Modern</span></h4><ul class="text-xs text-on-surface-variant space-y-2 list-disc list-inside leading-relaxed" id="histLessons"><li>Pelajaran mitigasi dari peristiwa bencana terkait.</li></ul></div></div><div class="px-6 py-4 border-t border-outline-variant/30 flex items-center justify-between bg-surface-container-low/40"><span class="text-xs text-on-surface-variant">Arsip Sejarah &amp; Edukasi SafeSiaga</span><button class="px-5 py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold shadow transition-all" onclick="closeHistoryModal()">Tutup Kilas Sejarah</button></div></div></div><div aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300 ease-out" id="disasterModal">
+<!-- Backdrop Blur Layer -->
+<div class="fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300" onclick="closeDisasterModal()"></div>
+<!-- Modal Window -->
+<div class="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-surface-container-lowest rounded-3xl shadow-2xl border border-outline-variant/40 overflow-hidden transform scale-95 transition-all duration-300 ease-out z-10" id="disasterModalBox">
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-outline-variant/30 flex items-center justify-between bg-surface-container-low/60 backdrop-blur-md sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center" id="modalIconWrap">
+<span class="material-symbols-outlined text-2xl" id="modalIcon">earthquake</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-xl md:text-2xl font-bold text-on-surface" id="modalTitle">Gempa Bumi (Tektonik &amp; Vulkanik)</h3>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold" id="modalRiskBadge">Tinggi</span>
+</div>
+<p class="text-xs text-on-surface-variant" id="modalCategory">Kategori Bahaya Geologis Nasional</p>
+</div>
+</div>
+<button aria-label="Tutup Dialog" class="w-10 h-10 rounded-full hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" onclick="closeDisasterModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Scrollable Content -->
+<div class="overflow-y-auto px-6 py-6 space-y-6 flex-1 text-on-surface">
+<!-- Media Gallery Banner -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="md:col-span-2 h-64 rounded-2xl overflow-hidden relative shadow-sm">
+<img alt="Dokumentasi Bencana Utama" class="w-full h-full object-cover" id="modalMainImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCFG9ycD6ehRNUFGsAJylqxPhmg8sjAUm9Ehf_Qblg0Ttfd2XHH7f45fpSAaQAbPvVqzXMaot6tZo0_M8Jnc-P4FefUGbIULFF8B7vevs68ZAp3pifJNC5iBxPsuz13uj3KgtaT5HFwMt4WvRztgGfqzyshxeOCzw6gOEP2Ib6LqHWLCKqgJrQsmhyRxy9fjqVW1jPC_VKF3nFJnSSDpKC7pLBB6ixskddegtv30xY6g6WZjShZK-t">
+<div class="absolute bottom-2 left-2 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white text-xs" id="modalMainImgCaption">Dokumentasi Kerusakan &amp; Situasi Lapangan</div>
+</div>
+<div class="h-64 rounded-2xl overflow-hidden relative shadow-sm">
+<img alt="Penanganan dan Protokol Lapangan" class="w-full h-full object-cover" id="modalSecondaryImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzsf1FTLrpq5emPUNps6xTCIQaN29QWKC7XaavdVwo3X93TSUoRo6YMAZ0asvxK86uBfpjPb2b_AkKJyd22xo_QB1OoZTteGMxgqXUhN8ThEO2QIImnB8fCqibbOSsBU42CacGJwowK1MXYWoUJD5J92-czqJSV4i3EQdPrIHSUMANealIto5e4z41KP7c9J_CjrXeP-M9sjC67IQ4NEv-6IhMrUGLyMSKWLQ4oJCurrU5MXe5c1xK">
+<div class="absolute bottom-2 left-2 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white text-xs" id="modalSecImgCaption">Protokol Evakuasi Lapangan</div>
+</div>
+</div>
+<!-- Deskripsi Lengkap & Penyebab Ilmiah -->
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/20">
+<h4 class="font-headline-sm text-sm font-bold text-primary mb-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">info</span>
+<span>Deskripsi Ilmiah &amp; Karakteristik Terjadinya</span>
+</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" id="modalScientificDesc">
+          Gempa bumi di Indonesia didominasi oleh pergerakan lempeng Indo-Australia yang menunjam ke bawah lempeng Eurasia dengan kecepatan 5-7 cm per tahun di sepanjang zona subduksi barat Sumatera, selatan Jawa, hingga Nusa Tenggara dan Busur Banda.
+        </p>
+</div>
+<!-- Bento 2 Kolom: Ciri Awal vs Faktor Pemicu -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-5 rounded-2xl bg-surface-container-low/80 border border-outline-variant/20">
+<h4 class="font-headline-sm text-sm font-bold text-on-surface mb-3 flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-base">warning</span>
+<span>Ciri-ciri &amp; Gejala Awal Terperinci</span>
+</h4>
+<ul class="text-xs text-on-surface-variant space-y-2 list-disc list-inside leading-relaxed" id="modalDetailedSigns">
+<li>Perilaku gelisah tiba-tiba pada hewan ternak, unggas, serta serangga yang berhamburan.</li>
+<li>Fluktuasi air sumur (tiba-tiba berbau lumpur, keruh, atau debit air mendadak turun drastis).</li>
+<li>Suara dentuman frekuensi rendah dari dasar tanah beberapa detik sebelum getaran primer tiba.</li>
+</ul>
+</div>
+<div class="p-5 rounded-2xl bg-surface-container-low/80 border border-outline-variant/20">
+<h4 class="font-headline-sm text-sm font-bold text-on-surface mb-3 flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-base">hub</span>
+<span>Faktor Pemicu Geologis &amp; Klimatologi</span>
+</h4>
+<ul class="text-xs text-on-surface-variant space-y-2 list-disc list-inside leading-relaxed" id="modalCauses">
+<li>Pelepasan energi elastis dari akumulasi regangan tektonik pada patahan aktif darat.</li>
+<li>Aktivitas migrasi magma pada dapur magma gunung api aktif yang memicu tremor vulkanik.</li>
+<li>Runtuhan gua bawah tanah atau aktivitas peledakan berskala industri masif.</li>
+</ul>
+</div>
+</div>
+<!-- Protokol Langkah Evakuasi Terjadwal -->
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 shadow-sm">
+<h4 class="font-headline-sm text-base font-bold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">timer</span>
+<span>Protokol Respon Darurat Berdasarkan Menit Kritis</span>
+</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="modalTimelineGrid">
+<div class="p-3.5 rounded-xl bg-primary/5 border-l-4 border-primary">
+<div class="text-xs font-bold text-primary mb-1">Menit 0 - 2 (Detik Awal)</div>
+<p class="text-xs text-on-surface-variant" id="modalTime0">Merunduk di bawah meja kokoh, lindungi kepala dan leher (Drop, Cover, Hold On). Jauhi kaca jendela.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-tertiary/5 border-l-4 border-tertiary">
+<div class="text-xs font-bold text-tertiary mb-1">Menit 2 - 15 (Setelah Guncangan)</div>
+<p class="text-xs text-on-surface-variant" id="modalTime2">Matikan kompor &amp; MCB listrik. Keluar dengan tenang memakai tangga darurat membawa Tas Siaga.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-secondary/5 border-l-4 border-secondary">
+<div class="text-xs font-bold text-secondary mb-1">Fase Evakuasi Lapangan</div>
+<p class="text-xs text-on-surface-variant" id="modalTimeEvac">Berkumpul di titik kumpul terbuka bebas tiang listrik. Pantau peringatan tsunami BMKG selama 30 menit.</p>
+</div>
+</div>
+</div>
+<!-- Informasi Zona Rawan & Hotline BNPB -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-2xl bg-surface-container-high/60 gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">pin_drop</span>
+<div>
+<div class="text-xs font-bold text-on-surface" id="modalZoneTitle">Wilayah Paling Rawan di Indonesia:</div>
+<div class="text-xs text-on-surface-variant" id="modalZoneDesc">Sumatera Barat, Selatan Jawa, Bali-Lombok, Flores, Sulawesi Tengah, Maluku, &amp; Papua.</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<a class="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-semibold flex items-center gap-1.5 shadow hover:bg-primary-container transition-all" href="tel:117">
+<span class="material-symbols-outlined text-sm">call</span>
+<span>Call Center BNPB (117)</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Modal Footer Actions -->
+<div class="px-6 py-4 border-t border-outline-variant/30 flex items-center justify-between bg-surface-container-low/40">
+<span class="text-xs text-on-surface-variant">Sumber Data: BNPB &amp; BMKG Republik Indonesia</span>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-xl border border-outline-variant hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors" onclick="navigator.clipboard?.writeText(window.location.href); alert('Tautan panduan mitigasi telah disalin!');">
+            Bagikan Panduan
+          </button>
+<button class="px-5 py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold shadow transition-all" onclick="closeDisasterModal()">
+            Tutup Panduan
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== SEKSI 3: PANDUAN ANTISIPASI & KESIAPSIAGAAN (#antisipasi) ==================== -->
+<section class="py-24 md:py-32 bg-gradient-to-b from-[#fef3c7] via-[#ecfdf5] to-[#eff6ff] relative" id="antisipasi">
+<div class="max-w-7xl mx-auto px-gutter-desktop">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="inline-block px-3.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-badge text-label-badge uppercase tracking-widest mb-3">
+          KESIAPSIAGAAN KELUARGA
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+          Panduan Antisipasi &amp; Aksi Nyata Kesiapsiagaan
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Struktur mitigasi berkesinambungan sebelum, saat, hingga setelah bencana melanda wilayah tempat tinggal Anda.
+        </p>
+</div>
+<!-- 3 Stages Timeline Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+<!-- Pra-Bencana -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/40 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full flex items-start justify-end p-4">
+<span class="font-display-hero text-2xl text-primary/30">01</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">rule</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Pra-Bencana</h3>
+<p class="text-xs text-primary font-bold uppercase tracking-wider mb-4">Fase Mitigasi &amp; Pencegahan</p>
+<ul class="space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Identifikasi jalur evakuasi resmi dan tentukan titik kumpul aman keluarga.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Kencangkan furnitur berat (lemari, rak) ke dinding agar tidak mudah tumbang.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Siapkan Tas Siaga Bencana (72 jam) di dekat pintu keluar utama rumah.</span>
+</li>
+</ul>
+</div>
+<!-- Saat Terjadi Bencana -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/40 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary/5 rounded-bl-full flex items-start justify-end p-4">
+<span class="font-display-hero text-2xl text-tertiary/30">02</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">crisis_alert</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Saat Bencana</h3>
+<p class="text-xs text-tertiary font-bold uppercase tracking-wider mb-4">Fase Tanggap Darurat</p>
+<ul class="space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary text-base">check_circle</span>
+<span>Tetap tenang dan kendalikan kepanikan agar pikiran jernih mengambil keputusan.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary text-base">check_circle</span>
+<span>Padamkan saklar listrik utama serta kompor gas sebelum meninggalkan tempat.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary text-base">check_circle</span>
+<span>Jangan gunakan lift; selalu gunakan tangga darurat saat keluar dari gedung bertingkat.</span>
+</li>
+</ul>
+</div>
+<!-- Pasca-Bencana -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/40 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full flex items-start justify-end p-4">
+<span class="font-display-hero text-2xl text-secondary/30">03</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Pasca-Bencana</h3>
+<p class="text-xs text-secondary font-bold uppercase tracking-wider mb-4">Fase Pemulihan Awal</p>
+<ul class="space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span>Periksa kondisi fisik diri sendiri dan orang sekitar terhadap potensi luka robek.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span>Waspadai korsleting kabel terkelupas serta retakan dinding struktur rapuh.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span>Dengarkan saluran komunikasi resmi radio/BMKG untuk perkembangan informasi lanjutan.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Tas Siaga Bencana Interactive Checklist Module -->
+<div class="rounded-3xl bg-surface-container-lowest/90 backdrop-blur-xl border border-outline-variant/30 p-space-lg md:p-10 shadow-lg">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+<div>
+<div class="inline-flex items-center gap-2 text-secondary font-bold text-xs uppercase tracking-wider mb-2">
+<span class="material-symbols-outlined text-lg">backpack</span>
+<span>Standar BNPB &amp; Palang Merah</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Daftar Tas Siaga Bencana (72 Hours Survival Kit)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pastikan ransel tahan air Anda berisi 6 kompartemen esensial ini sebelum keadaan darurat:</p>
+</div>
+<div class="px-5 py-3 rounded-2xl bg-secondary-container/30 text-on-secondary-container font-label-btn text-label-btn flex items-center gap-2">
+<span class="material-symbols-outlined">verified</span>
+<span>Wajib Diperiksa Tiap 6 Bulan</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Item 1 -->
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-outline-variant/20">
+<input checked="" class="mt-1 rounded text-primary focus:ring-primary h-4 w-4" type="checkbox">
+<div>
+<div class="font-headline-sm text-headline-sm text-sm text-on-surface font-semibold">Dokumen Penting Kedap Air</div>
+<div class="text-xs text-on-surface-variant">KTP, KK, Ijazah, Polis Asuransi, serta sertifikat tanah yang dibungkus plastik zippel.</div>
+</div>
+</label>
+<!-- Item 2 -->
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-outline-variant/20">
+<input checked="" class="mt-1 rounded text-primary focus:ring-primary h-4 w-4" type="checkbox">
+<div>
+<div class="font-headline-sm text-headline-sm text-sm text-on-surface font-semibold">Kotak P3K &amp; Obat Rutin Pribadi</div>
+<div class="text-xs text-on-surface-variant">Plester, betadine, perban, parasetamol, serta persediaan obat resep bagi lansia.</div>
+</div>
+</label>
+<!-- Item 3 -->
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-outline-variant/20">
+<input checked="" class="mt-1 rounded text-primary focus:ring-primary h-4 w-4" type="checkbox">
+<div>
+<div class="font-headline-sm text-headline-sm text-sm text-on-surface font-semibold">Makanan Siap Santap &amp; Air Minum</div>
+<div class="text-xs text-on-surface-variant">Biskuit berkalori tinggi, makanan kaleng ringkas, dan air mineral botol steril minimal 3 liter.</div>
+</div>
+</label>
+<!-- Item 4 -->
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-outline-variant/20">
+<input checked="" class="mt-1 rounded text-primary focus:ring-primary h-4 w-4" type="checkbox">
+<div>
+<div class="font-headline-sm text-headline-sm text-sm text-on-surface font-semibold">Senter &amp; Baterai Cadangan</div>
+<div class="text-xs text-on-surface-variant">Penerangan darurat LED tahan guncangan saat jaringan kelistrikan padam total.</div>
+</div>
+</label>
+<!-- Item 5 -->
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-outline-variant/20">
+<input checked="" class="mt-1 rounded text-primary focus:ring-primary h-4 w-4" type="checkbox">
+<div>
+<div class="font-headline-sm text-headline-sm text-sm text-on-surface font-semibold">Peluit Penyelamat (Rescue Whistle)</div>
+<div class="text-xs text-on-surface-variant">Alat pemancar sinyal suara darurat berfrekuensi tinggi untuk menarik atensi tim SAR.</div>
+</div>
+</label>
+<!-- Item 6 -->
+<label class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-outline-variant/20">
+<input checked="" class="mt-1 rounded text-primary focus:ring-primary h-4 w-4" type="checkbox">
+<div>
+<div class="font-headline-sm text-headline-sm text-sm text-on-surface font-semibold">Powerbank &amp; Radio Saku FM/AM</div>
+<div class="text-xs text-on-surface-variant">Menjaga perangkat gawai tetap aktif serta menyimak siaran darurat frekuensi darat.</div>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SEKSI 4: FASE EVALUASI & PEMULIHAN (#evaluasi) ==================== -->
+<section class="py-24 md:py-32 bg-gradient-to-b from-[#e0e7ff] via-[#f3e8ff] to-[#f8fafc] relative" id="evaluasi">
+<div class="max-w-7xl mx-auto px-gutter-desktop">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="inline-block px-3.5 py-1 rounded-full bg-primary-container/10 text-primary font-label-badge text-label-badge uppercase tracking-widest mb-3">
+          PASCABENCANA &amp; TANGGUNG JAWAB SOSIAL
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+          Fase Evaluasi &amp; Rekonstruksi Berkelanjutan
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Empat pilar pemulihan pascabencana untuk mengembalikan kestabilan sosial ekonomi dan membangun ketahanan masyarakat yang lebih adaptif.
+        </p>
+</div>
+<!-- 4 Core Pillars (Styling matching reference aesthetic cleanly) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+<!-- Pillar 1: Impact -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 flex items-start gap-5">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed/60 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">view_in_ar</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Impact</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-3">
+              Evaluasi mendalam mengenai dampak sosial, psikologis, dan kerugian ekonomi yang ditimbulkan serta pemetaan komprehensif bagi kebutuhan primer pengungsi.
+            </p>
+<div class="text-xs text-primary font-semibold flex items-center gap-1">
+<span>Audit Kerusakan &amp; Kerugian Wilayah</span>
+<span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+</div>
+<!-- Pillar 2: Response -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 flex items-start gap-5">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-fixed/60 text-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">ecg_heart</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Response</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-3">
+              Evaluasi kecepatan tanggap darurat, efektivitas rantai logistik bantuan pangan, serta koordinasi lintas lembaga medis lapangan dan tim SAR.
+            </p>
+<div class="text-xs text-tertiary font-semibold flex items-center gap-1">
+<span>Kecepatan Distribusi Logistik</span>
+<span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+</div>
+<!-- Pillar 3: Preparedness -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 flex items-start gap-5">
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed/60 text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">assignment</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Preparedness</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-3">
+              Penyempurnaan sistem sensor peringatan dini (Early Warning System), kurikulum simulasi bencana bagi sekolah, serta literasi mitigasi warga.
+            </p>
+<div class="text-xs text-secondary font-semibold flex items-center gap-1">
+<span>Peningkatan Ketangguhan Komunitas</span>
+<span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+</div>
+<!-- Pillar 4: Recovery -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 flex items-start gap-5">
+<div class="w-14 h-14 rounded-2xl bg-[#ede9fe] text-[#6d28d9] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">home_repair_service</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Recovery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-3">
+              Rekonstruksi hunian tetap bersertifikasi tahan gempa, pemulihan sarana air bersih, dan pendampingan trauma healing bagi anak-anak terdampak.
+            </p>
+<div class="text-xs text-[#6d28d9] font-semibold flex items-center gap-1">
+<span>Pembangunan Kembali yang Lebih Baik</span>
+<span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SEKSI 5: KISAH, REFLEKSI & INSPIRASI (#inspirasi) ==================== -->
+<section class="py-24 md:py-32 bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a] text-on-primary relative overflow-hidden" id="inspirasi">
+<!-- Subtle Isometric Grid Pattern Overlay -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 32px 32px;"></div>
+<div class="max-w-7xl mx-auto px-gutter-desktop relative z-10">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="inline-block px-3.5 py-1 rounded-full bg-primary-container/30 text-surface-variant font-label-badge text-label-badge uppercase tracking-widest mb-3 border border-surface-container-lowest/15">
+          REFLEKSI &amp; NILAI KEMANUSIAAN
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-surface-container-lowest mb-4">
+          Suara Kemanusiaan &amp; Refleksi Bersama
+        </h2>
+<p class="font-body-md text-body-md text-surface-variant leading-relaxed">
+          Kutipan bermakna yang memperkuat komitmen kita untuk senantiasa hadir dan saling menguatkan dalam menghadapi ujian alam.
+        </p>
+</div>
+<!-- Inspirational Quotes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+<!-- Quote 1 -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest/5 backdrop-blur-xl border border-surface-container-lowest/15 hover:border-primary-fixed/40 transition-all duration-300 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-primary-fixed mb-4">format_quote</span>
+<p class="font-headline-sm text-headline-sm font-normal italic text-surface-container-high mb-8 leading-relaxed">
+              "Kesiapsiagaan adalah kunci untuk mengurangi dampak bencana alam. Edukasi dan pelatihan harus menjadi prioritas utama setiap rumah tangga."
+            </p>
+</div>
+<div class="flex items-center gap-4 pt-4 border-t border-surface-container-lowest/10">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary font-bold flex items-center justify-center text-sm shadow-md">
+              AA
+            </div>
+<div>
+<div class="font-headline-sm text-sm text-surface-bright font-semibold">Dr. Anindita Arya</div>
+<div class="text-xs text-secondary-fixed">Ahli Mitigasi &amp; Geofisika</div>
+</div>
+</div>
+</div>
+<!-- Quote 2 -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest/5 backdrop-blur-xl border border-surface-container-lowest/15 hover:border-primary-fixed/40 transition-all duration-300 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-secondary-fixed mb-4">format_quote</span>
+<p class="font-headline-sm text-headline-sm font-normal italic text-surface-container-high mb-8 leading-relaxed">
+              "Tidak ada yang bisa menghentikan amukan badai, tapi kita selalu bisa belajar bagaimana cara berlayar bersama di tengah gelombangnya."
+            </p>
+</div>
+<div class="flex items-center gap-4 pt-4 border-t border-surface-container-lowest/10">
+<div class="w-12 h-12 rounded-full bg-secondary text-on-secondary font-bold flex items-center justify-center text-sm shadow-md">
+              RK
+            </div>
+<div>
+<div class="font-headline-sm text-sm text-surface-bright font-semibold">Rendra Kusuma</div>
+<div class="text-xs text-secondary-fixed">Penulis &amp; Relawan Lapangan</div>
+</div>
+</div>
+</div>
+<!-- Quote 3 -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest/5 backdrop-blur-xl border border-surface-container-lowest/15 hover:border-primary-fixed/40 transition-all duration-300 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-4">format_quote</span>
+<p class="font-headline-sm text-headline-sm font-normal italic text-surface-container-high mb-8 leading-relaxed">
+              "Empati adalah cara paling mudah untuk membantu sesama, namun edukasi adalah cara terbaik dan paling abadi untuk melindungi mereka."
+            </p>
+</div>
+<div class="flex items-center gap-4 pt-4 border-t border-surface-container-lowest/10">
+<div class="w-12 h-12 rounded-full bg-tertiary text-on-tertiary font-bold flex items-center justify-center text-sm shadow-md">
+              YE
+            </div>
+<div>
+<div class="font-headline-sm text-sm text-surface-bright font-semibold">Yuma Eka</div>
+<div class="text-xs text-tertiary-fixed">Inisiator SafeSiaga</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SEKSI 6: TIM PENGEMBANG (#tim) ==================== -->
+<section class="py-24 md:py-32 bg-gradient-to-b from-[#f8fafc] via-[#eef2ff] to-[#f0f4f8] relative" id="tim">
+<div class="max-w-7xl mx-auto px-gutter-desktop">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary font-label-badge text-label-badge uppercase tracking-widest mb-3">
+          DI BALIK LAYAR
+        </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+          Tim Pengembang SafeSiaga
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Mahasiswa Sistem Informasi yang berdedikasi membangun platform edukasi mitigasi bencana demi masyarakat Indonesia yang lebih tangguh dan berdaya.
+        </p>
+</div>
+<!-- Developer Team Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+<!-- Member 1: Yuma Eka -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl border border-outline-variant/30 text-center transition-all duration-300 group">
+<div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 p-1 bg-gradient-to-tr from-primary to-secondary-container shadow-md group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover rounded-full" src="../../assets/yuma.jpeg" alt="Foto Profil Yuma Eka">
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Yuma Eka</h3>
+<span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">Lead Developer</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+            Pengembangan backend, arsitektur frontend interaktif, integrasi database darurat, dan keandalan performa sistem.
+          </p>
+<div class="flex items-center justify-center gap-3 text-on-surface-variant">
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" href="#tim">
+<span class="material-symbols-outlined text-sm">code</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors" href="#tim">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+</div>
+</div>
+<!-- Member 2: Thaqif Haris -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl border border-outline-variant/30 text-center transition-all duration-300 group">
+<div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 p-1 bg-gradient-to-tr from-primary-container to-tertiary-fixed shadow-md group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover rounded-full" src="../../assets/thaqep.jpeg" alt="Foto Profil Thaqif Haris">
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Thaqif Haris</h3>
+<span class="inline-block px-3 py-1 rounded-full bg-secondary/10 text-secondary text-xs font-semibold mb-4">UI/UX Designer</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+            Riset pengguna, perancangan desain antarmuka responsif, kurasi visual, perancangan prototipe interaktif, dan identitas merek.
+          </p>
+<div class="flex items-center justify-center gap-3 text-on-surface-variant">
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors" href="#tim">
+<span class="material-symbols-outlined text-sm">brush</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors" href="#tim">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+</div>
+</div>
+<!-- Member 3: Latiful Qolbi -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest shadow-sm hover:shadow-xl border border-outline-variant/30 text-center transition-all duration-300 group">
+<div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 p-1 bg-gradient-to-tr from-tertiary to-secondary shadow-md group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover rounded-full" src="../../assets/obi.jpeg" alt="Foto Profil Latiful Qolbi (Obi)">
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Latiful Qolbi</h3>
+<span class="inline-block px-3 py-1 rounded-full bg-tertiary/10 text-tertiary text-xs font-semibold mb-4">Content Writer</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+            Penyusunan materi edukasi berbasis riset resmi BMKG dan BNPB, standarisasi komunikasi krisis, serta penulisan panduan mitigasi.
+          </p>
+<div class="flex items-center justify-center gap-3 text-on-surface-variant">
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-tertiary hover:text-on-tertiary flex items-center justify-center transition-colors" href="#tim">
+<span class="material-symbols-outlined text-sm">edit_note</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-tertiary hover:text-on-tertiary flex items-center justify-center transition-colors" href="#tim">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SEKSI 7: FORM SARAN & MASUKAN (#saran) ==================== -->
+<section class="py-24 md:py-32 bg-gradient-to-b from-[#f0f4f8] via-[#e2e8f0] to-[#cbd5e1] relative" id="saran">
+<div class="max-w-4xl mx-auto px-gutter">
+<!-- Dark Elevated Glass Container matching style rules -->
+<div class="rounded-3xl bg-[#0f172a] text-on-primary p-8 md:p-14 shadow-2xl border border-surface-container-lowest/15 relative overflow-hidden">
+<!-- Top ambient glow edge -->
+<div class="absolute -top-24 -left-24 w-72 h-72 bg-primary/30 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-72 h-72 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 text-center max-w-2xl mx-auto mb-10">
+<h2 class="font-headline-lg text-headline-lg text-surface-container-lowest mb-3">Ada Saran untuk Kami?</h2>
+<p class="font-body-md text-body-md text-surface-variant">
+            Kami terus berkembang. Sampaikan kritik, tanggapan, atau rekomendasi fitur edukasi Anda untuk melindungi masyarakat lebih baik lagi.
+          </p>
+</div>
+<form class="relative z-10 space-y-6 max-w-2xl mx-auto" onsubmit="event.preventDefault(); alert('Terima kasih! Pesan dan saran Anda telah tersimpan untuk peningkatan SafeSiaga.');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block font-headline-sm text-xs font-semibold text-surface-container-high mb-2" for="name">Nama Lengkap</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest/10 border border-surface-container-lowest/20 text-on-primary placeholder-surface-variant/50 focus:border-primary-container focus:ring-2 focus:ring-primary-container/40 outline-none transition-all" id="name" placeholder="Masukkan nama Anda..." required="" type="text">
+</div>
+<div>
+<label class="block font-headline-sm text-xs font-semibold text-surface-container-high mb-2" for="email">Email</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest/10 border border-surface-container-lowest/20 text-on-primary placeholder-surface-variant/50 focus:border-primary-container focus:ring-2 focus:ring-primary-container/40 outline-none transition-all" id="email" placeholder="nama@email.com" required="" type="email">
+</div>
+</div>
+<div>
+<label class="block font-headline-sm text-xs font-semibold text-surface-container-high mb-2" for="message">Pesan &amp; Saran</label>
+<textarea class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest/10 border border-surface-container-lowest/20 text-on-primary placeholder-surface-variant/50 focus:border-primary-container focus:ring-2 focus:ring-primary-container/40 outline-none transition-all resize-none" id="message" placeholder="Tuliskan masukan Anda di sini..." required="" rows="4"></textarea>
+</div>
+<button class="w-full py-3.5 px-8 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-btn text-label-btn shadow-lg hover:shadow-xl transition-all duration-200 active:scale-98 flex items-center justify-center gap-2" type="submit">
+<span>Kirim Pesan</span>
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- ==================== FOOTER (Shared Component Execution) ==================== -->
+<footer class="bg-surface-container-high dark:bg-inverse-surface border-t border-outline-variant/30">
+<!-- Main Footer Information & Contact Grid -->
+<div class="max-w-7xl mx-auto px-gutter-desktop py-space-xl grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="md:col-span-2">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary flex items-center gap-space-xs mb-3" href="#home"><img alt="SafeSiaga Logo" class="h-8 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADKdxB2muk-XCGJEeU42vublY6sVk_od3GaeDvxf5DoqHthgsQhs3FB1sylZwG4AjFjmiml3jkk-OY6zeFdHZ4jesklRGyOp0Ig2lZwVpHQTEG_9At4mJuWKPUJf7oBO6ljhPn3nLxZpX2NYnVTav0ifkoVgsV7koKl6xSMrq1qeTylAzsg7zeql5EX4rJM5-kh13N9-ooqRT1rnY5T9bTOXURrgT_RnrnIz6cfgtMMF1QmjsyOEQ-MZZCvjJUp6P0Rg"></a>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant max-w-sm mb-4 leading-relaxed">
+          Pusat literasi terbuka mitigasi bencana berbasis web independen untuk mendampingi keluarga Indonesia agar senantiasa siap siaga, tenang, dan selamat.
+        </p>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded bg-secondary-container/40 text-on-secondary-container text-xs font-semibold">Siaga Bencana 24/7</span>
+<span class="px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed text-xs font-semibold">Inklusif &amp; Gratis</span>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h4 class="font-headline-sm text-headline-sm text-sm font-bold text-primary dark:text-inverse-primary mb-3">Navigasi Utama</h4>
+<ul class="space-y-2 font-body-sm text-body-sm"><li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#home">Beranda</a></li><li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#ingat-kembali">Ayo Ingat</a></li><li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#ciri-ciri">Ciri Bencana</a></li><li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#antisipasi">Panduan Antisipasi</a></li><li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#evaluasi">Fase Evaluasi</a></li><li><a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#tim">Tim Pengembang</a></li></ul>
+</div>
+<!-- Emergency Hotlines -->
+<div>
+<h4 class="font-headline-sm text-headline-sm text-sm font-bold text-primary dark:text-inverse-primary mb-3">Kontak Darurat BNPB</h4>
+<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+<li class="flex items-center justify-between py-1 border-b border-outline-variant/20">
+<span>BNPB Pusat</span>
+<span class="font-bold text-primary dark:text-inverse-primary">117</span>
+</li>
+<li class="flex items-center justify-between py-1 border-b border-outline-variant/20">
+<span>Basarnas (SAR)</span>
+<span class="font-bold text-primary dark:text-inverse-primary">115</span>
+</li>
+<li class="flex items-center justify-between py-1 border-b border-outline-variant/20">
+<span>Polisi Darurat</span>
+<span class="font-bold text-primary dark:text-inverse-primary">110</span>
+</li>
+<li class="flex items-center justify-between py-1">
+<span>Ambulans Medis</span>
+<span class="font-bold text-primary dark:text-inverse-primary">118 / 119</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Copyright Shell Layout from JSON -->
+<div class="border-t border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-gutter-desktop py-space-md flex flex-col md:flex-row justify-between items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+<div>
+          © 2025 SafeSiaga Indonesia. Bersama Membangun Negeri Siaga Bencana.
+        </div>
+<div class="flex items-center gap-6 text-xs">
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#home"><img alt="SafeSiaga Logo" class="h-8 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADKdxB2muk-XCGJEeU42vublY6sVk_od3GaeDvxf5DoqHthgsQhs3FB1sylZwG4AjFjmiml3jkk-OY6zeFdHZ4jesklRGyOp0Ig2lZwVpHQTEG_9At4mJuWKPUJf7oBO6ljhPn3nLxZpX2NYnVTav0ifkoVgsV7koKl6xSMrq1qeTylAzsg7zeql5EX4rJM5-kh13N9-ooqRT1rnY5T9bTOXURrgT_RnrnIz6cfgtMMF1QmjsyOEQ-MZZCvjJUp6P0Rg"></a>
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#home"><img alt="SafeSiaga Logo" class="h-8 md:h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADKdxB2muk-XCGJEeU42vublY6sVk_od3GaeDvxf5DoqHthgsQhs3FB1sylZwG4AjFjmiml3jkk-OY6zeFdHZ4jesklRGyOp0Ig2lZwVpHQTEG_9At4mJuWKPUJf7oBO6ljhPn3nLxZpX2NYnVTav0ifkoVgsV7koKl6xSMrq1qeTylAzsg7zeql5EX4rJM5-kh13N9-ooqRT1rnY5T9bTOXURrgT_RnrnIz6cfgtMMF1QmjsyOEQ-MZZCvjJUp6P0Rg"></a>
+<a class="hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#saran">Pusat Bantuan Mitigasi</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Vanilla JavaScript for Navigation & Interactive Modal Dialog -->
+<script>
+    // Data Kamus Edukasi Lengkap untuk Pop-up Modal Interaktif
+    const disasterDatabase = {
+      'gempa': {
+        title: 'Gempa Bumi (Tektonik & Vulkanik)',
+        riskBadge: 'Tingkat: Tinggi',
+        riskClass: 'bg-error text-on-error',
+        category: 'Kategori Bahaya Geologis & Ring of Fire',
+        icon: 'earthquake',
+        iconBg: 'bg-primary text-on-primary',
+        mainImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCFG9ycD6ehRNUFGsAJylqxPhmg8sjAUm9Ehf_Qblg0Ttfd2XHH7f45fpSAaQAbPvVqzXMaot6tZo0_M8Jnc-P4FefUGbIULFF8B7vevs68ZAp3pifJNC5iBxPsuz13uj3KgtaT5HFwMt4WvRztgGfqzyshxeOCzw6gOEP2Ib6LqHWLCKqgJrQsmhyRxy9fjqVW1jPC_VKF3nFJnSSDpKC7pLBB6ixskddegtv30xY6g6WZjShZK-t',
+        mainImgCap: 'Dokumentasi Kerusakan Struktur Jalan & Pemukiman',
+        secImg: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80',
+        secImgCap: 'Simulasi Evakuasi Perlindungan Kepala Mandiri',
+        desc: 'Indonesia dilalui tiga lempeng tektonik utama dunia: Indo-Australia, Eurasia, dan Pasifik. Energi tektonik yang terkumpul di zona subduksi dan sesar geser darat (seperti Sesar Semangko dan Palu-Koro) terlepas mendadak menghasilkan getaran gempa destruktif.',
+        signs: [
+          'Hewan peliharaan dan ternak menunjukkan kegelisahan ekstrem sebelum getaran terasa.',
+          'Suara gemuruh berfrekuensi rendah mendahului gelombang P (primer) beberapa detik.',
+          'Lampu gantung berayun, perabotan berderit keras, dan air di wadah bergelombang.',
+          'Turunnya level air sumur atau berubah menjadi keruh berlumpur mendadak.'
+        ],
+        causes: [
+          'Tumbukan lempeng tektonik laut menunjam lempeng benua (Megathrust).',
+          'Patahan atau sesar aktif dangkal di daratan (menghasilkan kerusakan lokal sangat tinggi).',
+          'Pergerakan magma cair di bawah tubuh gunung api aktif menjelang letusan.'
+        ],
+        time0: 'Merunduk (Drop), Lindungi kepala dan leher di bawah meja kokoh (Cover), dan Bertahan pegang kaki meja (Hold On). Jauhi kaca, cermin, dan lemari tinggi.',
+        time2: 'Setelah guncangan mereda, segera matikan sekering listrik dan cabut regulator gas elpiji. Keluar gedung dengan tertib melewati tangga darurat, jangan gunakan lift!',
+        timeEvac: 'Kumpul di lapangan terbuka lapang, hindari tiang listrik, pohon rapuh, atau dinding miring. Bila berada di dekat pantai dan gempa >20 detik, segera evakuasi ke bukit tanpa menunggu sirine.',
+        zoneTitle: 'Zona Risiko Sesar & Megathrust Tinggi:',
+        zoneDesc: 'Pesisir barat Sumatera, selatan Pulau Jawa, Bali, NTB, NTT, Selat Makassar, Sesar Palu, serta busur kepulauan Maluku.'
+      },
+      'tsunami': {
+        title: 'Tsunami Samudera & Pesisir',
+        riskBadge: 'Tingkat: Kritis',
+        riskClass: 'bg-error text-on-error',
+        category: 'Gelombang Kejut Hidrologis Laut Lepas',
+        icon: 'tsunami',
+        iconBg: 'bg-secondary text-on-secondary',
+        mainImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCiN0jUwYbJ8e9zqWMfJ0nYSRyw-ETUy5up35bE-U9zXdRloKaNJcXX3kySUFR1egD404uWL6HiNo25kNP-9Kpo4QcKzppuq8zCkpjz1f0hyFAVcj-6Ons52hbJ0oj4jiZSEXabXc_Hg8sL-xUQPYXMbkSnJkHN_PysDjHmcoN0XtOh1YUUCqvr-vQjwJiOd_rI39Blkgr4_QP1M3QBCtHM17M5ExOtfQAckknpl1zPZPDftRE9Ga8A',
+        mainImgCap: 'Dokumentasi Terjangan Gelombang Tsunami Pesisir',
+        secImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
+        secImgCap: 'Rute Jalur Evakuasi Khusus Tsunami Pesisir',
+        desc: 'Tsunami terjadi ketika deformasi vertikal dasar laut berskala besar menggeser volume massa air laut secara mendadak. Di perairan dalam kecepatannya melebihi 700 km/jam, namun melambat dan membubung puluhan meter saat memasuki garis pantai dangkal.',
+        signs: [
+          'Diawali dengan gempa bumi kuat (di atas 7.0 SR) atau gempa ayunan lambat yang berlangsung lama (>60 detik).',
+          'Air laut pesisir surut sangat cepat dan jauh hingga ribuan meter hingga terumbu karang terekspos.',
+          'Aroma belerang dan garam laut yang menusuk hidung sangat tajam.',
+          'Suara dentuman gemuruh seperti suara pesawat jet supersonik atau ribuan kereta api melaju kencang.'
+        ],
+        causes: [
+          'Gempa tektonik dasar laut dengan pergerakan sesar naik/turun (thrust fault) berkekuatan besar.',
+          'Longsoran batuan masif bawah laut atau runtuhnya dinding gunung api laut (seperti Anak Krakatau).',
+          'Erupsi kaldera bawah laut yang memicu gelombang desakan massa air kolosal.'
+        ],
+        time0: 'Terapkan rumus 20-20-20: Jika gempa terasa selama 20 detik, Anda punya waktu 20 menit untuk lari ke tempat dengan ketinggian minimal 20 meter.',
+        time2: 'Tinggalkan semua harta benda! Hanya bawa Tas Siaga berukuran ringkas di punggung, bergerak cepat berjalan kaki ke dataran tinggi yang telah ditentukan.',
+        timeEvac: 'Tetap berada di bukit atau bangunan evakuasi tsunami vertikal (TES) selama minimal 2 jam. Gelombang tsunami biasanya terdiri dari 3 hingga 5 gelombang berturut-turut yang seringkali gelombang kedua atau ketiga justru lebih tinggi.',
+        zoneTitle: 'Wilayah Rentan Tsunami Indonesia:',
+        zoneDesc: 'Mentawai, Pesisir Lampung, Selatan Banten, Pangandaran, Pantai Selatan DI Yogyakarta & Jatim, Banyuwangi, serta pesisir Papua barat.'
+      },
+      'gunung-meletus': {
+        title: 'Gunung Meletus (Erupsi Vulkanik)',
+        riskBadge: 'Tingkat: Waspada / Siaga',
+        riskClass: 'bg-tertiary-container text-on-tertiary-container',
+        category: 'Erupsi Magmatik & Awan Panas',
+        icon: 'volcano',
+        iconBg: 'bg-tertiary text-on-tertiary',
+        mainImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCwJwPD6OJdOjQkufDakICGwGU4hqwZ5W4_cXiODSuHw2XwUEmHjKX7o63h-eMIgfhaBk_CNGoLg0JtP0xF8ZqEZwtF1MtSz3T-__UpmSoUm0Zp5bCEOC5QUb2yKSllI_95GdQCgjHejOS3st44LuU1YJ3EzAOLDUFW7u3n3n-t5biZ7Jar-KfM3Rq3fRbkM-pdfnLM5mTD1tMnhCETpI83EBPWPNtHYSCyq8MjbnHBXFryLQ2AJKQE',
+        mainImgCap: 'Dokumentasi Awan Panas Guguran (Wedhus Gembel)',
+        secImg: 'https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=600&q=80',
+        secImgCap: 'Persiapan Masker N95 & Kacamata Pelindung Debu',
+        desc: 'Indonesia memiliki 127 gunung api aktif tipe A. Erupsi melepaskan material piroklastik berupa bom vulkanik, pasir, gas beracun (CO2, SO2), dan awan panas berkecepatan 200 km/jam dengan suhu mencapai 600°C.',
+        signs: [
+          'Frekuensi gempa tremor vulkanik vulkano-tektonik meningkat drastis setiap jamnya.',
+          'Suhu di sekitar lereng memanas secara signifikan, sumber-sumber mata air mengering.',
+          'Hewan-hewan liar di hutan puncak berlarian turun menuju pemukiman warga lereng.',
+          'Hembusan asap solfatara putih tebal berubah menjadi abu-abu pekat membumbung tinggi.'
+        ],
+        causes: [
+          'Akumulasi tekanan gas vulkanik tinggi di kantong dapur magma akibat kristalisasi mineral.',
+          'Pencampuran magma baru yang lebih panas dari mantel bumi bagian dalam.',
+          'Runtuhnya kubah lava (lava dome) akibat gravitasi memicu luncuran piroklastik awan panas.'
+        ],
+        time0: 'Saat sirine level AWAS dibunyikan, segera pasang masker N95 atau kain basah ganda, gunakan kacamata google tertutup untuk mencegah iritasi kornea.',
+        time2: 'Evakuasi menggunakan kendaraan bermotor sesuai rute shelter yang diinstruksikan BPBD. Tutup rapat tempat penampungan air minum keluarga.',
+        timeEvac: 'Tetap berada di luar Kawasan Rawan Bencana (KRB III dan II). Jauhi aliran lembah sungai yang berhulu dari puncak untuk menghindari bahaya lahar dingin sekunder saat hujan turun.',
+        zoneTitle: 'Gunung Api Paling Aktif Indonesia:',
+        zoneDesc: 'Gunung Merapi (DIY/Jateng), Sinabung (Sumut), Semeru (Jatim), Ruang & Lokon (Sulut), serta Lewotobi & Ile Lewotolok (NTT).'
+      },
+      'banjir': {
+        title: 'Banjir Bandang & Limpasan Hulu',
+        riskBadge: 'Tingkat: Tinggi',
+        riskClass: 'bg-primary text-on-primary',
+        category: 'Bencana Hidrometeorologi Basah',
+        icon: 'flood',
+        iconBg: 'bg-primary text-on-primary',
+        mainImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCjgSwOgx0e7AJjFzakm7U6avSVCD8tFOZUH8ZCENXDO5dMJor0uRQggEMJr6rypcRFmZGRa-NDLLhkvEvL1LbTJLwxJgk6Ca2jWo_DffXDUVE-OWqSLyP2A-mO2FhlLYnNO1CLTgwoGUY-BTbKhy9NIO5LDP2p8_tDuM-i8obfeQahU3X0doTBdv6PHBDW2-mUzodxiEhOc4oBoLKhzD6lM6IDet8zBe5UkRXoS6tscre1xbC2RlE_',
+        mainImgCap: 'Evakuasi Warga Terjebak Aliran Arus Deras Banjir',
+        secImg: 'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=600&q=80',
+        secImgCap: 'Penyelamatan Tim SAR Gabungan Menggunakan Tali',
+        desc: 'Banjir bandang dipicu oleh hujan intensitas ekstrem di area tangkapan air (hulu) yang terhambat sumbatan sedimentasi kayu atau longsor alami, sebelum jebol mendadak dan menerjang permukiman di hilir dalam hitungan menit.',
+        signs: [
+          'Hujan deras turun berjam-jam tanpa henti di pegunungan hulu meski di hilir cuaca gerimis.',
+          'Aliran sungai tiba-tiba mengecil atau terhenti (indikasi bendung alam di hulu terbentuk).',
+          'Air sungai mendadak berubah warna menjadi cokelat pekat pekat dan berbuih membawa potongan gelondongan kayu.',
+          'Gemuruh benturan batu-batu kali besar dan bau tanah basah menyengat tercium dari kejauhan.'
+        ],
+        causes: [
+          'Hujan lebat tipe orografis ekstrem dari siklon tropis atau bibit monsun.',
+          'Degradasi daerah resapan hulu akibat deforestasi dan alih fungsi lahan.',
+          'Jebolnya bendungan darurat alami (natural landslide dam) di lereng atas sungai.'
+        ],
+        time0: 'Tinggalkan tepian sungai sesegera mungkin. Jangan mencoba menyeberang genangan air deras meski setinggi betis, karena arus 15 cm mampu menjatuhkan orang dewasa.',
+        time2: 'Putuskan aliran sakelar listrik rumah untuk mencegah risiko tersetrum arus bocor dalam genangan. Bawa Tas Siaga ke lantai dua atau bukit terdekat.',
+        timeEvac: 'Hubungi posko SAR dan pantau status debit bendung pengawas. Jangan mengonsumsi air sumur yang tercemar banjir sebelum direbus atau menggunakan tablet purifikasi.',
+        zoneTitle: 'Wilayah Rentan Banjir Bandang:',
+        zoneDesc: 'Daerah Aliran Sungai (DAS) Ciliwung-Citarum, Garut, Wasior Papua, Sentani Jayapura, Batu Jawa Timur, dan pesisir Luwu Utara Sulawesi.'
+      },
+      'longsor': {
+        title: 'Tanah Longsor (Gerakan Tanah)',
+        riskBadge: 'Tingkat: Tinggi',
+        riskClass: 'bg-error text-on-error',
+        category: 'Geomorfologi Lereng & Gravitasi',
+        icon: 'landslide',
+        iconBg: 'bg-tertiary text-on-tertiary',
+        mainImg: 'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=900&q=80',
+        mainImgCap: 'Dampak Keruntuhan Lereng Tanah Menimpa Jalan',
+        secImg: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=600&q=80',
+        secImgCap: 'Penghijauan Akar Wangi (Vetiver) Penahan Longsor',
+        desc: 'Tanah longsor terjadi karena hilangnya kekuatan geser tanah penahan akibat jenuhnya massa tanah oleh air hujan lebat yang terus meresap hingga lapisan batuan kedap air (bidang gelincir).',
+        signs: [
+          'Munculnya retakan-retakan tapal kuda (tarikan) baru di pekarangan, dinding rumah, atau jalan lereng.',
+          'Pintu rumah atau jendela mendadak macet atau miring akibat pergeseran pondasi tanah.',
+          'Tiang listrik, tiang lampu jalan, dan pohon berakar dangkal tampak condong miring ke arah lembah.',
+          'Mata air baru merembes keluar dari celah dinding lereng bukit yang sebelumnya kering.'
+        ],
+        causes: [
+          'Curah hujan tinggi pada lereng berkemiringan curam (>30 derajat) tanpa tanaman berakar tunjang dalam.',
+          'Beban bangunan berlebih di bibir tebing dan pemotongan lereng bawah tanpa dinding penahan tanah (talud).',
+          'Getaran gempa bumi lokal yang melemahkan ikatan antar butir partikel tanah lereng.'
+        ],
+        time0: 'Jika mendengar suara gemuruh lereng atau melihat pohon mulai bergerak miring, segera lari tegak lurus (ke samping) menjauhi arah runtuhan longsoran.',
+        time2: 'Bantu lansia dan anak-anak evakuasi menuju tanah datar yang stabil jauh dari radius lontaran material tanah dan batu.',
+        timeEvac: 'Jangan kembali ke rumah meskipun longsoran pertama berhenti, karena longsor susulan seringkali jauh lebih besar terutama jika hujan masih turun.',
+        zoneTitle: 'Wilayah Rawan Longsor Nasional:',
+        zoneDesc: 'Jalur Puncak Bogor, Cianjur, Majalengka, Banjarnegara, Kulonprogo, Wonosobo, Bukittinggi, dan Toraja.'
+      },
+      'puting-beliung': {
+        title: 'Angin Puting Beliung (Tornado Mikro)',
+        riskBadge: 'Tingkat: Lokal Ekstrem',
+        riskClass: 'bg-surface-variant text-on-surface',
+        category: 'Fenomena Dinamika Atmosfer Tropis',
+        icon: 'cyclone',
+        iconBg: 'bg-on-surface text-surface',
+        mainImg: 'https://images.unsplash.com/photo-1527482797697-8795b05a13fe?auto=format&fit=crop&w=900&q=80',
+        mainImgCap: 'Corong Belalai Angin Puting Beliung Dari Awan Cb',
+        secImg: 'https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=600&q=80',
+        secImgCap: 'Perlindungan Diri di Ruangan Inti Kokoh',
+        desc: 'Puting beliung merupakan kolom pusaran udara vertikal berputar sangat kencang (kecepatan >63 km/jam) dengan radius kecil (50-200 meter) yang biasanya berlangsung singkat (5-10 menit) di fase pergantian musim (pancaroba).',
+        signs: [
+          'Udara pada malam hingga pagi hari terasa luar biasa gerah, pengap, dan lembap menyengat.',
+          'Tumbuhnya awan Cumulus putih berlapis yang cepat menghitam pekat membentuk bongkahan kol raksasa (Cumulonimbus).',
+          'Dahan-dahan pohon tiba-tiba bergoyang ditiup angin kencang bersuhu dingin secara mendadak.',
+          'Tampak pusaran corong belalai menggantung dan berputar dari dasar awan hitam menuju permukaan tanah.'
+        ],
+        causes: [
+          'Pemanasan radiasi matahari lokal intensif yang menciptakan arus konveksi udara panas naik kuat.',
+          'Pertemuan massa udara hangat lembap dengan udara dingin bertekanan tinggi di sekitarnya.',
+          'Kondisi instabilitas atmosfer ekstrem saat fase musim peralihan (pancaroba).'
+        ],
+        time0: 'Segera berlindung ke dalam bangunan permanen berdinding beton kokoh. Jauhi jendela kaca yang rentan meledak akibat perubahan tekanan angin drastis.',
+        time2: 'Tiarap di bagian tengah rumah (lorong, kamar mandi, atau di bawah meja tebal) sambil menutupi kepala dan tengkuk dengan bantal atau kedua tangan.',
+        timeEvac: 'Bila sedang berkendara di jalan, segera hentikan mobil dan keluar mencari shelter kokoh. Jangan sekali-kali berteduh di bawah pohon rindang, baliho besar, atau atap seng yang rawan terbang terlempar.',
+        zoneTitle: 'Wilayah Sering Terdampak:',
+        zoneDesc: 'Dataran rendah Pulau Jawa (Sidoarjo, Bekasi, Sleman), Sumatera Selatan, pesisir Sulawesi Selatan, dan NTB.'
+      }
+    };
+
+    // Fungsi Buka Modal Pop-up Interaktif
+    function openDisasterModal(key) {
+      const data = disasterDatabase[key];
+      if (!data) return;
+
+      document.getElementById('modalTitle').textContent = data.title;
+      const riskBadge = document.getElementById('modalRiskBadge');
+      riskBadge.textContent = data.riskBadge;
+      riskBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold ' + data.riskClass;
+
+      document.getElementById('modalCategory').textContent = data.category;
+      document.getElementById('modalIcon').textContent = data.icon;
+      document.getElementById('modalIconWrap').className = 'w-10 h-10 rounded-xl flex items-center justify-center ' + data.iconBg;
+
+      document.getElementById('modalMainImg').src = data.mainImg;
+      document.getElementById('modalMainImgCaption').textContent = data.mainImgCap;
+      document.getElementById('modalSecondaryImg').src = data.secImg;
+      document.getElementById('modalSecImgCaption').textContent = data.secImgCap;
+
+      document.getElementById('modalScientificDesc').textContent = data.desc;
+
+      // Ciri-ciri
+      const signsList = document.getElementById('modalDetailedSigns');
+      signsList.innerHTML = '';
+      data.signs.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        signsList.appendChild(li);
+      });
+
+      // Penyebab
+      const causesList = document.getElementById('modalCauses');
+      causesList.innerHTML = '';
+      data.causes.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        causesList.appendChild(li);
+      });
+
+      // Timeline Langkah
+      document.getElementById('modalTime0').textContent = data.time0;
+      document.getElementById('modalTime2').textContent = data.time2;
+      document.getElementById('modalTimeEvac').textContent = data.timeEvac;
+
+      document.getElementById('modalZoneDesc').textContent = data.zoneDesc;
+
+      // Animasi Tampil Modal
+      const modal = document.getElementById('disasterModal');
+      const modalBox = document.getElementById('disasterModalBox');
+      
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+      modal.setAttribute('aria-hidden', 'false');
+
+      modalBox.classList.remove('scale-95');
+      modalBox.classList.add('scale-100');
+
+      document.body.style.overflow = 'hidden'; // Kunci scroll
+    }
+
+    // Fungsi Tutup Modal
+    function closeDisasterModal() {
+      const modal = document.getElementById('disasterModal');
+      const modalBox = document.getElementById('disasterModalBox');
+
+      modalBox.classList.remove('scale-100');
+      modalBox.classList.add('scale-95');
+
+      modal.classList.remove('opacity-100', 'pointer-events-auto');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.setAttribute('aria-hidden', 'true');
+
+      document.body.style.overflow = ''; // Kembalikan scroll
+    }
+
+    // Listeners untuk ESC key & Scroll highlight
+    document.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDisasterModal();
+        }
+      });
+
+      const navLinks = document.querySelectorAll('header nav a');
+      const sections = document.querySelectorAll('section');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 150;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('border-b-2', 'border-primary', 'dark:border-inverse-primary', 'font-bold', 'pb-1');
+          link.classList.add('text-on-surface-variant', 'dark:text-surface-variant');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.remove('text-on-surface-variant', 'dark:text-surface-variant');
+            link.classList.add('text-primary', 'dark:text-inverse-primary', 'font-bold', 'border-b-2', 'border-primary', 'dark:border-inverse-primary', 'pb-1');
+          }
+        });
+      });
+    });
+  </script>
+<script>const historyDatabase = {'aceh': {title: 'Tsunami Samudra Hindia Aceh & Nias',year: '2004',location: 'Banda Aceh, Meulaboh, Nias & Wilayah Pesisir',icon: 'tsunami',magnitude: 'M 9.1 - 9.3',casualties: '> 220.000 Korban Jiwa',date: '26 Desember 2004',mainImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',mainCap: 'Pesisir Pantai Ulee Lheue & Kapal PLTD Apung',secImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCiN0jUwYbJ8e9zqWMfJ0nYSRyw-ETUy5up35bE-U9zXdRloKaNJcXX3kySUFR1egD404uWL6HiNo25kNP-9Kpo4QcKzppuq8zCkpjz1f0hyFAVcj-6Ons52hbJ0oj4jiZSEXabXc_Hg8sL-xUQPYXMbkSnJkHN_PysDjHmcoN0XtOh1YUUCqvr-vQjwJiOd_rI39Blkgr4_QP1M3QBCtHM17M5ExOtfQAckknpl1zPZPDftRE9Ga8A',secCap: 'Monumen dan Simbol Kebangkitan Mitigasi Aceh',chronology: 'Pada Minggu pagi pukul 07.58 WIB, gempa berkekuatan dahsyat mengguncang dasar laut Samudra Hindia di sebelah barat Sumatra. Selang 15-20 menit kemudian, gelombang tsunami setinggi 20-30 meter menyapu daratan hingga jarak beberapa kilometer ke pedalaman, meluluhlantakkan ratusan ribu hunian dan infrastruktur publik dalam sekejap.',lessons: ['Memicu lahirnya Undang-Undang No. 24 Tahun 2007 tentang Penanggulangan Bencana serta pembentukan BNPB.','Pemasangan Indonesia Tsunami Early Warning System (InaTEWS) yang terkoneksi langsung dengan sensor BMKG.','Kewajiban simulasi evakuasi mandiri (rumus 20-20-20) bagi seluruh komunitas pesisir pantai Indonesia.']},'merapi': {title: 'Letusan Eksplosif Gunung Merapi',year: '2010',location: 'D.I. Yogyakarta (Sleman) & Jawa Tengah (Magelang, Boyolali, Klaten)',icon: 'volcano',magnitude: 'VEI 4 (Sangat Eksplosif)',casualties: '353 Korban Jiwa',date: '26 Oktober - Awal November 2010',mainImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCwJwPD6OJdOjQkufDakICGwGU4hqwZ5W4_cXiODSuHw2XwUEmHjKX7o63h-eMIgfhaBk_CNGoLg0JtP0xF8ZqEZwtF1MtSz3T-__UpmSoUm0Zp5bCEOC5QUb2yKSllI_95GdQCgjHejOS3st44LuU1YJ3EzAOLDUFW7u3n3n-t5biZ7Jar-KfM3Rq3fRbkM-pdfnLM5mTD1tMnhCETpI83EBPWPNtHYSCyq8MjbnHBXFryLQ2AJKQE',mainCap: 'Kolom Erupsi Piroklastik Merapi 2010',secImg: 'https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=600&q=80',secCap: 'Distribusi Masker & Evakuasi Mandiri Warga KRB',chronology: 'Aktivitas Merapi meningkat tajam sejak awal Oktober 2010. Letusan eksplosif terbesar terjadi pada 5 November dini hari ketika luncuran awan panas guguran (wedhus gembel) mencapai Kali Gendol hingga radius 15-18 km, menghancurkan Desa Kinahrejo dan pemukiman lereng selatan.',lessons: ['Pentingnya kepatuhan warga pada rekomendasi jarak aman Kawasan Rawan Bencana (KRB).','Model komunikasi radio komunitas (Jalin Merapi) menjadi percontohan mitigasi partisipatif masyarakat dunia.','Penataan kembali hunian tetap (Huntap) warga di luar zona bahaya langsung piroklastik.']},'palu': {title: 'Gempa, Likuifaksi & Tsunami Palu-Donggala',year: '2018',location: 'Kota Palu, Kabupaten Donggala, Sigi & Parigi Moutong',icon: 'landslide',magnitude: 'M 7.4 Dangkal (10 km)',casualties: '4.340 Korban Jiwa',date: '28 September 2018',mainImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCFG9ycD6ehRNUFGsAJylqxPhmg8sjAUm9Ehf_Qblg0Ttfd2XHH7f45fpSAaQAbPvVqzXMaot6tZo0_M8Jnc-P4FefUGbIULFF8B7vevs68ZAp3pifJNC5iBxPsuz13uj3KgtaT5HFwMt4WvRztgGfqzyshxeOCzw6gOEP2Ib6LqHWLCKqgJrQsmhyRxy9fjqVW1jPC_VKF3nFJnSSDpKC7pLBB6ixskddegtv30xY6g6WZjShZK-t',mainCap: 'Dampak Pergeseran Sesar Palu-Koro & Likuifaksi',secImg: 'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=600&q=80',secCap: 'Operasi Pencarian Tim SAR di Area Endapan Lumpur',chronology: 'Gempa dangkal akibat aktivitas Sesar Palu-Koro memicu fenomena likuifaksi ekstrem, di mana tanah kehilangan kekuatan dan mengalir seperti cairan di Petobo dan Balaroa. Beberapa menit kemudian, tsunami setinggi 3-5 meter menerjang Teluk Palu akibat longsoran sedimen bawah laut.',lessons: ['Penetapan Zona Ruang Rawan Bencana (ZRB) yang melarang pembangunan hunian di jalur patahan aktif dan area rentan likuifaksi.','Perlunya sensor pengukur pasang surut (tide gauge) di perairan teluk sempit dan tertutup.','Edukasi publik mengenai tanda fisik likuifaksi dan keselamatan struktur pondasi bangunan.']},'bantul': {title: 'Gempa Tektonik Dangkal Bantul & DIY',year: '2006',location: 'Kabupaten Bantul, D.I. Yogyakarta & Kabupaten Klaten, Jateng',icon: 'earthquake',magnitude: 'M 5.9 Dangkal (Sesar Opak)',casualties: '6.234 Korban Jiwa',date: '27 Mei 2006 (05.54 WIB)',mainImg: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1h3aStfZnXWFRY74Ep1jMy8jZ0McqjbKM1ndnpS27tJHrUzUqFDj9PwquC4oU4nzp-cftwJTi54C1y0gLy2sLezBBXR5PTiao8keoLD9cdxRUOZbcE7wx2ayMU-wr9hwWt86yjma3Ad09lIBSTceZW8FTHLx1j-biQvHxoGnRYmHWN5SED-Mq5s_LeKQNPqGcxnNRfjdSkWAle88kaOI8QDE5QrCW9DprZbZ_Cvag1EPek4syrr5F',mainCap: 'Dokumentasi Keruntuhan Bangunan Rumah Warga',secImg: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=600&q=80',secCap: 'Rekonstruksi Rumah Ramah Gempa Berbasis Gotong Royong',chronology: 'Guncangan gempa dangkal berdurasi 57 detik terjadi saat sebagian besar warga masih berada di dalam rumah pada pagi hari. Struktur bangunan tanpa kolom pengikat beton dan pondasi rapuh runtuh seketika, merusak lebih dari 300.000 bangunan di wilayah Bantul dan Klaten.',lessons: ['Penerapan standar konstruksi Rumah Tahan Gempa (RTG) dengan tulangan besi dan sloof saling mengikat.','Pentingnya kebiasaan Drop, Cover, and Hold On saat guncangan gempa pertama terjadi.','Kekuatan modal sosial gotong royong warga mempercepat pemulihan rekonstruksi pascabencana tercepat di Indonesia.']}};function openHistoryModal(key) {const data = historyDatabase[key];if(!data) return;document.getElementById('histTitle').textContent = data.title;document.getElementById('histYear').textContent = data.year;document.getElementById('histLocation').textContent = data.location;document.getElementById('histIcon').textContent = data.icon;document.getElementById('metricMagnitude').textContent = data.magnitude;document.getElementById('metricCasualties').textContent = data.casualties;document.getElementById('metricDate').textContent = data.date;document.getElementById('histMainImg').src = data.mainImg;document.getElementById('histMainCap').textContent = data.mainCap;document.getElementById('histSecImg').src = data.secImg;document.getElementById('histSecCap').textContent = data.secCap;document.getElementById('histChronology').textContent = data.chronology;const lessonsList = document.getElementById('histLessons');lessonsList.innerHTML = '';data.lessons.forEach(l => {const li = document.createElement('li');li.textContent = l;lessonsList.appendChild(li);});const modal = document.getElementById('historyModal');const modalBox = document.getElementById('historyModalBox');modal.classList.remove('opacity-0', 'pointer-events-none');modal.classList.add('opacity-100', 'pointer-events-auto');modal.setAttribute('aria-hidden', 'false');modalBox.classList.remove('scale-95');modalBox.classList.add('scale-100');document.body.style.overflow = 'hidden';}function closeHistoryModal() {const modal = document.getElementById('historyModal');const modalBox = document.getElementById('historyModalBox');modalBox.classList.remove('scale-100');modalBox.classList.add('scale-95');modal.classList.remove('opacity-100', 'pointer-events-auto');modal.classList.add('opacity-0', 'pointer-events-none');modal.setAttribute('aria-hidden', 'true');document.body.style.overflow = '';}document.addEventListener('keydown', (e) => {if(e.key === 'Escape') {closeHistoryModal();}});</script></body></html>

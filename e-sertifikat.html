@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Sertifikat SafeSiaga</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- jsPDF & html2canvas for Perfect A4 Landscape PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            deep: '#0b1930',
+                            royal: '#1e40af',
+                        },
+                        gold: {
+                            DEFAULT: '#d97706',
+                            light: '#f59e0b',
+                            dark: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        title: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ukuran standar A4 Landscape */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cert-container {
+            width: 297mm;
+            min-width: 297mm;
+            max-width: 297mm;
+            height: 210mm;
+            min-height: 210mm;
+            max-height: 210mm;
+            flex-shrink: 0;
+            background-color: #fdfbf7;
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* Watermark Pattern */
+        .watermark-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: radial-gradient(#0b1930 1.5px, transparent 1.5px), radial-gradient(#0b1930 1.5px, #fdfbf7 1.5px);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            pointer-events: none;
+        }
+
+        /* Watermark Logo Tengah */
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.04;
+            width: 450px;
+            pointer-events: none;
+        }
+
+        /* Ornaments Sudut Emas */
+        .corner-border {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .corner-tl { top: 8px; left: 8px; border-top: 2.5px solid #d97706; border-left: 2.5px solid #d97706; }
+        .corner-tr { top: 8px; right: 8px; border-top: 2.5px solid #d97706; border-right: 2.5px solid #d97706; }
+        .corner-bl { bottom: 8px; left: 8px; border-bottom: 2.5px solid #d97706; border-left: 2.5px solid #d97706; }
+        .corner-br { bottom: 8px; right: 8px; border-bottom: 2.5px solid #d97706; border-right: 2.5px solid #d97706; }
+
+        @media print {
+            body {
+                background: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .cert-container {
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- FLOATING ACTIONS TOOLBAR (No-Print) -->
+    <div class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-xl border border-gray-200 flex items-center gap-3">
+        <a href="quiz.php" class="px-3.5 py-1.5 rounded-xl border border-gray-300 text-gray-700 text-xs font-semibold hover:bg-gray-100 flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+            <span>Kembali ke Kuis</span>
+        </a>
+        <div class="h-4 w-[1px] bg-gray-300"></div>
+        <button type="button" id="btnDownloadPdf" class="px-3.5 py-1.5 rounded-xl bg-navy-royal hover:bg-navy-deep text-white text-xs font-bold shadow flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+            <span>Download PDF</span>
+        </button>
+        <button type="button" id="btnDownloadPng" class="px-3.5 py-1.5 rounded-xl bg-gold hover:bg-gold-dark text-white text-xs font-bold shadow flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-sm">image</span>
+            <span>Download PNG</span>
+        </button>
+        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl border border-gray-300 hover:bg-gray-100 text-gray-700 text-xs font-semibold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-sm">print</span>
+            <span>Cetak</span>
+        </button>
+    </div>
+
+    <!-- CONTAINER UTAMA SERTIFIKAT -->
+    <div class="cert-container p-8 flex flex-col justify-between border-[12px] border-navy-deep relative">
+        
+        <!-- Lis Bingkai Ganda Emas Inner -->
+        <div class="absolute inset-2 border-2 border-gold/70 pointer-events-none"></div>
+        <div class="absolute inset-3 border border-navy-deep/20 pointer-events-none"></div>
+
+        <!-- Ornamen Sudut -->
+        <div class="corner-border corner-tl"></div>
+        <div class="corner-border corner-tr"></div>
+        <div class="corner-border corner-bl"></div>
+        <div class="corner-border corner-br"></div>
+
+        <!-- Latar Belakang Pattern & Watermark Logo SafeSiaga -->
+        <div class="watermark-bg"></div>
+        <img src="logosafesiaga.png" alt="SafeSiaga Watermark" class="watermark-logo" onerror="this.src='assets/logosafesiaga.png'">
+
+        <!-- HEADER SERTIFIKAT -->
+        <div class="relative z-10 flex flex-col items-center pt-2 px-6 text-center">
+            <!-- Logo SafeSiaga -->
+            <img src="logosafesiaga.png" alt="SafeSiaga Logo" class="h-14 object-contain mb-3" onerror="this.src='assets/logosafesiaga.png'">
+
+            <!-- Judul Sertifikat -->
+            <h1 class="font-serif text-3xl tracking-[0.2em] text-navy-deep font-bold uppercase">Sertifikat Kelulusan</h1>
+            <p class="font-serif text-xs text-gold-dark tracking-[0.15em] font-semibold italic mt-0.5">CERTIFICATE OF ACHIEVEMENT</p>
+            
+            <!-- Identitas Peserta (No. SS) & Tanggal Terbit Sertifikat -->
+            <div class="mt-2 text-xs text-gray-600 font-medium flex gap-6 items-center border-t border-b border-gold/30 py-1 px-4">
+                <p>No. SS (ID Peserta): <span id="certId" class="font-mono text-navy-deep font-bold">SS-2026-00123</span></p>
+                <span class="text-gold">•</span>
+                <p>Tanggal Terbit: <span id="certDate" class="font-semibold text-navy-deep">25 September 2026</span></p>
+            </div>
+        </div>
+
+        <!-- KONTEN UTAMA -->
+        <div class="relative z-10 text-center px-8 my-auto">
+            <p class="text-xs text-gray-600 uppercase tracking-widest font-semibold">Diberikan dengan bangga kepada:</p>
+            <p class="text-[10px] italic text-gray-400 mb-1">This is to certify that</p>
+
+            <!-- Nama Penerima -->
+            <h2 id="certName" class="font-title text-3xl font-bold text-navy-deep tracking-wide border-b-2 border-gold/40 pb-1 inline-block px-8 min-w-[400px]">
+                NAMA LENGKAP PESERTA
+            </h2>
+
+            <!-- Keterangan Kelulusan -->
+            <p class="text-xs text-gray-700 leading-relaxed max-w-3xl mx-auto mt-4 font-medium">
+                Telah menyelesaikan dan dinyatakan <strong class="text-navy-royal font-bold">LULUS</strong> Uji Kompetensi Pemahaman Mitigasi Bencana Alam Nasional 
+                <span class="text-gray-500 italic block mt-0.5 text-[11px]">(Ciri-ciri, Faktor Risiko, Dampak, dan Protokol Kesiapsiagaan Darurat).</span>
+            </p>
+
+            <!-- Skor & Badge Predikat -->
+            <div class="mt-4 flex items-center justify-center gap-3">
+                <div class="bg-navy-deep/5 border border-navy-deep/20 rounded-lg px-3 py-1 flex items-center gap-2">
+                    <span class="text-[11px] text-gray-600 font-semibold">Nilai Evaluasi:</span>
+                    <span id="certScore" class="font-bold text-sm text-navy-royal font-mono">90/100</span>
+                </div>
+                <div class="bg-gradient-to-r from-gold to-gold-dark text-white text-[11px] font-bold px-3 py-1 rounded-lg shadow-sm tracking-wide">
+                    PREDIKAT: SIAGA TANGGUH
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER: 3 KOLOM TANDA TANGAN -->
+        <div class="relative z-10 grid grid-cols-3 gap-4 text-center px-6 pb-4">
+            
+            <!-- Kolom 1: Lead Developer -->
+            <div class="flex flex-col items-center justify-end">
+                <div class="h-16 flex items-center justify-center">
+                    <img src="assets/TTD_Yuma.png" alt="Tanda Tangan Lead Developer" class="h-14 object-contain" onerror="this.src='TTD_Yuma.png'">
+                </div>
+                <div class="w-48 border-b border-gray-400 my-1"></div>
+                <p class="text-[11px] font-bold text-navy-deep uppercase">Mochammad Yuma Eka Narendra</p>
+                <p class="text-[9px] text-gray-500 font-medium">Lead Developer</p>
+            </div>
+
+            <!-- Kolom 2: UI/UX Designer -->
+            <div class="flex flex-col items-center justify-end">
+                <div class="h-16 flex items-center justify-center">
+                    <img src="assets/TTD_Thaqif.png" alt="Tanda Tangan UI/UX Designer" class="h-14 object-contain" onerror="this.src='TTD_Thaqif.png'">
+                </div>
+                <div class="w-48 border-b border-gray-400 my-1"></div>
+                <p class="text-[11px] font-bold text-navy-deep uppercase">Thaqif Harris Ar-Rafie'</p>
+                <p class="text-[9px] text-gray-500 font-medium">UI/UX Designer</p>
+            </div>
+
+            <!-- Kolom 3: Content Writer -->
+            <div class="flex flex-col items-center justify-end">
+                <div class="h-16 flex items-center justify-center">
+                    <img src="assets/TTD_Obi.png" alt="Tanda Tangan Content Writer" class="h-14 object-contain" onerror="this.src='TTD_Obi.png'">
+                </div>
+                <div class="w-48 border-b border-gray-400 my-1"></div>
+                <p class="text-[11px] font-bold text-navy-deep uppercase">Latiful Qolbi Fansyuri</p>
+                <p class="text-[9px] text-gray-500 font-medium">Content Writer</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script Dynamic Parameter & Download Handling -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const nameParam = params.get('name') || params.get('nama');
+            const scoreParam = params.get('score') || params.get('skor') || params.get('nilai');
+            const dateParam = params.get('date') || params.get('tanggal');
+            const idParam = params.get('id') || params.get('no');
+
+            let certData = null;
+            if (nameParam) {
+                const decodedName = decodeURIComponent(nameParam).replace(/_/g, ' ');
+                certData = {
+                    name: decodedName,
+                    score: scoreParam ? `${scoreParam}/100` : '90/100',
+                    date: dateParam || '25 September 2026',
+                    id: idParam || 'SS-2026-00123'
+                };
+            } else {
+                try {
+                    const saved = localStorage.getItem('safesiaga_last_cert');
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        certData = {
+                            name: parsed.name,
+                            score: `${parsed.score}/100`,
+                            date: parsed.date,
+                            id: parsed.id
+                        };
+                    }
+                } catch(e) {}
+            }
+
+            if (certData) {
+                if (certData.name) document.getElementById('certName').textContent = certData.name.toUpperCase();
+                if (certData.score) document.getElementById('certScore').textContent = certData.score.includes('/') ? certData.score : `${certData.score}/100`;
+                if (certData.date) document.getElementById('certDate').textContent = certData.date;
+                if (certData.id) document.getElementById('certId').textContent = certData.id;
+            }
+
+            // Handler Download PDF (Format: namauser_no.ss.pdf)
+            const btnPdf = document.getElementById('btnDownloadPdf');
+            if (btnPdf) {
+                btnPdf.addEventListener('click', async () => {
+                    const cert = document.querySelector('.cert-container');
+                    const rawName = document.getElementById('certName').textContent.trim() || 'Peserta';
+                    const rawId = document.getElementById('certId').textContent.trim() || 'SS-2026-001';
+                    const cleanName = rawName.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_\-]/g, '');
+                    const cleanNoSS = rawId.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_\-]/g, '');
+                    const pdfFilename = `${cleanName}_${cleanNoSS}.pdf`;
+
+                    const origHtml = btnPdf.innerHTML;
+                    btnPdf.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">refresh</span><span>Membuat PDF...</span>';
+                    btnPdf.disabled = true;
+
+                    try {
+                        const canvas = await html2canvas(cert, {
+                            scale: 2,
+                            useCORS: true,
+                            logging: false,
+                            backgroundColor: '#0b1930',
+                            scrollX: 0,
+                            scrollY: 0
+                        });
+
+                        const imgData = canvas.toDataURL('image/jpeg', 0.98);
+
+                        if (window.jspdf && window.jspdf.jsPDF) {
+                            const { jsPDF } = window.jspdf;
+                            const pdf = new jsPDF({
+                                orientation: 'landscape',
+                                unit: 'mm',
+                                format: 'a4'
+                            });
+                            pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
+                            pdf.save(pdfFilename);
+                        } else if (typeof html2pdf !== 'undefined') {
+                            html2pdf().set({
+                                margin: 0,
+                                filename: pdfFilename,
+                                image: { type: 'jpeg', quality: 0.98 },
+                                html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+                                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+                            }).from(cert).save();
+                        } else {
+                            window.print();
+                        }
+                    } catch (err) {
+                        console.error('Error generating PDF:', err);
+                        window.print();
+                    } finally {
+                        btnPdf.innerHTML = origHtml;
+                        btnPdf.disabled = false;
+                    }
+                });
+            }
+
+            // Handler Download PNG
+            const btnPng = document.getElementById('btnDownloadPng');
+            if (btnPng) {
+                btnPng.addEventListener('click', () => {
+                    const cert = document.querySelector('.cert-container');
+                    const userName = document.getElementById('certName').textContent.trim();
+                    if (typeof html2canvas !== 'undefined') {
+                        html2canvas(cert, { scale: 2, useCORS: true }).then(canvas => {
+                            const link = document.createElement('a');
+                            link.download = `Sertifikat-SafeSiaga-${userName.replace(/\s+/g, '_')}.png`;
+                            link.href = canvas.toDataURL('image/png');
+                            link.click();
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
