@@ -49,6 +49,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      position: fixed;
+      inset: 0;
       background-color: var(--bg-dark);
       font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
       color: var(--text-main);
@@ -61,6 +63,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      overflow: hidden;
       z-index: 1;
       cursor: grab;
     }
@@ -93,14 +96,18 @@
 
     /* HUD Layer */
     .hud-layer {
-      position: absolute;
+      position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
       pointer-events: none;
       z-index: 10;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 24px 32px;
+      box-sizing: border-box;
     }
 
     .interactive { pointer-events: auto; }
@@ -110,6 +117,8 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
+      box-sizing: border-box;
+    }
     }
 
     .brand-wrap {
@@ -517,20 +526,245 @@
     }
 
     @media (max-width: 1024px) {
-      .edu-panel {
-        top: auto;
-        bottom: 84px;
-        right: 24px;
-        left: 24px;
-        width: auto;
-        max-width: none;
-        transform: none;
+      .hud-layer {
+        padding: 8px 10px;
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+        pointer-events: none;
       }
-      .vertical-nav { left: 16px; padding: 12px 10px; }
-      .nav-label { display: none; }
-      .nav-track-line, .nav-track-progress { left: 17px; }
-      .depth-slider-wrap { min-width: 240px; }
-      .controls-hint { display: none; }
+      .vertical-nav { display: none !important; }
+      .controls-hint { display: none !important; }
+      .bottom-bar { display: none !important; }
+
+      /* Sleek Native Mobile Header */
+      .top-header {
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .brand-wrap {
+        padding: 6px 10px;
+        gap: 7px;
+        border-radius: 10px;
+        background: rgba(10, 14, 24, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+        min-width: 0;
+        flex-shrink: 1;
+      }
+      .brand-wrap img { height: 20px; }
+      .brand-text h1 {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: #ffffff;
+      }
+      .brand-text p { display: none; }
+      .badge-prototype { font-size: 7.5px; padding: 1px 4px; border-radius: 4px; }
+
+      .top-actions {
+        gap: 4px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        align-items: center;
+      }
+      .hud-btn {
+        padding: 6px 8px;
+        font-size: 11px;
+        border-radius: 8px;
+        gap: 3px;
+        min-height: 32px;
+        background: rgba(10, 14, 24, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      }
+      .hud-btn span:not(.material-symbols-outlined) { display: none; }
+      .hud-btn .material-symbols-outlined { font-size: 17px !important; }
+      #btn-back-sesi1 span:not(.material-symbols-outlined) { display: inline-block; font-size: 9.5px; }
+
+      /* Hide non-essential buttons on mobile to keep top bar native and clean */
+      #btn-mode, #btn-tour, #btn-lang, .hud-btn[href*="dashboard"] {
+        display: none !important;
+      }
+
+      /* Native Bottom Sheet Drawer */
+      .edu-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        border-radius: 20px 20px 0 0;
+        background: rgba(10, 14, 24, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: none;
+        padding: 8px 14px 12px 14px;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+        box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.8);
+        z-index: 45;
+        transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        max-height: 108px; /* Collapsed Peek Bar by Default */
+        overflow: hidden;
+      }
+      .edu-panel.sheet-expanded {
+        max-height: 72vh;
+        overflow-y: auto;
+      }
+
+      .sheet-drag-handle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 2px 0 5px 0;
+        cursor: pointer;
+      }
+      .sheet-handle-bar {
+        width: 38px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      .mobile-dock-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 7px;
+      }
+      .dock-stage-info {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .dock-stage-num {
+        font-size: 9.5px;
+        font-weight: 700;
+        color: #ffaa00;
+        background: rgba(255, 170, 0, 0.12);
+        border: 1px solid rgba(255, 170, 0, 0.3);
+        padding: 1.5px 6px;
+        border-radius: 5px;
+        flex-shrink: 0;
+      }
+      .dock-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .btn-sheet-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 3px 8px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #cbd5e1;
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mobile-scrub-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+      }
+      .mobile-step-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-slider-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+      }
+      .mobile-slider-wrap input[type=range] {
+        width: 100%;
+        accent-color: #ff7700;
+        height: 5px;
+      }
+      .mobile-pct-text {
+        font-size: 12px;
+        font-weight: 800;
+        color: #ffaa00;
+        min-width: 36px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .sheet-details-content {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: none;
+      }
+      .edu-panel.sheet-expanded .sheet-details-content {
+        display: block;
+      }
+
+      .edu-metrics {
+        gap: 6px;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+      .metric-label { font-size: 8.5px; }
+      .metric-value { font-size: 10.5px; }
+
+      .btn-collapse-bottom {
+        width: 100%;
+        margin-top: 10px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #cbd5e1;
+        font-size: 11px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .sheet-drag-handle, .mobile-dock-header, .mobile-scrub-row, .btn-collapse-bottom {
+        display: none !important;
+      }
+      .sheet-details-content {
+        display: block !important;
+      }
     }
 
     /* Tour Leader HUD Badge & Equalizer */
@@ -618,7 +852,7 @@
   <div id="canvas-container"></div>
 
   <!-- 3D Hotspot Overlay -->
-  <div id="hotspots-overlay" style="position:absolute;inset:0;pointer-events:none;z-index:5;"></div>
+  <div id="hotspots-overlay" style="position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;pointer-events:none;z-index:5;"></div>
 
   <!-- HUD Interface Layer -->
   <div class="hud-layer">
@@ -636,7 +870,7 @@
       </div>
 
       <div class="top-actions interactive">
-        <a href="index.php" class="hud-btn" style="text-decoration:none;" title="Kembali ke Sesi 1 (Pendakian Eksterior Gunung)">
+        <a href="index.php" id="btn-back-sesi1" class="hud-btn" style="text-decoration:none;" title="Kembali ke Sesi 1 (Pendakian Eksterior Gunung)">
           <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
           <span>Sesi 1: Eksterior</span>
         </a>
@@ -738,62 +972,101 @@
       </button>
     </nav>
 
-    <!-- Educational Panel (Right Side) -->
+    <!-- Educational Panel (Right Side on Desktop / Native Bottom Sheet on Mobile) -->
     <aside id="edu-card" class="edu-panel interactive" aria-live="polite">
-      <div class="edu-header">
-        <span class="edu-tag">
-          <span class="material-symbols-outlined">volcano</span>
-          <span id="edu-tag-text">Zona Permukaan</span>
-        </span>
-        <span id="edu-stage-num" class="stage-number">TAHAP 1 / 6</span>
+      <!-- Mobile Drag Handle -->
+      <div id="sheet-handle" class="sheet-drag-handle">
+        <div class="sheet-handle-bar"></div>
       </div>
 
-      <!-- Tour Leader Voice HUD Badge -->
-      <div id="tour-leader-box" class="tour-leader-box">
-        <div class="tour-leader-avatar">
-          <span class="material-symbols-outlined" style="font-size:18px;color:#f97316;">support_agent</span>
+      <!-- Mobile Dock Summary Header -->
+      <div class="mobile-dock-header">
+        <div class="dock-stage-info">
+          <span id="dock-stage-num" class="dock-stage-num">TAHAP 1 / 6</span>
+          <span id="dock-title" class="dock-title">Kawah & Kaldera Puncak</span>
         </div>
-        <div class="tour-leader-content">
-          <div class="tour-leader-name">Pemandu Tur Geologi (Maya - SafeSiaga)</div>
-          <div id="tour-leader-status" class="tour-leader-status">Siap Memandu Eksplorasi</div>
-        </div>
-        <div class="tour-equalizer" aria-hidden="true">
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-        </div>
+        <button id="btn-sheet-toggle" type="button" class="btn-sheet-toggle">
+          <span>Detail Info</span>
+          <span class="material-symbols-outlined" style="font-size:16px;">expand_less</span>
+        </button>
       </div>
 
-      <h2 id="edu-title" class="edu-title">Kawah & Kaldera Puncak</h2>
-      <p id="edu-subtitle" class="edu-subtitle">Ketinggian +2.930 m dpl, Ventilasi Puncak & Kubah Lava</p>
-      <p id="edu-desc" class="edu-desc">
-        Kawah kepundan utama adalah pintu keluar gas vulkanik, abu, dan material piroklastik ke atmosfer. Terbentuk dari ledakan eksplosif atau runtuhnya kubah lava setelah letusan besar.
-      </p>
-
-      <div class="edu-metrics">
-        <div class="metric-box">
-          <span class="metric-label">Kedalaman</span>
-          <span id="metric-depth" class="metric-value">+2.930 m</span>
+      <!-- Mobile Scrub Control Bar -->
+      <div class="mobile-scrub-row">
+        <button id="btn-prev-stage" type="button" class="mobile-step-btn" title="Tahap Sebelumnya">
+          <span class="material-symbols-outlined" style="font-size:18px;">chevron_left</span>
+        </button>
+        <div class="mobile-slider-wrap">
+          <input type="range" id="depth-slider-mobile" class="custom-range" min="0" max="100" value="0" step="0.1" aria-label="Pengatur Kedalaman Eksplorasi">
         </div>
-        <div class="metric-box">
-          <span class="metric-label">Suhu Rata-rata</span>
-          <span id="metric-temp" class="metric-value">24°C</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-label">Tekanan Gas</span>
-          <span id="metric-pressure" class="metric-value">1.0 atm</span>
-        </div>
+        <button id="btn-next-stage" type="button" class="mobile-step-btn" title="Tahap Berikutnya">
+          <span class="material-symbols-outlined" style="font-size:18px;">chevron_right</span>
+        </button>
+        <span id="depth-pct-mobile" class="mobile-pct-text">0%</span>
       </div>
 
-      <div class="edu-fact-box">
-        <div class="edu-fact-title">
-          <span class="material-symbols-outlined" style="font-size:14px;">lightbulb</span>
-          Fakta Vulkanologi
+      <!-- Collapsible Detailed Content (Always open on desktop, collapsible on mobile) -->
+      <div id="sheet-details-content" class="sheet-details-content">
+        <div class="edu-header">
+          <span class="edu-tag">
+            <span class="material-symbols-outlined">volcano</span>
+            <span id="edu-tag-text">Zona Permukaan</span>
+          </span>
+          <span id="edu-stage-num" class="stage-number">TAHAP 1 / 6</span>
         </div>
-        <p id="edu-fact" class="edu-fact-text">
-          Sebagian besar gunung api di Indonesia adalah stratovolcano tipe komposit (seperti Merapi, Sinabung, Kelud) yang dibangun oleh letusan berselang-seling selama puluhan ribu tahun.
+
+        <!-- Tour Leader Voice HUD Badge -->
+        <div id="tour-leader-box" class="tour-leader-box">
+          <div class="tour-leader-avatar">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#f97316;">support_agent</span>
+          </div>
+          <div class="tour-leader-content">
+            <div class="tour-leader-name">Pemandu Tur Geologi (Maya - SafeSiaga)</div>
+            <div id="tour-leader-status" class="tour-leader-status">Siap Memandu Eksplorasi</div>
+          </div>
+          <div class="tour-equalizer" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </div>
+        </div>
+
+        <h2 id="edu-title" class="edu-title">Kawah & Kaldera Puncak</h2>
+        <p id="edu-subtitle" class="edu-subtitle">Ketinggian +2.930 m dpl, Ventilasi Puncak & Kubah Lava</p>
+        <p id="edu-desc" class="edu-desc">
+          Kawah kepundan utama adalah pintu keluar gas vulkanik, abu, dan material piroklastik ke atmosfer. Terbentuk dari ledakan eksplosif atau runtuhnya kubah lava setelah letusan besar.
         </p>
+
+        <div class="edu-metrics">
+          <div class="metric-box">
+            <span class="metric-label">Kedalaman</span>
+            <span id="metric-depth" class="metric-value">+2.930 m</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Suhu Rata-rata</span>
+            <span id="metric-temp" class="metric-value">24°C</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Tekanan Gas</span>
+            <span id="metric-pressure" class="metric-value">1.0 atm</span>
+          </div>
+        </div>
+
+        <div class="edu-fact-box">
+          <div class="edu-fact-title">
+            <span class="material-symbols-outlined" style="font-size:14px;">lightbulb</span>
+            Fakta Vulkanologi
+          </div>
+          <p id="edu-fact" class="edu-fact-text">
+            Sebagian besar gunung api di Indonesia adalah stratovolcano tipe komposit (seperti Merapi, Sinabung, Kelud) yang dibangun oleh letusan berselang-seling selama puluhan ribu tahun.
+          </p>
+        </div>
+
+        <button id="btn-collapse-bottom" type="button" class="btn-collapse-bottom">
+          <span class="material-symbols-outlined" style="font-size:16px;">expand_more</span>
+          <span>Sembunyikan Detail (Lihat 3D Utuh)</span>
+        </button>
       </div>
     </aside>
 
@@ -1083,15 +1356,23 @@
     scene.background = new THREE.Color(0x0e1724);
     scene.fog = new THREE.FogExp2(0x0e1724, 0.20);
 
-    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.05, 100);
+    const isMobileDevice = window.innerWidth < 1024 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
+
+    const camera = new THREE.PerspectiveCamera(isMobileDevice ? 58 : 46, window.innerWidth / window.innerHeight, 0.05, 100);
     camera.position.set(0.18, 0.62, 0.85);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({
+      antialias: !isMobileDevice,
+      powerPreference: 'high-performance',
+      precision: isMobileDevice ? 'mediump' : 'highp',
+      stencil: false,
+      depth: true
+    });
+    renderer.setPixelRatio(isMobileDevice ? 1.0 : Math.min(window.devicePixelRatio, 2.0));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !isMobileDevice;
     renderer.localClippingEnabled = true;
     container.appendChild(renderer.domElement);
 
@@ -2051,7 +2332,7 @@
     // ==========================================
     // 3. PARTIKEL SISTEM: ASAP LEMBUT & BARA API
     // ==========================================
-    const smokeCount = 65;
+    const smokeCount = isMobileDevice ? 28 : 65;
     const smokeGeo = new THREE.BufferGeometry();
     const smokePositions = new Float32Array(smokeCount * 3);
     const smokeVelocities = [];
@@ -2080,7 +2361,7 @@
     worldGroup.add(smokeParticles);
 
     // Bara Magma & Gelembung Gas
-    const emberCount = 90;
+    const emberCount = isMobileDevice ? 38 : 90;
     const emberGeo = new THREE.BufferGeometry();
     const emberPositions = new Float32Array(emberCount * 3);
     const emberSpeed = [];
@@ -2134,6 +2415,17 @@
 
       const eye = new THREE.Vector3().lerpVectors(p1.pos, p2.pos, smoothF);
       const look = new THREE.Vector3().lerpVectors(p1.target, p2.target, smoothF);
+
+      const isMob = window.innerWidth < 1024 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
+      if (isMob) {
+        // Adjust framing for mobile portrait: pull camera back so volcano fits comfortably, offset upwards to sit above bottom sheet
+        const camDir = eye.clone().sub(look);
+        camDir.multiplyScalar(1.24);
+        eye.copy(look).add(camDir);
+        eye.y += 0.08;
+        look.y -= 0.04;
+      }
+
       return { eye, look };
     }
 
@@ -2170,13 +2462,22 @@
     createHotspots();
 
     function updateHotspots() {
+      const isMob = window.innerWidth < 1024 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
       HOTSPOTS.forEach(hs => {
         const el = document.getElementById(hs.id);
         if (!el) return;
+
+        // On mobile, keep screen clean and prevent pins from blocking volcano or causing overflow
+        if (isMob) {
+          el.style.display = 'none';
+          return;
+        }
+        el.style.display = 'flex';
+
         const wp = hs.worldPos.clone();
         wp.project(camera);
 
-        if (wp.z < 1.0) {
+        if (wp.z < 1.0 && wp.x >= -1.0 && wp.x <= 1.0 && wp.y >= -1.0 && wp.y <= 1.0) {
           const x = (wp.x * 0.5 + 0.5) * window.innerWidth;
           const y = (-wp.y * 0.5 + 0.5) * window.innerHeight;
           el.style.left = `${x}px`;
@@ -2415,8 +2716,13 @@
     let lastActiveStageIdx = -1;
 
     function updateUIElements(depth) {
-      depthSlider.value = (depth * 100).toFixed(1);
-      depthPctDisplay.textContent = `${Math.round(depth * 100)}%`;
+      if (depthSlider) depthSlider.value = (depth * 100).toFixed(1);
+      if (depthPctDisplay) depthPctDisplay.textContent = `${Math.round(depth * 100)}%`;
+      const depthSliderMobile = document.getElementById('depth-slider-mobile');
+      const depthPctMobile = document.getElementById('depth-pct-mobile');
+      if (depthSliderMobile) depthSliderMobile.value = (depth * 100).toFixed(1);
+      if (depthPctMobile) depthPctMobile.textContent = `${Math.round(depth * 100)}%`;
+
       // Penyesuaian Garis Navigasi Presisi (Tepat melintasi pusat setiap lingkaran dot)
       const navContainer = document.querySelector('.vertical-nav');
       if (navContainer && navButtons.length) {
@@ -2482,15 +2788,21 @@
         lastActiveStageIdx = closestIdx;
         const curStage = STAGES[closestIdx];
 
-        eduTagText.textContent = curStage.tag;
-        eduStageNum.textContent = curStage.stageNum;
-        eduTitle.textContent = curStage.title;
-        eduSubtitle.textContent = curStage.subtitle;
-        eduDesc.textContent = curStage.desc;
-        metricDepth.textContent = curStage.metricDepth;
-        metricTemp.textContent = curStage.metricTemp;
-        metricPressure.textContent = curStage.metricPressure;
-        eduFact.textContent = curStage.fact;
+        if (eduTagText) eduTagText.textContent = curStage.tag;
+        if (eduStageNum) eduStageNum.textContent = curStage.stageNum;
+        if (eduTitle) eduTitle.textContent = curStage.title;
+        if (eduSubtitle) eduSubtitle.textContent = curStage.subtitle;
+        if (eduDesc) eduDesc.textContent = curStage.desc;
+        if (metricDepth) metricDepth.textContent = curStage.metricDepth;
+        if (metricTemp) metricTemp.textContent = curStage.metricTemp;
+        if (metricPressure) metricPressure.textContent = curStage.metricPressure;
+        if (eduFact) eduFact.textContent = curStage.fact;
+
+        // Sinkronisasi info dock mobile
+        const dockStageNum = document.getElementById('dock-stage-num');
+        const dockTitle = document.getElementById('dock-title');
+        if (dockStageNum) dockStageNum.textContent = curStage.stageNum;
+        if (dockTitle) dockTitle.textContent = curStage.title;
       }
     }
 
@@ -2749,10 +3061,86 @@
       });
     });
 
-    depthSlider.addEventListener('input', (e) => {
-      if (isAutoTour) stopAutoTour();
-      targetDepth = parseFloat(e.target.value) / 100;
-    });
+    if (depthSlider) {
+      depthSlider.addEventListener('input', (e) => {
+        if (isAutoTour) stopAutoTour();
+        targetDepth = parseFloat(e.target.value) / 100;
+      });
+    }
+
+    const depthSliderMobile = document.getElementById('depth-slider-mobile');
+    if (depthSliderMobile) {
+      depthSliderMobile.addEventListener('input', (e) => {
+        if (isAutoTour) stopAutoTour();
+        targetDepth = parseFloat(e.target.value) / 100;
+      });
+    }
+
+    // Native Mobile Drawer Bottom Sheet Toggle & Nav
+    const eduCard = document.getElementById('edu-card');
+    const btnSheetToggle = document.getElementById('btn-sheet-toggle');
+    const sheetHandle = document.getElementById('sheet-handle');
+    const btnCollapseBottom = document.getElementById('btn-collapse-bottom');
+
+    function toggleMobileSheet(expand) {
+      if (!eduCard) return;
+      const willExpand = (expand !== undefined) ? expand : !eduCard.classList.contains('sheet-expanded');
+      if (willExpand) {
+        eduCard.classList.add('sheet-expanded');
+        if (btnSheetToggle) {
+          btnSheetToggle.innerHTML = `<span>Tutup</span><span class="material-symbols-outlined" style="font-size:16px;">expand_more</span>`;
+        }
+      } else {
+        eduCard.classList.remove('sheet-expanded');
+        if (btnSheetToggle) {
+          btnSheetToggle.innerHTML = `<span>Detail Info</span><span class="material-symbols-outlined" style="font-size:16px;">expand_less</span>`;
+        }
+      }
+    }
+
+    if (btnSheetToggle) btnSheetToggle.addEventListener('click', (e) => { e.stopPropagation(); toggleMobileSheet(); });
+    if (sheetHandle) sheetHandle.addEventListener('click', (e) => { e.stopPropagation(); toggleMobileSheet(); });
+    if (btnCollapseBottom) btnCollapseBottom.addEventListener('click', (e) => { e.stopPropagation(); toggleMobileSheet(false); });
+
+    // Touch swipe gesture for native sheet feel (swipe up to expand, swipe down to collapse)
+    let sheetTouchStartY = 0;
+    if (eduCard) {
+      eduCard.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) sheetTouchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      eduCard.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+          const deltaY = sheetTouchStartY - e.changedTouches[0].clientY;
+          if (deltaY > 45 && !eduCard.classList.contains('sheet-expanded')) {
+            toggleMobileSheet(true);
+          } else if (deltaY < -45 && eduCard.classList.contains('sheet-expanded') && eduCard.scrollTop <= 5) {
+            toggleMobileSheet(false);
+          }
+        }
+      }, { passive: true });
+    }
+
+    const btnPrevStage = document.getElementById('btn-prev-stage');
+    const btnNextStage = document.getElementById('btn-next-stage');
+    if (btnPrevStage) {
+      btnPrevStage.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isAutoTour) stopAutoTour();
+        if (lastActiveStageIdx > 0) {
+          targetDepth = STAGES[lastActiveStageIdx - 1].depth;
+        }
+      });
+    }
+    if (btnNextStage) {
+      btnNextStage.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isAutoTour) stopAutoTour();
+        if (lastActiveStageIdx < STAGES.length - 1) {
+          targetDepth = STAGES[lastActiveStageIdx + 1].depth;
+        }
+      });
+    }
 
     btnMode.addEventListener('click', () => {
       isInspectMode = !isInspectMode;
@@ -2894,8 +3282,11 @@
     }, { passive: true });
 
     window.addEventListener('resize', () => {
+      const mob = window.innerWidth < 1024 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
+      camera.fov = mob ? 58 : 46;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(mob ? 1.0 : Math.min(window.devicePixelRatio, 2.0));
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 

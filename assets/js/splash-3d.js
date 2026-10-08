@@ -134,7 +134,7 @@ class SafeSiagaScrollExploration {
             stencil: false
         });
         this.renderer.setSize(window.innerWidth, window.innerHeight);
-        const maxDPR = this.isMobile ? 1.5 : 2;
+        const maxDPR = this.isMobile ? 1.0 : 2;
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDPR));
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
         this.renderer.toneMappingExposure = 1.10;
@@ -552,7 +552,7 @@ class SafeSiagaScrollExploration {
                 this.camera.fov = this.getEffectiveFov();
                 this.camera.updateProjectionMatrix();
                 this.renderer.setSize(window.innerWidth, window.innerHeight);
-                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.0 : 2));
             }
         });
 
