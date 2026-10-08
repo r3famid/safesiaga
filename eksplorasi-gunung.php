@@ -597,8 +597,16 @@
         box-shadow: 0 0 12px rgba(255, 119, 0, 0.6) !important;
       }
 
+      /* Replace scissors (cutaway) with audio button on mobile */
+      #btn-cutaway {
+        display: none !important;
+      }
+      #btn-audio {
+        display: inline-flex !important;
+      }
+
       /* Only hide secondary desktop controls on mobile */
-      #btn-mode, #btn-audio, .hud-btn[href*="dashboard"] {
+      #btn-mode, .hud-btn[href*="dashboard"] {
         display: none !important;
       }
 
@@ -938,6 +946,11 @@
           <span>Potongan Interior: Aktif</span>
         </button>
 
+        <button id="btn-audio" class="hud-btn" title="Nyalakan suara ambient vulkanik (synthesizer)" aria-label="Suara Ambient">
+          <span class="material-symbols-outlined" style="font-size:18px;">volume_off</span>
+          <span>Audio: Nonaktif</span>
+        </button>
+
         <button id="btn-tour" class="hud-btn" title="Mulai tur otomatis terpandu dari kawah ke kerak bumi">
           <span id="btn-tour-icon" class="material-symbols-outlined" style="font-size:18px;">play_arrow</span>
           <span id="btn-tour-text" class="tour-text-desktop">Tur Terpandu</span>
@@ -948,11 +961,6 @@
           <span class="material-symbols-outlined" style="font-size:18px;">language</span>
           <span id="btn-lang-text" class="lang-text-desktop">Bahasa: ID</span>
           <span id="btn-lang-badge-mobile" class="lang-badge-mobile">ID</span>
-        </button>
-
-        <button id="btn-audio" class="hud-btn" title="Nyalakan suara ambient vulkanik (synthesizer)" aria-label="Suara Ambient">
-          <span class="material-symbols-outlined" style="font-size:18px;">volume_off</span>
-          <span>Audio: Nonaktif</span>
         </button>
 
         <button id="btn-guide-voice" class="hud-btn active" title="Nyalakan / Nonaktifkan Suara Pemandu Tur Geologi (Tour Leader)">
