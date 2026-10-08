@@ -112,6 +112,17 @@ class SafeSiagaScrollExploration {
 
         this.animate = this.animate.bind(this);
         this.animFrameId = requestAnimationFrame(this.animate);
+
+        // Fallback safety timeout for initial brand splash loader (max 5.5s)
+        setTimeout(() => {
+            const initialLoader = document.getElementById('safesiaga-initial-loader');
+            if (initialLoader && initialLoader.style.display !== 'none' && initialLoader.style.opacity !== '0') {
+                initialLoader.style.opacity = '0';
+                initialLoader.style.transform = 'scale(1.04)';
+                initialLoader.style.pointerEvents = 'none';
+                setTimeout(() => { initialLoader.style.display = 'none'; }, 1000);
+            }
+        }, 5500);
     }
 
     setupRenderer() {
@@ -337,10 +348,35 @@ class SafeSiagaScrollExploration {
         if (this.loadingText) this.loadingText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>${text}`;
         const pctEl = document.getElementById('splash-loading-pct');
         if (pctEl) pctEl.innerText = `${pct}%`;
+
+        // Update Full-Screen Brand Splash Loader
+        const initialBar = document.getElementById('initial-loader-bar');
+        const initialPct = document.getElementById('initial-loader-pct');
+        const initialStatus = document.getElementById('initial-loader-status');
+        if (initialBar) initialBar.style.width = `${pct}%`;
+        if (initialPct) initialPct.innerText = `${pct}%`;
+        if (initialStatus && text) {
+            initialStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping"></span>${text}`;
+        }
     }
 
     onAllAssetsLoaded() {
         this.isLoaded = true;
+        this.setLoadingProgress(100, 'Selamat Datang di SafeSiaga!');
+
+        // Smooth cinematic fade-out of the Initial Brand Splash Screen
+        const initialLoader = document.getElementById('safesiaga-initial-loader');
+        if (initialLoader) {
+            setTimeout(() => {
+                initialLoader.style.opacity = '0';
+                initialLoader.style.transform = 'scale(1.04)';
+                initialLoader.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    initialLoader.style.display = 'none';
+                }, 1000);
+            }, 600);
+        }
+
         if (this.loadingBox) {
             this.loadingBox.style.transition = 'opacity 0.5s ease';
             this.loadingBox.style.opacity = '0';
@@ -433,6 +469,19 @@ class SafeSiagaScrollExploration {
         if (hs) hs.classList.add('ring-2', 'ring-amber-400', 'scale-105');
         if (this.eduTitle) this.eduTitle.innerHTML = `<span class="material-symbols-outlined text-base ${data.iconClass}">${data.icon}</span><span>${data.title}</span>`;
         if (this.eduDesc) this.eduDesc.innerText = data.desc;
+
+        const btnInterior = document.getElementById('btn-explore-interior');
+        if (btnInterior) {
+            if (tabKey === 'magma') {
+                btnInterior.href = 'eksplorasi-gunung.php?depth=0.70';
+                btnInterior.innerHTML = `<span class="material-symbols-outlined text-base">electric_bolt</span><span>Selami Dapur Magma (Sesi 2)</span><span class="material-symbols-outlined text-sm">arrow_forward</span>`;
+                btnInterior.className = 'w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-orange-950/70 cursor-pointer ring-2 ring-amber-400 animate-pulse hover:scale-[1.01] text-decoration-none';
+            } else {
+                btnInterior.href = 'eksplorasi-gunung.php?depth=0.0';
+                btnInterior.innerHTML = `<span class="material-symbols-outlined text-base">travel_explore</span><span>Jelajahi Interior Gunung (Sesi 2)</span><span class="material-symbols-outlined text-sm">arrow_forward</span>`;
+                btnInterior.className = 'w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold text-xs tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-orange-950/60 cursor-pointer ring-1 ring-orange-400/40 hover:scale-[1.01] text-decoration-none';
+            }
+        }
     }
 
     startDashboardTransition() {

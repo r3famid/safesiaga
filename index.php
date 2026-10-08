@@ -331,11 +331,57 @@ if ($conn && !$conn->connect_error) {
       background-color: rgba(239, 68, 68, 0.55);
       animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
       pointer-events: none;
+    @keyframes loaderFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
     }
   </style>
 </head>
 <body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-primary overflow-hidden">
-<<!-- ==================== 3D INTERACTIVE SPLASH SCREEN / LANDING PAGE ==================== -->
+
+<!-- ==================== CINEMATIC BRAND INITIAL SPLASH / LOADING SCREEN ==================== -->
+<div id="safesiaga-initial-loader" class="fixed inset-0 z-[999999] w-full min-h-[100dvh] flex flex-col justify-between items-center bg-[#070b14] select-none transition-all duration-1000 ease-out overflow-hidden" style="padding-top: max(1.5rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom));">
+  <!-- Ambient Atmospheric Deep Glows (No Grids) -->
+  <div class="pointer-events-none absolute -top-40 -left-40 w-96 h-96 rounded-full bg-orange-600/15 blur-[120px]"></div>
+  <div class="pointer-events-none absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-blue-600/15 blur-[120px]"></div>
+  <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,_rgba(234,88,12,0.20)_0%,_rgba(14,165,233,0.06)_50%,_transparent_70%)] blur-2xl"></div>
+
+  <!-- Top Relative Spacer / Safe Area Anchor -->
+  <div class="relative w-full h-2 sm:h-6 pointer-events-none"></div>
+
+  <!-- Central Relative Content: Borderless Large Logo & Minimalist Percentage -->
+  <div class="relative z-10 flex flex-col items-center justify-center my-auto w-full max-w-sm sm:max-w-md px-4 text-center">
+    <!-- Fluid Responsive Floating Logo SafeSiaga (Borderless) -->
+    <div class="relative mb-3 sm:mb-5 flex justify-center w-full group">
+      <!-- Soft Breathing Aura -->
+      <div class="absolute inset-0 max-w-[260px] sm:max-w-[340px] mx-auto rounded-full bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-blue-500/20 blur-2xl animate-pulse"></div>
+      
+      <img src="assets/logosafesiaga_white.png" alt="SafeSiaga" class="relative w-[72vw] max-w-[270px] sm:max-w-[340px] md:max-w-[420px] h-auto object-contain drop-shadow-[0_12px_40px_rgba(249,115,22,0.35)] animate-[loaderFloat_4s_ease-in-out_infinite]" onerror="this.src='assets/logosafesiaga.png'">
+    </div>
+
+    <!-- Tagline Tipografis (Fluid Tracking & Wrapping) -->
+    <p class="text-[10.5px] sm:text-xs md:text-sm font-medium tracking-[0.14em] sm:tracking-[0.2em] text-slate-300 uppercase font-poppins mt-2 mb-6 sm:mb-8 drop-shadow-md leading-relaxed px-2 max-w-[90vw]">
+      Edukasi &amp; Mitigasi Bencana Indonesia
+    </p>
+
+    <!-- Loading: Hanya Persen (Font Poppins Warna Putih) -->
+    <div class="relative flex items-baseline justify-center">
+      <span id="initial-loader-pct" class="text-5xl sm:text-6xl md:text-7xl font-bold font-poppins tracking-tight text-white drop-shadow-[0_2px_16px_rgba(255,255,255,0.3)]">0%</span>
+    </div>
+  </div>
+
+  <!-- Bottom National Motto (In Relative Flow, Guaranteed Never Collides) -->
+  <div class="relative z-10 w-full text-center mt-auto pt-4 pointer-events-none">
+    <p class="text-[10px] sm:text-xs text-slate-500 tracking-[0.16em] sm:tracking-[0.22em] uppercase font-poppins px-3 leading-normal">
+      Bersama Tanggap • Tangguh • Siaga Bencana
+    </p>
+  </div>
+</div>
+
+<!-- ==================== 3D INTERACTIVE SPLASH SCREEN / LANDING PAGE ==================== -->
 <div id="safesiaga-splash-screen" class="fixed inset-0 w-full h-full z-[99999] overflow-hidden bg-[#090d16] transition-opacity duration-1000 ease-out select-none">
   <!-- 3D WebGL Canvas -->
   <canvas id="safesiaga-splash-canvas" class="absolute inset-0 w-full h-full block touch-none"></canvas>
@@ -346,17 +392,17 @@ if ($conn && !$conn->connect_error) {
   <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-slate-950/80 via-slate-950/30 to-transparent"></div>
 
   <!-- TOP BAR: Architectural Brand & Action HUD -->
-  <header class="absolute top-0 inset-x-0 z-40 flex items-center justify-between px-3.5 sm:px-10 py-3 sm:py-5 pointer-events-auto">
+  <header class="absolute top-0 inset-x-0 z-40 flex items-center justify-between px-3.5 sm:px-10 py-3 sm:py-5 pointer-events-auto" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
     <!-- Brand Logo SafeSiaga -->
     <div class="flex items-center">
       <a href="#home" class="flex items-center transition-opacity hover:opacity-90">
-        <img src="assets/logosafesiaga_white.png" alt="SafeSiaga Logo" class="h-8 sm:h-10 md:h-12 w-auto object-contain drop-shadow-md" onerror="this.src='assets/logosafesiaga.png'">
+        <img src="assets/logosafesiaga_white.png" alt="SafeSiaga Logo" class="h-7 sm:h-10 md:h-12 w-auto object-contain drop-shadow-md" onerror="this.src='assets/logosafesiaga.png'">
       </a>
     </div>
 
     <!-- Quick Skip Action (Sleek Ghost Button) -->
     <div class="flex items-center gap-2 sm:gap-3">
-      <button id="btn-quick-skip" type="button" class="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
+      <button id="btn-quick-skip" type="button" class="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
         <span>Masuk ke Dashboard</span>
         <span class="material-symbols-outlined text-xs sm:text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
       </button>
@@ -364,14 +410,14 @@ if ($conn && !$conn->connect_error) {
   </header>
 
   <!-- LEFT ELEVATION RAIL: Sleek Typographic Scrubber with High-Contrast Glass Backdrop -->
-  <aside id="volcano-journey-tracker" class="hidden lg:flex absolute left-8 xl:left-12 top-1/2 -translate-y-1/2 flex-col z-30 pointer-events-auto transition-all duration-500 opacity-0 -translate-x-4 bg-slate-950/75 backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-2xl w-60">
-    <!-- Section Label -->
+  <aside id="volcano-journey-tracker" class="hidden lg:flex absolute left-8 xl:left-12 top-1/2 -translate-y-1/2 flex-col z-30 pointer-events-auto transition-all duration-500 opacity-0 -translate-x-4 bg-slate-950/80 backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-2xl w-64">
+    <!-- Section Label & Session Indicator -->
     <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
       <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-        <span class="text-[11px] font-poppins tracking-wider text-slate-300 uppercase font-semibold">Elevasi Rute</span>
+        <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+        <span class="text-[11px] font-poppins tracking-wider text-orange-400 uppercase font-bold">Sesi 1: Eksterior</span>
       </div>
-      <span class="text-[10px] font-poppins text-slate-400 font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Simulasi</span>
+      <span class="text-[10px] font-poppins text-slate-300 font-medium px-2 py-0.5 rounded-full bg-white/5 border border-white/10">0 - 2.968 m</span>
     </div>
 
     <!-- Minimalist Hairline Elevation Track -->
@@ -411,12 +457,24 @@ if ($conn && !$conn->connect_error) {
         <span class="step-label font-poppins text-slate-400 group-hover:text-slate-200 transition-colors">07 Kawah Aktif</span>
         <span class="font-poppins text-[10px] text-slate-500">2.968 mdpl</span>
       </button>
-    </div></aside>
+    </div>
 
-  <!-- BOTTOM SECTION: Responsive Flow on Mobile, Editorial HUD on Desktop -->
-  <div class="absolute inset-x-3.5 bottom-3.5 sm:inset-x-0 sm:bottom-0 sm:contents z-30 pointer-events-none flex flex-col items-start gap-2.5 sm:block">
+    <!-- Tautan Langsung ke Sesi 2: Interior Gunung -->
+    <div class="mt-3.5 pt-3 border-t border-white/10">
+      <a href="eksplorasi-gunung.php" class="group flex items-center justify-between px-3 py-2 rounded-xl bg-gradient-to-r from-orange-600/90 to-amber-600/90 hover:from-orange-500 hover:to-amber-500 text-white text-xs font-semibold shadow-lg transition-all duration-200 cursor-pointer text-decoration-none">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-amber-200 group-hover:rotate-45 transition-transform">layers</span>
+          <span>Sesi 2: Interior 3D</span>
+        </div>
+        <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- BOTTOM SECTION: Relative Flow on Mobile, Editorial Position on Desktop -->
+  <div class="absolute inset-x-4 bottom-4 sm:inset-x-0 sm:bottom-0 sm:contents z-30 pointer-events-none flex flex-col items-center sm:block" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
     <!-- Title & Narrative Block -->
-    <div id="splash-top-brand" class="pointer-events-auto max-w-xs sm:max-w-md md:max-w-lg transition-all duration-700 sm:absolute sm:bottom-8 sm:left-8 md:left-12">
+    <div id="splash-top-brand" class="pointer-events-auto w-full max-w-sm sm:max-w-md md:max-w-lg transition-all duration-700 sm:absolute sm:bottom-8 sm:left-8 md:left-12 text-left mb-3 sm:mb-0">
       <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-headline-lg leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
         Anatomi Gunung Api
       </h1>
@@ -442,7 +500,7 @@ if ($conn && !$conn->connect_error) {
       </div>
 
       <!-- Minimalist Scroll Cue (Clickable or Scrollable) -->
-      <button id="splash-scroll-hint" type="button" class="hidden opacity-0 group flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
+      <button id="splash-scroll-hint" type="button" class="hidden opacity-0 group flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-slate-950/75 hover:bg-white hover:text-slate-950 text-slate-200 text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
         <span>Gulir untuk Mendaki</span>
         <span class="material-symbols-outlined text-xs sm:text-sm group-hover:translate-y-0.5 transition-transform">arrow_downward</span>
       </button>
@@ -543,15 +601,21 @@ if ($conn && !$conn->connect_error) {
       <p id="edu-desc" class="text-slate-300 text-xs sm:text-[13px] leading-relaxed">Bukaan melingkar di puncak gunung api yang menjadi saluran utama keluarnya magma, gas bertekanan, dan material piroklastik dari kedalaman bumi menuju permukaan.</p>
     </div>
     <!-- Action Buttons -->
-    <div class="flex items-center gap-2.5 pt-1">
-      <button id="btn-edu-dashboard" type="button" class="flex-1 py-2.5 px-4 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-md cursor-pointer">
-        <span class="material-symbols-outlined text-base">dashboard</span>
-        <span>Masuk ke Dashboard</span>
+    <div class="flex flex-col gap-2 pt-1">
+      <a href="eksplorasi-gunung.php" id="btn-explore-interior" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 hover:from-orange-500 hover:to-amber-400 text-white font-bold text-xs tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-orange-950/60 cursor-pointer ring-1 ring-orange-400/40 hover:scale-[1.01] text-decoration-none">
+        <span class="material-symbols-outlined text-base">travel_explore</span>
+        <span>Jelajahi Interior Gunung (Sesi 2)</span>
         <span class="material-symbols-outlined text-sm">arrow_forward</span>
-      </button>
-      <button id="btn-scroll-top" type="button" class="px-3 py-2.5 rounded-lg border border-slate-700/80 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition-all flex items-center justify-center cursor-pointer" title="Kembali ke Puncak">
-        <span class="material-symbols-outlined text-base">north</span>
-      </button>
+      </a>
+      <div class="flex items-center gap-2">
+        <button id="btn-edu-dashboard" type="button" class="flex-1 py-2 px-3 rounded-lg border border-white/15 bg-slate-900/90 hover:bg-white hover:text-slate-950 text-slate-300 text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-sm">dashboard</span>
+          <span>Masuk ke Dashboard</span>
+        </button>
+        <button id="btn-scroll-top" type="button" class="px-3 py-2 rounded-lg border border-slate-700/80 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition-all flex items-center justify-center cursor-pointer" title="Kembali ke Kaki Gunung">
+          <span class="material-symbols-outlined text-base">north</span>
+        </button>
+      </div>
     </div>
   </aside>
 </div>

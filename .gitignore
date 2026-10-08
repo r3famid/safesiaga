@@ -23,6 +23,12 @@ scratch/
 
 # Local test files
 client_logs.txt
+test_*
+*_test.*
+profiles.json
+refined_profiles.json
+generate_elevenlabs_tour.py
+get_exact_profiles.py
 
 # Runtime cache
 uploads/*_cache.json
