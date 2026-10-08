@@ -546,29 +546,20 @@
         box-sizing: border-box;
       }
       .brand-wrap {
-        padding: 6px 10px;
-        gap: 7px;
+        padding: 5px 8px;
+        gap: 6px;
         border-radius: 10px;
         background: rgba(10, 14, 24, 0.94);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border: 1px solid rgba(255, 255, 255, 0.16);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-        min-width: 0;
-        flex-shrink: 1;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
       }
-      .brand-wrap img { height: 20px; }
-      .brand-text h1 {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        color: #ffffff;
-      }
-      .brand-text p { display: none; }
-      .badge-prototype { font-size: 7.5px; padding: 1px 4px; border-radius: 4px; }
+      .brand-wrap img { height: 22px; width: auto; }
+      .brand-text { display: none; }
 
       .top-actions {
         gap: 4px;
@@ -588,10 +579,26 @@
       }
       .hud-btn span:not(.material-symbols-outlined) { display: none; }
       .hud-btn .material-symbols-outlined { font-size: 17px !important; }
-      #btn-back-sesi1 span:not(.material-symbols-outlined) { display: inline-block; font-size: 9.5px; }
 
-      /* Hide non-essential buttons on mobile to keep top bar native and clean */
-      #btn-mode, #btn-tour, #btn-lang, .hud-btn[href*="dashboard"] {
+      /* Allow text badges on mobile for Tour and Language buttons */
+      #btn-back-sesi1 span:not(.material-symbols-outlined) { display: none !important; }
+      #btn-tour .tour-badge-mobile { display: inline-block !important; font-size: 10px; font-weight: 700; color: #fff; margin-left: 2px; }
+      #btn-lang .lang-badge-mobile { display: inline-block !important; font-size: 10.5px; font-weight: 800; color: #ffaa00; margin-left: 2px; }
+
+      /* Tour button accent styling */
+      #btn-tour {
+        background: rgba(234, 88, 12, 0.28) !important;
+        border-color: rgba(249, 115, 22, 0.7) !important;
+        color: #ffffff !important;
+      }
+      #btn-tour.active {
+        background: rgba(234, 88, 12, 0.7) !important;
+        border-color: #ffaa00 !important;
+        box-shadow: 0 0 12px rgba(255, 119, 0, 0.6) !important;
+      }
+
+      /* Only hide secondary desktop controls on mobile */
+      #btn-mode, #btn-audio, .hud-btn[href*="dashboard"] {
         display: none !important;
       }
 
@@ -740,6 +747,57 @@
       .metric-label { font-size: 8.5px; }
       .metric-value { font-size: 10.5px; }
 
+      .dock-actions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .btn-dock-tour {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 3px 8px;
+        border-radius: 16px;
+        background: rgba(234, 88, 12, 0.28);
+        border: 1px solid rgba(249, 115, 22, 0.7);
+        color: #ffffff;
+        font-size: 10.5px;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+      .btn-dock-tour.active {
+        background: rgba(234, 88, 12, 0.75);
+        border-color: #ffaa00;
+        box-shadow: 0 0 10px rgba(255, 119, 0, 0.6);
+      }
+
+      .btn-sheet-tour-banner {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 9px 14px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(234, 88, 12, 0.35) 0%, rgba(194, 65, 12, 0.20) 100%);
+        border: 1px solid rgba(249, 115, 22, 0.75);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(234, 88, 12, 0.25);
+        transition: all 0.2s ease;
+      }
+      .btn-sheet-tour-banner.active {
+        background: linear-gradient(135deg, rgba(234, 88, 12, 0.75) 0%, rgba(194, 65, 12, 0.50) 100%);
+        border-color: #ffaa00;
+        box-shadow: 0 0 16px rgba(255, 119, 0, 0.6);
+      }
+
       .btn-collapse-bottom {
         width: 100%;
         margin-top: 10px;
@@ -759,7 +817,7 @@
     }
 
     @media (min-width: 1025px) {
-      .sheet-drag-handle, .mobile-dock-header, .mobile-scrub-row, .btn-collapse-bottom {
+      .sheet-drag-handle, .mobile-dock-header, .mobile-scrub-row, .btn-collapse-bottom, .btn-dock-tour, .btn-sheet-tour-banner, .tour-badge-mobile, .lang-badge-mobile {
         display: none !important;
       }
       .sheet-details-content {
@@ -880,6 +938,18 @@
           <span>Potongan Interior: Aktif</span>
         </button>
 
+        <button id="btn-tour" class="hud-btn" title="Mulai tur otomatis terpandu dari kawah ke kerak bumi">
+          <span id="btn-tour-icon" class="material-symbols-outlined" style="font-size:18px;">play_arrow</span>
+          <span id="btn-tour-text" class="tour-text-desktop">Tur Terpandu</span>
+          <span id="btn-tour-badge-mobile" class="tour-badge-mobile">Tur</span>
+        </button>
+
+        <button id="btn-lang" class="hud-btn" title="Ganti Bahasa Audio & Informasi (ID / EN)">
+          <span class="material-symbols-outlined" style="font-size:18px;">language</span>
+          <span id="btn-lang-text" class="lang-text-desktop">Bahasa: ID</span>
+          <span id="btn-lang-badge-mobile" class="lang-badge-mobile">ID</span>
+        </button>
+
         <button id="btn-audio" class="hud-btn" title="Nyalakan suara ambient vulkanik (synthesizer)" aria-label="Suara Ambient">
           <span class="material-symbols-outlined" style="font-size:18px;">volume_off</span>
           <span>Audio: Nonaktif</span>
@@ -890,19 +960,9 @@
           <span>Pemandu: Aktif</span>
         </button>
 
-        <button id="btn-lang" class="hud-btn" title="Ganti Bahasa Audio & Informasi (ID / EN)">
-          <span class="material-symbols-outlined" style="font-size:18px;">language</span>
-          <span id="btn-lang-text">Bahasa: ID</span>
-        </button>
-
         <button id="btn-mode" class="hud-btn" title="Ubah antara mode scroll sinematik atau inspeksi orbit bebas">
           <span class="material-symbols-outlined" style="font-size:18px;">3d_rotation</span>
           <span>Mode: Scroll Sinematik</span>
-        </button>
-
-        <button id="btn-tour" class="hud-btn" title="Mulai tur otomatis terpandu dari kawah ke kerak bumi">
-          <span class="material-symbols-outlined" style="font-size:18px;">play_arrow</span>
-          <span>Tur Terpandu</span>
         </button>
 
         <button id="btn-info" class="hud-btn" title="Buka panduan geologi & vulkanologi lengkap">
@@ -985,10 +1045,16 @@
           <span id="dock-stage-num" class="dock-stage-num">TAHAP 1 / 6</span>
           <span id="dock-title" class="dock-title">Kawah & Kaldera Puncak</span>
         </div>
-        <button id="btn-sheet-toggle" type="button" class="btn-sheet-toggle">
-          <span>Detail Info</span>
-          <span class="material-symbols-outlined" style="font-size:16px;">expand_less</span>
-        </button>
+        <div class="dock-actions">
+          <button id="btn-dock-tour" type="button" class="btn-dock-tour" title="Mulai Tur Terpandu">
+            <span id="btn-dock-tour-icon" class="material-symbols-outlined" style="font-size:15px;">play_arrow</span>
+            <span id="btn-dock-tour-text">Tur</span>
+          </button>
+          <button id="btn-sheet-toggle" type="button" class="btn-sheet-toggle">
+            <span>Detail Info</span>
+            <span class="material-symbols-outlined" style="font-size:16px;">expand_less</span>
+          </button>
+        </div>
       </div>
 
       <!-- Mobile Scrub Control Bar -->
@@ -1031,6 +1097,12 @@
             <span class="eq-bar"></span>
           </div>
         </div>
+
+        <!-- Tour Banner CTA inside Expanded Sheet -->
+        <button id="btn-sheet-start-tour" type="button" class="btn-sheet-tour-banner">
+          <span id="btn-sheet-tour-icon" class="material-symbols-outlined" style="font-size:20px;">play_circle</span>
+          <span id="btn-sheet-tour-text">Mulai Tur Terpandu Otomatis (Tahap 1 - 6)</span>
+        </button>
 
         <h2 id="edu-title" class="edu-title">Kawah & Kaldera Puncak</h2>
         <p id="edu-subtitle" class="edu-subtitle">Ketinggian +2.930 m dpl, Ventilasi Puncak & Kubah Lava</p>
@@ -3019,10 +3091,52 @@
       }
     }
 
+    function updateTourUIState() {
+      const isEn = (currentLang === 'en');
+      const icon = isAutoTour ? 'pause' : 'play_arrow';
+      const textDesktop = isAutoTour ? (isEn ? 'Pause Tour' : 'Jeda Tur') : (isEn ? 'Guided Tour' : 'Tur Terpandu');
+      const textMobile = isAutoTour ? (isEn ? 'Jeda' : 'Jeda') : (isEn ? 'Tour' : 'Tur');
+
+      // 1. Top bar tour button
+      if (btnTour) {
+        if (isAutoTour) btnTour.classList.add('active');
+        else btnTour.classList.remove('active');
+        const iconEl = document.getElementById('btn-tour-icon');
+        const textEl = document.getElementById('btn-tour-text');
+        const badgeEl = document.getElementById('btn-tour-badge-mobile');
+        if (iconEl) iconEl.textContent = icon;
+        if (textEl) textEl.textContent = textDesktop;
+        if (badgeEl) badgeEl.textContent = textMobile;
+      }
+
+      // 2. Mobile dock tour button
+      const btnDockTour = document.getElementById('btn-dock-tour');
+      if (btnDockTour) {
+        if (isAutoTour) btnDockTour.classList.add('active');
+        else btnDockTour.classList.remove('active');
+        const dockIcon = document.getElementById('btn-dock-tour-icon');
+        const dockText = document.getElementById('btn-dock-tour-text');
+        if (dockIcon) dockIcon.textContent = icon;
+        if (dockText) dockText.textContent = textMobile;
+      }
+
+      // 3. Mobile sheet tour banner
+      const btnSheetTour = document.getElementById('btn-sheet-start-tour');
+      if (btnSheetTour) {
+        if (isAutoTour) btnSheetTour.classList.add('active');
+        else btnSheetTour.classList.remove('active');
+        const sheetIcon = document.getElementById('btn-sheet-tour-icon');
+        const sheetText = document.getElementById('btn-sheet-tour-text');
+        if (sheetIcon) sheetIcon.textContent = isAutoTour ? 'pause_circle' : 'play_circle';
+        if (sheetText) sheetText.textContent = isAutoTour ?
+          (isEn ? 'Pause Automatic Tour' : 'Jeda Tur Terpandu Otomatis') :
+          (isEn ? 'Start Automatic Guided Tour (Stage 1 - 6)' : 'Mulai Tur Terpandu Otomatis (Tahap 1 - 6)');
+      }
+    }
+
     function startAutoTour() {
       isAutoTour = true;
-      btnTour.classList.add('active');
-      btnTour.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">pause</span><span>${(currentLang === 'en') ? 'Pause Tour' : 'Jeda Tur'}</span>`;
+      updateTourUIState();
 
       let startIdx = lastActiveStageIdx;
       if (startIdx >= STAGES.length - 1 || startIdx < 0) {
@@ -3046,8 +3160,7 @@
 
     function stopAutoTour() {
       isAutoTour = false;
-      btnTour.classList.remove('active');
-      btnTour.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">play_arrow</span><span>${(currentLang === 'en') ? 'Guided Tour' : 'Tur Terpandu'}</span>`;
+      updateTourUIState();
       stopTourLeaderVoice();
     }
 
@@ -3155,12 +3268,27 @@
     });
 
     btnTour.addEventListener('click', () => {
-      if (!isAutoTour) {
-        startAutoTour();
-      } else {
-        stopAutoTour();
-      }
+      if (!isAutoTour) startAutoTour();
+      else stopAutoTour();
     });
+
+    const btnDockTour = document.getElementById('btn-dock-tour');
+    if (btnDockTour) {
+      btnDockTour.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!isAutoTour) startAutoTour();
+        else stopAutoTour();
+      });
+    }
+
+    const btnSheetTour = document.getElementById('btn-sheet-start-tour');
+    if (btnSheetTour) {
+      btnSheetTour.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!isAutoTour) startAutoTour();
+        else stopAutoTour();
+      });
+    }
 
     btnGuideVoice.addEventListener('click', () => {
       guideVoiceEnabled = !guideVoiceEnabled;
@@ -3185,21 +3313,15 @@
         currentLang = (currentLang === 'id') ? 'en' : 'id';
         STAGES = (currentLang === 'en') ? STAGES_EN : STAGES_ID;
 
-        if (currentLang === 'en') {
-          btnLangText.textContent = 'Language: EN';
-          btnGuideVoice.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">record_voice_over</span><span>Guide: ${guideVoiceEnabled ? 'Active' : 'Muted'}</span>`;
-          if (tourLeaderNameEl) tourLeaderNameEl.textContent = 'Geological Tour Guide (Alice - SafeSiaga)';
-          btnTour.innerHTML = isAutoTour ?
-            `<span class="material-symbols-outlined" style="font-size:18px;">pause</span><span>Pause Tour</span>` :
-            `<span class="material-symbols-outlined" style="font-size:18px;">play_arrow</span><span>Guided Tour</span>`;
-        } else {
-          btnLangText.textContent = 'Bahasa: ID';
-          btnGuideVoice.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">record_voice_over</span><span>Pemandu: ${guideVoiceEnabled ? 'Aktif' : 'Hening'}</span>`;
-          if (tourLeaderNameEl) tourLeaderNameEl.textContent = 'Pemandu Tur Geologi (Maya - SafeSiaga)';
-          btnTour.innerHTML = isAutoTour ?
-            `<span class="material-symbols-outlined" style="font-size:18px;">pause</span><span>Jeda Tur</span>` :
-            `<span class="material-symbols-outlined" style="font-size:18px;">play_arrow</span><span>Tur Terpandu</span>`;
-        }
+        const btnLangText = document.getElementById('btn-lang-text');
+        const btnLangBadgeMobile = document.getElementById('btn-lang-badge-mobile');
+        if (btnLangText) btnLangText.textContent = (currentLang === 'en') ? 'Language: EN' : 'Bahasa: ID';
+        if (btnLangBadgeMobile) btnLangBadgeMobile.textContent = (currentLang === 'en') ? 'EN' : 'ID';
+
+        btnGuideVoice.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px;">record_voice_over</span><span>${(currentLang === 'en') ? 'Guide: ' + (guideVoiceEnabled ? 'Active' : 'Muted') : 'Pemandu: ' + (guideVoiceEnabled ? 'Aktif' : 'Hening')}</span>`;
+        if (tourLeaderNameEl) tourLeaderNameEl.textContent = (currentLang === 'en') ? 'Geological Tour Guide (Alice - SafeSiaga)' : 'Pemandu Tur Geologi (Maya - SafeSiaga)';
+
+        updateTourUIState();
 
         // Update labels rel vertikal
         const NAV_TITLES_ID = ['Kawah & Kaldera', 'Tubuh Gunung', 'Saluran Magma', 'Ruang Magma', 'Lapisan Batuan & Intrusi', 'Kerak Bumi & Mantel'];
