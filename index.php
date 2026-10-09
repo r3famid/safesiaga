@@ -400,8 +400,15 @@ if ($conn && !$conn->connect_error) {
       </a>
     </div>
 
-    <!-- Quick Skip Action (Sleek Ghost Button) -->
+    <!-- Actions: Ambient Audio Toggle & Quick Skip -->
     <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Ambient Audio Toggle Button -->
+      <button id="btn-splash-audio" type="button" class="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/70 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap" title="Aktifkan Suara Alam (Ombak Laut, Angin Gunung & Gemuruh Kawah)">
+        <span id="splash-audio-icon" class="material-symbols-outlined text-xs sm:text-sm transition-transform group-hover:scale-110">volume_off</span>
+        <span id="splash-audio-text" class="hidden sm:inline">Audio: Nonaktif</span>
+        <span id="splash-audio-badge" class="sm:hidden text-[10px]">Audio</span>
+      </button>
+
       <button id="btn-quick-skip" type="button" class="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
         <span>Masuk ke Dashboard</span>
         <span class="material-symbols-outlined text-xs sm:text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
@@ -3342,8 +3349,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initDisasterMap();
 });
 </script>
-<!-- SafeSiaga 3D Interactive Landing / Splash Screen Module -->
-<script type="module" src="assets/js/splash-3d.js"></script>
 <!-- SafeSiaga 3D Interactive Landing / Splash Screen Module -->
 <script type="module" src="assets/js/splash-3d.js"></script>
 </body>

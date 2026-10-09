@@ -56,6 +56,23 @@ class SafeSiagaScrollExploration {
         this.eduDashboardBtn = document.getElementById('btn-edu-dashboard');
         this.scrollTopBtn = document.getElementById('btn-scroll-top');
 
+        // Ambient Volcano & Nature Audio HUD elements
+        this.btnAudio = document.getElementById('btn-splash-audio');
+        this.audioIcon = document.getElementById('splash-audio-icon');
+        this.audioText = document.getElementById('splash-audio-text');
+        this.audioBadge = document.getElementById('splash-audio-badge');
+
+        this.audioCtx = null;
+        this.masterGain = null;
+        this.oceanGain = null;
+        this.windGain = null;
+        this.rumbleGain = null;
+        this.lavaGain = null;
+        this.audioBuffers = {};
+        this.audioSources = {};
+        this.isAudioPlaying = false;
+        this.lastBubbleTime = 0;
+
         if (!this.container || !this.canvas) {
             console.warn('[SafeSiaga 3D] Elements not found.');
             return;
@@ -385,6 +402,15 @@ class SafeSiagaScrollExploration {
                 if (this.scrollHint) { this.scrollHint.classList.remove('hidden'); requestAnimationFrame(() => { this.scrollHint.style.opacity = '1'; }); }
                 if (this.actionBox) { this.actionBox.classList.remove('hidden'); requestAnimationFrame(() => { this.actionBox.style.opacity = '1'; this.actionBox.style.transform = 'translateY(0)'; }); }
                 if (this.journeyTracker) { this.journeyTracker.style.opacity = '1'; this.journeyTracker.style.transform = 'translateY(-50%) translateX(0)'; }
+                // Subtle invite pulse on Audio Button
+                if (this.btnAudio && !this.isAudioPlaying) {
+                    this.btnAudio.classList.add('ring-2', 'ring-orange-400/50');
+                    setTimeout(() => {
+                        if (this.btnAudio && !this.isAudioPlaying) {
+                            this.btnAudio.classList.remove('ring-2', 'ring-orange-400/50');
+                        }
+                    }, 4000);
+                }
             }, 400);
         }
     }
@@ -487,6 +513,15 @@ class SafeSiagaScrollExploration {
     startDashboardTransition() {
         if (this.isTransitioning) return;
         this.isTransitioning = true;
+        // Fade out audio gracefully over 0.8s
+        if (this.audioCtx && this.masterGain && this.audioCtx.state === 'running') {
+            this.masterGain.gain.setTargetAtTime(0.001, this.audioCtx.currentTime, 0.25);
+            setTimeout(() => {
+                if (this.audioCtx && this.audioCtx.state === 'running') {
+                    this.audioCtx.suspend();
+                }
+            }, 800);
+        }
         if (this.container) { this.container.style.transition = 'opacity 0.9s ease-out'; this.container.style.opacity = '0'; }
         setTimeout(() => {
             if (this.container) this.container.style.display = 'none';
@@ -509,6 +544,203 @@ class SafeSiagaScrollExploration {
         this.isTransitioning = false; this.isSceneActive = true;
         document.body.classList.add('overflow-hidden');
         if (!this.animFrameId) this.animFrameId = requestAnimationFrame(this.animate);
+
+        // Restore audio if previously active
+        if (this.audioCtx && this.isAudioPlaying) {
+            if (this.masterGain) this.masterGain.gain.setValueAtTime(0.75, this.audioCtx.currentTime);
+            if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+            this.updateAudioMix(0.0);
+        }
+    }
+
+    async fetchAndDecodeAudio(url) {
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const arrayBuffer = await res.arrayBuffer();
+            return await this.audioCtx.decodeAudioData(arrayBuffer);
+        } catch (err) {
+            console.warn('[SafeSiaga Audio] Error loading audio track:', url, err);
+            return null;
+        }
+    }
+
+    initAudio() {
+        if (this.audioCtx) {
+            if (this.audioCtx.state === 'suspended') {
+                this.audioCtx.resume();
+            }
+            this.isAudioPlaying = true;
+            this.setAudioUIActive(true);
+            this.updateAudioMix(this.scrollProgress);
+            return;
+        }
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        this.audioCtx = new AudioContextClass();
+
+        this.masterGain = this.audioCtx.createGain();
+        this.masterGain.gain.setValueAtTime(0.75, this.audioCtx.currentTime);
+        this.masterGain.connect(this.audioCtx.destination);
+
+        // 4 Environmental Gain Channels (Web Audio Node graph)
+        this.oceanGain = this.audioCtx.createGain();
+        this.oceanGain.gain.setValueAtTime(0.65, this.audioCtx.currentTime);
+        this.oceanGain.connect(this.masterGain);
+
+        this.windGain = this.audioCtx.createGain();
+        this.windGain.gain.setValueAtTime(0.25, this.audioCtx.currentTime);
+        this.windGain.connect(this.masterGain);
+
+        this.rumbleGain = this.audioCtx.createGain();
+        this.rumbleGain.gain.setValueAtTime(0.02, this.audioCtx.currentTime);
+        this.rumbleGain.connect(this.masterGain);
+
+        this.lavaGain = this.audioCtx.createGain();
+        this.lavaGain.gain.setValueAtTime(0.00, this.audioCtx.currentTime);
+        this.lavaGain.connect(this.masterGain);
+
+        const tracks = [
+            { key: 'ocean', url: 'volcano/audio_ocean.m4a', gain: this.oceanGain },
+            { key: 'wind', url: 'volcano/audio_wind.m4a', gain: this.windGain },
+            { key: 'rumble', url: 'volcano/audio_rumble.m4a', gain: this.rumbleGain },
+            { key: 'lava', url: 'volcano/audio_lava.m4a', gain: this.lavaGain }
+        ];
+
+        tracks.forEach(t => {
+            this.fetchAndDecodeAudio(t.url).then(buffer => {
+                if (!buffer || !this.audioCtx) return;
+                this.audioBuffers[t.key] = buffer;
+                const src = this.audioCtx.createBufferSource();
+                src.buffer = buffer;
+                src.loop = true;
+                src.connect(t.gain);
+                src.start(0);
+                this.audioSources[t.key] = src;
+            });
+        });
+
+        this.isAudioPlaying = true;
+        this.setAudioUIActive(true);
+        this.updateAudioMix(this.scrollProgress);
+    }
+
+    setAudioUIActive(isActive) {
+        if (!this.btnAudio) return;
+        if (isActive) {
+            this.btnAudio.classList.add('border-orange-500/80', 'bg-orange-950/60', 'text-orange-300', 'shadow-[0_0_15px_rgba(249,115,22,0.4)]');
+            this.btnAudio.classList.remove('border-white/20', 'bg-slate-950/70', 'text-slate-200');
+            if (this.audioIcon) {
+                this.audioIcon.textContent = 'volume_up';
+                this.audioIcon.classList.add('animate-pulse');
+            }
+            if (this.audioText) this.audioText.textContent = 'Audio: Aktif';
+            if (this.audioBadge) this.audioBadge.textContent = 'Aktif';
+            this.btnAudio.setAttribute('title', 'Audio Aktif (Klik untuk Mematikan Suara)');
+        } else {
+            this.btnAudio.classList.remove('border-orange-500/80', 'bg-orange-950/60', 'text-orange-300', 'shadow-[0_0_15px_rgba(249,115,22,0.4)]');
+            this.btnAudio.classList.add('border-white/20', 'bg-slate-950/70', 'text-slate-200');
+            if (this.audioIcon) {
+                this.audioIcon.textContent = 'volume_off';
+                this.audioIcon.classList.remove('animate-pulse');
+            }
+            if (this.audioText) this.audioText.textContent = 'Audio: Nonaktif';
+            if (this.audioBadge) this.audioBadge.textContent = 'Audio';
+            this.btnAudio.setAttribute('title', 'Aktifkan Suara Alam (Ombak Laut, Angin Gunung & Gemuruh Kawah)');
+        }
+    }
+
+    toggleAudio() {
+        if (!this.audioCtx) {
+            this.initAudio();
+        } else if (this.audioCtx.state === 'suspended') {
+            this.audioCtx.resume();
+            this.isAudioPlaying = true;
+            this.setAudioUIActive(true);
+            this.updateAudioMix(this.scrollProgress);
+        } else {
+            this.audioCtx.suspend();
+            this.isAudioPlaying = false;
+            this.setAudioUIActive(false);
+        }
+    }
+
+    updateAudioMix(progress) {
+        if (!this.audioCtx || !this.isAudioPlaying || this.audioCtx.state !== 'running') return;
+        const now = this.audioCtx.currentTime;
+        const p = THREE.MathUtils.clamp(progress, 0, 1);
+
+        // 1. Ombak Laut (Sea Waves): Dominan di permukaan p=0.0..0.15, mereda saat mulai mendaki lereng
+        const oceanVol = Math.max(0, 0.72 * (1.0 - (p / 0.32)));
+        if (this.oceanGain) this.oceanGain.gain.setTargetAtTime(oceanVol, now, 0.12);
+
+        // 2. Angin Gunung (Mountain Wind Ambiance):
+        // Sejuk di pantai (0.22), menderu kencang di lereng (p=0.25..0.75 mencapai 0.75), tetap bertiup di puncak (0.50)
+        let windVol = 0.22;
+        if (p < 0.60) {
+            windVol = 0.22 + (p / 0.60) * 0.53;
+        } else {
+            windVol = 0.75 - ((p - 0.60) / 0.40) * 0.25;
+        }
+        if (this.windGain) this.windGain.gain.setTargetAtTime(windVol, now, 0.12);
+
+        // 3. Gemuruh Seismik / Vulkanik (Volcanic Subterranean Rumble):
+        // Bergetar halus di kaki gunung, menggelegar dahsyat saat mendekati kawah aktif
+        const rumbleVol = Math.min(0.72, 0.02 + Math.pow(p, 1.8) * 0.70);
+        if (this.rumbleGain) this.rumbleGain.gain.setTargetAtTime(rumbleVol, now, 0.12);
+
+        // 4. Gejolak Didih Lava Kawah (Boiling Lava Churn):
+        // Muncul ketika berada di bibir kawah dan kaldera (p > 0.68), memuncak di p=1.00
+        let lavaVol = 0.0;
+        if (p > 0.68) {
+            lavaVol = Math.pow((p - 0.68) / 0.32, 1.3) * 0.85;
+        }
+        if (this.lavaGain) this.lavaGain.gain.setTargetAtTime(lavaVol, now, 0.12);
+
+        // 5. Letupan Gelembung Magma Kental Organik (Viscous Bubble Burst Synthesizer)
+        if (p >= 0.86) {
+            const timeNow = performance.now();
+            if (timeNow - this.lastBubbleTime > (1000 + Math.random() * 1800)) {
+                this.triggerMagmaBubble(p);
+                this.lastBubbleTime = timeNow;
+            }
+        }
+    }
+
+    triggerMagmaBubble(progress) {
+        if (!this.audioCtx || !this.isAudioPlaying || this.audioCtx.state !== 'running' || !this.masterGain) return;
+        const now = this.audioCtx.currentTime;
+        const osc = this.audioCtx.createOscillator();
+        const bGain = this.audioCtx.createGain();
+        const bFilter = this.audioCtx.createBiquadFilter();
+
+        const startFreq = 140 + Math.random() * 120;
+        const endFreq = 45 + Math.random() * 30;
+        const duration = 0.09 + Math.random() * 0.12;
+
+        osc.type = Math.random() > 0.45 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), now + duration);
+
+        bFilter.type = 'bandpass';
+        bFilter.frequency.setValueAtTime(startFreq * 1.1, now);
+        bFilter.Q.setValueAtTime(2.4, now);
+
+        const craterFactor = Math.min(1.0, Math.max(0.2, (progress - 0.85) / 0.15));
+        const peakVol = (0.08 + Math.random() * 0.12) * craterFactor;
+
+        bGain.gain.setValueAtTime(0.0001, now);
+        bGain.gain.exponentialRampToValueAtTime(peakVol, now + 0.015);
+        bGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(bFilter);
+        bFilter.connect(bGain);
+        bGain.connect(this.masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.04);
     }
 
     bindEvents() {
@@ -542,6 +774,13 @@ class SafeSiagaScrollExploration {
         if (this.quickSkipBtn) this.quickSkipBtn.addEventListener('click', (e) => { e.preventDefault(); this.startDashboardTransition(); });
         if (this.eduDashboardBtn) this.eduDashboardBtn.addEventListener('click', (e) => { e.preventDefault(); this.startDashboardTransition(); });
         if (this.scrollTopBtn) this.scrollTopBtn.addEventListener('click', (e) => { e.preventDefault(); this.targetScrollProgress = 0.0; });
+
+        if (this.btnAudio) {
+            this.btnAudio.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.toggleAudio();
+            });
+        }
 
         document.querySelectorAll('.edu-tab-btn').forEach((btn) => { btn.addEventListener('click', (e) => { e.preventDefault(); const tab = btn.getAttribute('data-tab'); if (tab) this.selectEduTab(tab); }); });
         HOTSPOTS_3D.forEach((h) => { const el = document.getElementById(`hotspot-${h.id}`); if (el) el.addEventListener('click', (e) => { e.stopPropagation(); this.selectEduTab(h.id); }); });
@@ -580,6 +819,7 @@ class SafeSiagaScrollExploration {
 
         this.updateUIState(this.scrollProgress, camState.index);
         this.updateHotspotProjections();
+        this.updateAudioMix(this.scrollProgress);
 
         if (this.waterNormalTex) { this.waterNormalTex.offset.x = time * 0.016; this.waterNormalTex.offset.y = time * 0.012; }
         if (this.oceanMesh) this.oceanMesh.position.y = -0.145 + Math.sin(time * 0.8) * 0.003;
