@@ -381,6 +381,27 @@ if ($conn && !$conn->connect_error) {
   </div>
 </div>
 
+<script>
+(function() {
+  const loader = document.getElementById('safesiaga-initial-loader');
+  if (!loader) return;
+  function dismissInitialBrandLoader() {
+    if (loader.dataset.dismissed) return;
+    loader.dataset.dismissed = 'true';
+    loader.style.pointerEvents = 'none';
+    loader.style.opacity = '0';
+    loader.style.transform = 'scale(1.03)';
+    setTimeout(function() { loader.style.display = 'none'; }, 700);
+  }
+  window.dismissInitialBrandLoader = dismissInitialBrandLoader;
+  // Tap anywhere on initial screen to dismiss immediately without waiting
+  loader.addEventListener('click', dismissInitialBrandLoader);
+  loader.addEventListener('touchstart', dismissInitialBrandLoader, { passive: true });
+  // Fast failsafe timeout: dismiss after 2.0s even on slow network
+  setTimeout(dismissInitialBrandLoader, 2000);
+})();
+</script>
+
 <!-- ==================== 3D INTERACTIVE SPLASH SCREEN / LANDING PAGE ==================== -->
 <div id="safesiaga-splash-screen" class="fixed inset-0 w-full h-full z-[99999] overflow-hidden bg-[#090d16] transition-opacity duration-1000 ease-out select-none">
   <!-- 3D WebGL Canvas -->
@@ -392,7 +413,7 @@ if ($conn && !$conn->connect_error) {
   <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-slate-950/80 via-slate-950/30 to-transparent"></div>
 
   <!-- TOP BAR: Architectural Brand & Action HUD -->
-  <header class="absolute top-0 inset-x-0 z-40 flex items-center justify-between px-3.5 sm:px-10 py-3 sm:py-5 pointer-events-auto" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
+  <header class="absolute top-0 inset-x-0 z-[1000000] flex items-center justify-between px-3.5 sm:px-10 py-3 sm:py-5 pointer-events-auto" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
     <!-- Brand Logo SafeSiaga -->
     <div class="flex items-center">
       <a href="#home" class="flex items-center transition-opacity hover:opacity-90">
@@ -403,18 +424,288 @@ if ($conn && !$conn->connect_error) {
     <!-- Actions: Ambient Audio Toggle & Quick Skip -->
     <div class="flex items-center gap-2 sm:gap-3">
       <!-- Ambient Audio Toggle Button -->
-      <button id="btn-splash-audio" type="button" class="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/70 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap" title="Aktifkan Suara Alam (Ombak Laut, Angin Gunung & Gemuruh Kawah)">
-        <span id="splash-audio-icon" class="material-symbols-outlined text-xs sm:text-sm transition-transform group-hover:scale-110">volume_off</span>
-        <span id="splash-audio-text" class="hidden sm:inline">Audio: Nonaktif</span>
-        <span id="splash-audio-badge" class="sm:hidden text-[10px]">Audio</span>
+      <button id="btn-splash-audio" type="button" onclick="window.toggleSplashAudio && window.toggleSplashAudio(event)" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;" class="relative z-[1000001] pointer-events-auto cursor-pointer group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/80 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md shadow-lg whitespace-nowrap select-none active:scale-95" title="Aktifkan Suara Alam (Ombak Laut, Angin Gunung & Gemuruh Kawah)" aria-label="Suara Alam Vulkanik">
+        <span id="splash-audio-icon" class="pointer-events-none material-symbols-outlined text-xs sm:text-sm transition-transform group-hover:scale-110">volume_off</span>
+        <span id="splash-audio-text" class="pointer-events-none hidden sm:inline">Audio: Nonaktif</span>
+        <span id="splash-audio-badge" class="pointer-events-none sm:hidden text-[10px]">Audio</span>
       </button>
 
-      <button id="btn-quick-skip" type="button" class="group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap">
-        <span>Masuk ke Dashboard</span>
-        <span class="material-symbols-outlined text-xs sm:text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+      <button id="btn-quick-skip" type="button" onclick="window.startSafeSiagaDashboard && window.startSafeSiagaDashboard(event)" class="relative z-[1000001] pointer-events-auto group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/60 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md cursor-pointer shadow-lg whitespace-nowrap active:scale-95">
+        <span class="pointer-events-none">Masuk ke Dashboard</span>
+        <span class="pointer-events-none material-symbols-outlined text-xs sm:text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
       </button>
     </div>
   </header>
+
+  <!-- SafeSiaga Sesi 1: Standalone Instant Ambient Audio Controller -->
+  <script>
+  (function() {
+    let audioCtx = null;
+    let masterGain = null;
+    let oceanGain = null;
+    let windGain = null;
+    let rumbleGain = null;
+    let lavaGain = null;
+    let isAudioPlaying = false;
+    let audioBuffers = {};
+    let audioSources = {};
+    let lastBubbleTime = 0;
+    let currentScrollProgress = 0.0;
+
+    async function fetchAndDecodeAudio(url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const arrayBuffer = await res.arrayBuffer();
+        return await audioCtx.decodeAudioData(arrayBuffer);
+      } catch (err) {
+        console.warn('[SafeSiaga Audio] Error loading audio track:', url, err);
+        return null;
+      }
+    }
+
+    function setAudioUIState(active) {
+      const btn = document.getElementById('btn-splash-audio');
+      const icon = document.getElementById('splash-audio-icon');
+      const text = document.getElementById('splash-audio-text');
+      const badge = document.getElementById('splash-audio-badge');
+      if (!btn) return;
+
+      if (active) {
+        btn.classList.add('border-orange-500/80', 'bg-orange-950/70', 'text-orange-300', 'shadow-[0_0_15px_rgba(249,115,22,0.4)]');
+        btn.classList.remove('border-white/20', 'bg-slate-950/80', 'text-slate-200');
+        if (icon) {
+          icon.textContent = 'volume_up';
+          icon.classList.add('animate-pulse');
+        }
+        if (text) text.textContent = 'Audio: Aktif';
+        if (badge) badge.textContent = 'Aktif';
+        btn.setAttribute('title', 'Audio Aktif (Klik untuk Mematikan Suara)');
+      } else {
+        btn.classList.remove('border-orange-500/80', 'bg-orange-950/70', 'text-orange-300', 'shadow-[0_0_15px_rgba(249,115,22,0.4)]');
+        btn.classList.add('border-white/20', 'bg-slate-950/80', 'text-slate-200');
+        if (icon) {
+          icon.textContent = 'volume_off';
+          icon.classList.remove('animate-pulse');
+        }
+        if (text) text.textContent = 'Audio: Nonaktif';
+        if (badge) badge.textContent = 'Audio';
+        btn.setAttribute('title', 'Aktifkan Suara Alam (Ombak Laut, Angin Gunung & Gemuruh Kawah)');
+      }
+    }
+
+    function initVolcanicAudio() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      if (!masterGain) {
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.75, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        oceanGain = audioCtx.createGain();
+        oceanGain.gain.setValueAtTime(0.65, audioCtx.currentTime);
+        oceanGain.connect(masterGain);
+
+        windGain = audioCtx.createGain();
+        windGain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        windGain.connect(masterGain);
+
+        rumbleGain = audioCtx.createGain();
+        rumbleGain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+        rumbleGain.connect(masterGain);
+
+        lavaGain = audioCtx.createGain();
+        lavaGain.gain.setValueAtTime(0.00, audioCtx.currentTime);
+        lavaGain.connect(masterGain);
+
+        const tracks = [
+          { key: 'ocean', url: 'volcano/audio_ocean.m4a', gain: oceanGain },
+          { key: 'wind', url: 'volcano/audio_wind.m4a', gain: windGain },
+          { key: 'rumble', url: 'volcano/audio_rumble.m4a', gain: rumbleGain },
+          { key: 'lava', url: 'volcano/audio_lava.m4a', gain: lavaGain }
+        ];
+
+        tracks.forEach(t => {
+          fetchAndDecodeAudio(t.url).then(buffer => {
+            if (!buffer || !audioCtx) return;
+            audioBuffers[t.key] = buffer;
+            const src = audioCtx.createBufferSource();
+            src.buffer = buffer;
+            src.loop = true;
+            src.connect(t.gain);
+            src.start(0);
+            audioSources[t.key] = src;
+          });
+        });
+      }
+
+      isAudioPlaying = true;
+      setAudioUIState(true);
+      updateSplashAudioMix(currentScrollProgress);
+    }
+
+    function triggerMagmaBubble(progress) {
+      if (!audioCtx || !isAudioPlaying || audioCtx.state !== 'running' || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const bGain = audioCtx.createGain();
+      const bFilter = audioCtx.createBiquadFilter();
+
+      const startFreq = 140 + Math.random() * 120;
+      const endFreq = 45 + Math.random() * 30;
+      const duration = 0.09 + Math.random() * 0.12;
+
+      osc.type = Math.random() > 0.45 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), now + duration);
+
+      bFilter.type = 'bandpass';
+      bFilter.frequency.setValueAtTime(startFreq * 1.1, now);
+      bFilter.Q.setValueAtTime(2.4, now);
+
+      const craterFactor = Math.min(1.0, Math.max(0.2, (progress - 0.85) / 0.15));
+      const peakVol = (0.08 + Math.random() * 0.12) * craterFactor;
+
+      bGain.gain.setValueAtTime(0.0001, now);
+      bGain.gain.exponentialRampToValueAtTime(peakVol, now + 0.015);
+      bGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(bFilter);
+      bFilter.connect(bGain);
+      bGain.connect(masterGain);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.04);
+    }
+
+    function updateSplashAudioMix(p) {
+      currentScrollProgress = p;
+      if (!audioCtx || !isAudioPlaying || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
+      p = Math.max(0, Math.min(1, p));
+
+      // 1. Ombak Laut
+      const oceanVol = Math.max(0, 0.72 * (1.0 - (p / 0.32)));
+      if (oceanGain) oceanGain.gain.setTargetAtTime(oceanVol, now, 0.12);
+
+      // 2. Angin Gunung
+      let windVol = 0.22;
+      if (p < 0.60) {
+        windVol = 0.22 + (p / 0.60) * 0.53;
+      } else {
+        windVol = 0.75 - ((p - 0.60) / 0.40) * 0.25;
+      }
+      if (windGain) windGain.gain.setTargetAtTime(windVol, now, 0.12);
+
+      // 3. Gemuruh Seismik
+      const rumbleVol = Math.min(0.72, 0.02 + Math.pow(p, 1.8) * 0.70);
+      if (rumbleGain) rumbleGain.gain.setTargetAtTime(rumbleVol, now, 0.12);
+
+      // 4. Didih Lava
+      let lavaVol = 0.0;
+      if (p > 0.68) {
+        lavaVol = Math.pow((p - 0.68) / 0.32, 1.3) * 0.85;
+      }
+      if (lavaGain) lavaGain.gain.setTargetAtTime(lavaVol, now, 0.12);
+
+      // 5. Gelembung Magma Kawah
+      if (p >= 0.86) {
+        const timeNow = performance.now();
+        if (timeNow - lastBubbleTime > (1000 + Math.random() * 1800)) {
+          triggerMagmaBubble(p);
+          lastBubbleTime = timeNow;
+        }
+      }
+    }
+
+    let lastToggleTimestamp = 0;
+    window.toggleSplashAudio = function(e) {
+      if (e) {
+        if (typeof e.preventDefault === 'function') e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
+      }
+      const now = performance.now();
+      if (now - lastToggleTimestamp < 350) {
+        return; // Ignore duplicate calls / bounce events
+      }
+      lastToggleTimestamp = now;
+
+      if (!audioCtx || !isAudioPlaying) {
+        initVolcanicAudio();
+      } else if (audioCtx.state === 'running') {
+        audioCtx.suspend();
+        isAudioPlaying = false;
+        setAudioUIState(false);
+      } else if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+        isAudioPlaying = true;
+        setAudioUIState(true);
+        updateSplashAudioMix(currentScrollProgress);
+      }
+    };
+
+    window.updateSplashAudioMix = updateSplashAudioMix;
+
+    window.splashAudioFadeOut = function() {
+      if (audioCtx && masterGain && audioCtx.state === 'running') {
+        masterGain.gain.setTargetAtTime(0.001, audioCtx.currentTime, 0.25);
+        setTimeout(() => {
+          if (audioCtx && audioCtx.state === 'running') {
+            audioCtx.suspend();
+          }
+        }, 800);
+      }
+    };
+
+    window.splashAudioResume = function() {
+      if (audioCtx && isAudioPlaying) {
+        if (masterGain) masterGain.gain.setValueAtTime(0.75, audioCtx.currentTime);
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        updateSplashAudioMix(0.0);
+      }
+    };
+
+    window.startSafeSiagaDashboard = function(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      if (window.safeSiagaExplorationInstance && typeof window.safeSiagaExplorationInstance.startDashboardTransition === 'function') {
+        window.safeSiagaExplorationInstance.startDashboardTransition();
+      } else {
+        const splash = document.getElementById('safesiaga-splash-screen');
+        if (splash) {
+          splash.style.transition = 'opacity 0.7s ease-out';
+          splash.style.opacity = '0';
+          setTimeout(() => { splash.style.display = 'none'; }, 700);
+        }
+        document.body.classList.remove('overflow-hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    };
+
+    function attachListeners() {
+      const btn = document.getElementById('btn-splash-audio');
+      if (!btn) return;
+      // Fast touch response on mobile devices
+      btn.addEventListener('touchend', function(ev) {
+        ev.preventDefault();
+        window.toggleSplashAudio(ev);
+      }, { passive: false });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', attachListeners);
+    } else {
+      attachListeners();
+    }
+  })();
+  </script>
 
   <!-- LEFT ELEVATION RAIL: Sleek Typographic Scrubber with High-Contrast Glass Backdrop -->
   <aside id="volcano-journey-tracker" class="hidden lg:flex absolute left-8 xl:left-12 top-1/2 -translate-y-1/2 flex-col z-30 pointer-events-auto transition-all duration-500 opacity-0 -translate-x-4 bg-slate-950/80 backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-2xl w-64">
@@ -3350,7 +3641,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <!-- SafeSiaga 3D Interactive Landing / Splash Screen Module -->
-<script type="module" src="assets/js/splash-3d.js"></script>
+<script type="module" src="assets/js/splash-3d.js?v=<?= file_exists('assets/js/splash-3d.js') ? filemtime('assets/js/splash-3d.js') : time() ?>"></script>
 </body>
 </html>
 <!-- deploy-test-2026 -->

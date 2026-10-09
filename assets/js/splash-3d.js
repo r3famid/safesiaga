@@ -129,17 +129,21 @@ class SafeSiagaScrollExploration {
 
         this.animate = this.animate.bind(this);
         this.animFrameId = requestAnimationFrame(this.animate);
+        window.safeSiagaExplorationInstance = this;
 
-        // Fallback safety timeout for initial brand splash loader (max 5.5s)
+        // Fallback safety timeout for initial brand splash loader (max 1.8s)
         setTimeout(() => {
-            const initialLoader = document.getElementById('safesiaga-initial-loader');
-            if (initialLoader && initialLoader.style.display !== 'none' && initialLoader.style.opacity !== '0') {
-                initialLoader.style.opacity = '0';
-                initialLoader.style.transform = 'scale(1.04)';
-                initialLoader.style.pointerEvents = 'none';
-                setTimeout(() => { initialLoader.style.display = 'none'; }, 1000);
+            if (window.dismissInitialBrandLoader) {
+                window.dismissInitialBrandLoader();
+            } else {
+                const initialLoader = document.getElementById('safesiaga-initial-loader');
+                if (initialLoader && initialLoader.style.display !== 'none') {
+                    initialLoader.style.opacity = '0';
+                    initialLoader.style.pointerEvents = 'none';
+                    setTimeout(() => { initialLoader.style.display = 'none'; }, 600);
+                }
             }
-        }, 5500);
+        }, 1800);
     }
 
     setupRenderer() {
@@ -382,16 +386,15 @@ class SafeSiagaScrollExploration {
         this.setLoadingProgress(100, 'Selamat Datang di SafeSiaga!');
 
         // Smooth cinematic fade-out of the Initial Brand Splash Screen
-        const initialLoader = document.getElementById('safesiaga-initial-loader');
-        if (initialLoader) {
-            setTimeout(() => {
-                initialLoader.style.opacity = '0';
-                initialLoader.style.transform = 'scale(1.04)';
+        if (window.dismissInitialBrandLoader) {
+            window.dismissInitialBrandLoader();
+        } else {
+            const initialLoader = document.getElementById('safesiaga-initial-loader');
+            if (initialLoader) {
                 initialLoader.style.pointerEvents = 'none';
-                setTimeout(() => {
-                    initialLoader.style.display = 'none';
-                }, 1000);
-            }, 600);
+                initialLoader.style.opacity = '0';
+                setTimeout(() => { initialLoader.style.display = 'none'; }, 600);
+            }
         }
 
         if (this.loadingBox) {
@@ -514,7 +517,9 @@ class SafeSiagaScrollExploration {
         if (this.isTransitioning) return;
         this.isTransitioning = true;
         // Fade out audio gracefully over 0.8s
-        if (this.audioCtx && this.masterGain && this.audioCtx.state === 'running') {
+        if (window.splashAudioFadeOut) {
+            window.splashAudioFadeOut();
+        } else if (this.audioCtx && this.masterGain && this.audioCtx.state === 'running') {
             this.masterGain.gain.setTargetAtTime(0.001, this.audioCtx.currentTime, 0.25);
             setTimeout(() => {
                 if (this.audioCtx && this.audioCtx.state === 'running') {
@@ -546,7 +551,9 @@ class SafeSiagaScrollExploration {
         if (!this.animFrameId) this.animFrameId = requestAnimationFrame(this.animate);
 
         // Restore audio if previously active
-        if (this.audioCtx && this.isAudioPlaying) {
+        if (window.splashAudioResume) {
+            window.splashAudioResume();
+        } else if (this.audioCtx && this.isAudioPlaying) {
             if (this.masterGain) this.masterGain.gain.setValueAtTime(0.75, this.audioCtx.currentTime);
             if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
             this.updateAudioMix(0.0);
@@ -653,6 +660,10 @@ class SafeSiagaScrollExploration {
     }
 
     toggleAudio() {
+        if (window.toggleSplashAudio) {
+            window.toggleSplashAudio();
+            return;
+        }
         if (!this.audioCtx) {
             this.initAudio();
         } else if (this.audioCtx.state === 'suspended') {
@@ -775,13 +786,6 @@ class SafeSiagaScrollExploration {
         if (this.eduDashboardBtn) this.eduDashboardBtn.addEventListener('click', (e) => { e.preventDefault(); this.startDashboardTransition(); });
         if (this.scrollTopBtn) this.scrollTopBtn.addEventListener('click', (e) => { e.preventDefault(); this.targetScrollProgress = 0.0; });
 
-        if (this.btnAudio) {
-            this.btnAudio.addEventListener('click', (e) => {
-                e.preventDefault();
-                this.toggleAudio();
-            });
-        }
-
         document.querySelectorAll('.edu-tab-btn').forEach((btn) => { btn.addEventListener('click', (e) => { e.preventDefault(); const tab = btn.getAttribute('data-tab'); if (tab) this.selectEduTab(tab); }); });
         HOTSPOTS_3D.forEach((h) => { const el = document.getElementById(`hotspot-${h.id}`); if (el) el.addEventListener('click', (e) => { e.stopPropagation(); this.selectEduTab(h.id); }); });
 
@@ -819,7 +823,11 @@ class SafeSiagaScrollExploration {
 
         this.updateUIState(this.scrollProgress, camState.index);
         this.updateHotspotProjections();
-        this.updateAudioMix(this.scrollProgress);
+        if (window.updateSplashAudioMix) {
+            window.updateSplashAudioMix(this.scrollProgress);
+        } else {
+            this.updateAudioMix(this.scrollProgress);
+        }
 
         if (this.waterNormalTex) { this.waterNormalTex.offset.x = time * 0.016; this.waterNormalTex.offset.y = time * 0.012; }
         if (this.oceanMesh) this.oceanMesh.position.y = -0.145 + Math.sin(time * 0.8) * 0.003;
