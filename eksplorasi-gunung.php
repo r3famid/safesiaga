@@ -2105,303 +2105,208 @@
     interiorGroup.add(coreMagmaMesh);
 
     // =========================================================================
-    // FORMASI BATUAN DASAR & RETAS INTRUSI 3D (BASEMENT ROCK & MAGMATIC SILLS/DIKES)
-    // Lapisan ke-5: Pondasi geologis granitik-metamorfik kristalin yang kokoh
+    // FORMASI BATUAN DASAR KONTINENTAL & RETAS INTRUSI (BASEMENT ROCK MASSIF)
+    // Lapisan ke-5: Pondasi kristalin granit/metamorfik fotorealistis dengan retas alami
     // =========================================================================
 
-    function createDetailedBasementTextures() {
-      const width = 1024, height = 1024;
+    // Textures PBR Batuan Dasar Fotorealistis Asli (ambientCG CC0 Rock035)
+    const basementDiffuseTex = textureLoader.load('volcano/basement_rock_diffuse.jpg');
+    basementDiffuseTex.colorSpace = THREE.SRGBColorSpace;
+    basementDiffuseTex.wrapS = THREE.RepeatWrapping;
+    basementDiffuseTex.wrapT = THREE.RepeatWrapping;
+    basementDiffuseTex.repeat.set(3.0, 2.0);
 
-      const canvas = document.createElement('canvas');
-      canvas.width = width; canvas.height = height;
-      const ctx = canvas.getContext('2d');
+    const basementNormalTex = textureLoader.load('volcano/basement_rock_normal.jpg');
+    basementNormalTex.wrapS = THREE.RepeatWrapping;
+    basementNormalTex.wrapT = THREE.RepeatWrapping;
+    basementNormalTex.repeat.set(3.0, 2.0);
 
-      const bumpCanvas = document.createElement('canvas');
-      bumpCanvas.width = width; bumpCanvas.height = height;
-      const bumpCtx = bumpCanvas.getContext('2d');
+    const basementRoughnessTex = textureLoader.load('volcano/basement_rock_roughness.jpg');
+    basementRoughnessTex.wrapS = THREE.RepeatWrapping;
+    basementRoughnessTex.wrapT = THREE.RepeatWrapping;
+    basementRoughnessTex.repeat.set(3.0, 2.0);
 
-      const emissiveCanvas = document.createElement('canvas');
-      emissiveCanvas.width = width; emissiveCanvas.height = height;
-      const emCtx = emissiveCanvas.getContext('2d');
-      emCtx.fillStyle = '#000000';
-      emCtx.fillRect(0, 0, width, height);
+    const basementAoTex = textureLoader.load('volcano/basement_rock_ao.jpg');
+    basementAoTex.wrapS = THREE.RepeatWrapping;
+    basementAoTex.wrapT = THREE.RepeatWrapping;
+    basementAoTex.repeat.set(3.0, 2.0);
 
-      // 1. Fondasi Litologi Batuan Dasar (Granit Kratonik, Gneis Metamorfik, dan Batuan Beku Dalam)
-      const baseGrad = ctx.createLinearGradient(0, 0, width, height);
-      baseGrad.addColorStop(0.0, '#2e333d'); // Granit kelabu berbutir kristalin kasar
-      baseGrad.addColorStop(0.25, '#3d363b'); // Granodiorit dengan sentuhan feldspar merah muda
-      baseGrad.addColorStop(0.55, '#20262e'); // Gneis metamorfik berfoliasi
-      baseGrad.addColorStop(0.80, '#1a1f26'); // Gabro dasar padat
-      baseGrad.addColorStop(1.0, '#14171d'); // Batuan beku ultrabasa mantel atas
-      ctx.fillStyle = baseGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      bumpCtx.fillStyle = '#808080';
-      bumpCtx.fillRect(0, 0, width, height);
-
-      // 2. Perlapisan Foliasi Metamorfik & Sesar Tektonik Batuan Dasar (Gneissic Banding)
-      for (let i = 0; i < 38; i++) {
-        const y = i * 28 + Math.sin(i * 1.8) * 12;
-        const isLight = (i % 3 === 0);
-        ctx.save();
-        ctx.strokeStyle = isLight ? 'rgba(82, 92, 108, 0.42)' : 'rgba(22, 26, 34, 0.58)';
-        ctx.lineWidth = 8 + (i % 4) * 3;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.bezierCurveTo(width * 0.35, y + 22, width * 0.65, y - 18, width, y + 14);
-        ctx.stroke();
-
-        bumpCtx.strokeStyle = isLight ? '#9a9a9a' : '#686868';
-        bumpCtx.lineWidth = 8 + (i % 4) * 3;
-        bumpCtx.beginPath();
-        bumpCtx.moveTo(0, y);
-        bumpCtx.bezierCurveTo(width * 0.35, y + 22, width * 0.65, y - 18, width, y + 14);
-        bumpCtx.stroke();
-        ctx.restore();
-      }
-
-      // 3. Kekar Kolom & Rekahan Vertikal Batuan Dasar (Joint Fractures & Faults)
-      for (let j = 0; j < 24; j++) {
-        const x = j * 44 + (Math.sin(j * 3.1) * 18);
-        ctx.save();
-        ctx.strokeStyle = 'rgba(10, 12, 16, 0.70)';
-        ctx.lineWidth = 2.5 + Math.random() * 2.2;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + (Math.sin(j * 1.7) * 25), height);
-        ctx.stroke();
-
-        bumpCtx.strokeStyle = '#383838';
-        bumpCtx.lineWidth = 3.2;
-        bumpCtx.beginPath();
-        bumpCtx.moveTo(x, 0);
-        bumpCtx.lineTo(x + (Math.sin(j * 1.7) * 25), height);
-        bumpCtx.stroke();
-        ctx.restore();
-      }
-
-      // 4. Zona Metamorfisme Kontak Termal (Hornfels / Skarn Aureole di sekitar Dapur Magma)
-      const aureoleGrad = ctx.createRadialGradient(width * 0.22, height * 0.25, 20, width * 0.22, height * 0.25, width * 0.58);
-      aureoleGrad.addColorStop(0.0, 'rgba(15, 10, 10, 0.95)');
-      aureoleGrad.addColorStop(0.35, 'rgba(42, 22, 16, 0.72)');
-      aureoleGrad.addColorStop(0.70, 'rgba(58, 34, 24, 0.35)');
-      aureoleGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
-      ctx.fillStyle = aureoleGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Micro-rekahan termal membara di sekitar kontak
-      const aureoleEmGrad = emCtx.createRadialGradient(width * 0.22, height * 0.25, 10, width * 0.22, height * 0.25, width * 0.46);
-      aureoleEmGrad.addColorStop(0.0, 'rgba(255, 95, 15, 0.88)');
-      aureoleEmGrad.addColorStop(0.40, 'rgba(255, 45, 0, 0.38)');
-      aureoleEmGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
-      emCtx.fillStyle = aureoleEmGrad;
-      emCtx.fillRect(0, 0, width, height);
-
-      // 5. Retas Intrusi Dike & Sill Magmatik yang Menembus Batuan Dasar
-      function drawIntrusiveDike(x1, y1, x2, y2, width) {
-        // Pinggiran chilled margin (batuan beku cepat mendingin)
-        ctx.save();
-        ctx.strokeStyle = '#0e0806';
-        ctx.lineWidth = width + 6;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-
-        // Pendaran panas magma
-        ctx.strokeStyle = 'rgba(255, 65, 0, 0.82)';
-        ctx.lineWidth = width + 2;
-        ctx.shadowColor = '#ff4400';
-        ctx.shadowBlur = 12;
-        ctx.stroke();
-
-        // Aliran magma silikat panas
-        ctx.strokeStyle = '#ff5500';
-        ctx.lineWidth = width;
-        ctx.stroke();
-
-        // Inti pijar keemasan
-        ctx.strokeStyle = '#ffc030';
-        ctx.lineWidth = Math.max(1, width * 0.35);
-        ctx.stroke();
-        ctx.restore();
-
-        // Emissive map
-        emCtx.save();
-        emCtx.strokeStyle = '#ff4400';
-        emCtx.lineWidth = width + 3;
-        emCtx.shadowColor = '#ff6600';
-        emCtx.shadowBlur = 16;
-        emCtx.beginPath();
-        emCtx.moveTo(x1, y1);
-        emCtx.lineTo(x2, y2);
-        emCtx.stroke();
-
-        emCtx.strokeStyle = '#fff0aa';
-        emCtx.lineWidth = Math.max(1, width * 0.30);
-        emCtx.stroke();
-        emCtx.restore();
-
-        // Bump map relief
-        bumpCtx.save();
-        bumpCtx.strokeStyle = '#202020';
-        bumpCtx.lineWidth = width + 4;
-        bumpCtx.beginPath();
-        bumpCtx.moveTo(x1, y1);
-        bumpCtx.lineTo(x2, y2);
-        bumpCtx.stroke();
-        bumpCtx.restore();
-      }
-
-      // Intrusi Dike Vertikal & Miring
-      drawIntrusiveDike(80, 120, 360, 480, 5.5);
-      drawIntrusiveDike(360, 480, 580, 890, 4.5);
-      drawIntrusiveDike(120, 220, 20, 680, 4.0);
-      drawIntrusiveDike(420, 380, 780, 280, 3.8);
-
-      // Intrusi Sill Horizontal di antara Lapisan Batuan Dasar
-      drawIntrusiveDike(60, 320, 920, 350, 6.0);
-      drawIntrusiveDike(120, 620, 880, 650, 5.0);
-      drawIntrusiveDike(40, 840, 950, 860, 5.5);
-
-      // 6. Urat Hidrotermal Kuarsa-Pegmatit (Crystalline Quartz Veins)
-      for (let v = 0; v < 7; v++) {
-        const vx1 = 180 + v * 125;
-        const vy1 = 60 + Math.random() * 200;
-        const vx2 = vx1 + (Math.random() - 0.5) * 160;
-        const vy2 = vy1 + 250 + Math.random() * 250;
-        ctx.save();
-        ctx.strokeStyle = (v % 2 === 0) ? 'rgba(215, 235, 255, 0.75)' : 'rgba(255, 225, 160, 0.70)';
-        ctx.lineWidth = 2.0;
-        ctx.beginPath();
-        ctx.moveTo(vx1, vy1);
-        ctx.lineTo((vx1 + vx2) * 0.5 + (Math.random() - 0.5) * 20, (vy1 + vy2) * 0.5);
-        ctx.lineTo(vx2, vy2);
-        ctx.stroke();
-
-        bumpCtx.strokeStyle = '#ffffff';
-        bumpCtx.lineWidth = 2.5;
-        bumpCtx.stroke();
-        ctx.restore();
-      }
-
-      // 7. Kristal Granit Mikro & Butiran Mineral Tekstur Alami
-      const imgData = ctx.getImageData(0, 0, width, height);
-      const bumpData = bumpCtx.getImageData(0, 0, width, height);
-      const d = imgData.data;
-      const bd = bumpData.data;
-      for (let i = 0; i < d.length; i += 4) {
-        const n = (Math.random() - 0.5) * 36;
-        d[i] = Math.min(255, Math.max(0, d[i] + n * 1.1));
-        d[i+1] = Math.min(255, Math.max(0, d[i+1] + n * 0.95));
-        d[i+2] = Math.min(255, Math.max(0, d[i+2] + n * 0.90));
-
-        const bn = (Math.random() - 0.5) * 44;
-        bd[i] = Math.min(255, Math.max(0, bd[i] + bn));
-        bd[i+1] = bd[i];
-        bd[i+2] = bd[i];
-      }
-      ctx.putImageData(imgData, 0, 0);
-      bumpCtx.putImageData(bumpData, 0, 0);
-
-      const diffTex = new THREE.CanvasTexture(canvas);
-      diffTex.colorSpace = THREE.SRGBColorSpace;
-      diffTex.wrapS = THREE.ClampToEdgeWrapping;
-      diffTex.wrapT = THREE.ClampToEdgeWrapping;
-
-      const bumpTex = new THREE.CanvasTexture(bumpCanvas);
-      bumpTex.wrapS = THREE.ClampToEdgeWrapping;
-      bumpTex.wrapT = THREE.ClampToEdgeWrapping;
-
-      const emTex = new THREE.CanvasTexture(emissiveCanvas);
-      emTex.wrapS = THREE.ClampToEdgeWrapping;
-      emTex.wrapT = THREE.ClampToEdgeWrapping;
-
-      return { map: diffTex, bumpMap: bumpTex, emissiveMap: emTex };
-    }
-    const basementTextures = createDetailedBasementTextures();
-
-    // Grup Formasi Batuan Dasar (Basement Rock Massif Complex)
-    const basementMassifGroup = new THREE.Group();
-    interiorGroup.add(basementMassifGroup);
-
-    // 1. Plat Batuan Dasar Granitik Utama (Main Continental Bedrock Platform)
-    // Berada di kedalaman y = -0.74 hingga -1.05, menyangga dapur magma secara kokoh
-    const basementBaseGeo = new THREE.BoxGeometry(1.55, 0.31, 1.55);
-
-    const basementMatCutaway = new THREE.MeshStandardMaterial({
-      map: basementTextures.map,
-      bumpMap: basementTextures.bumpMap,
-      bumpScale: 0.045,
-      emissiveMap: basementTextures.emissiveMap,
-      emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.95,
-      roughness: 0.80,
-      metalness: 0.08,
-      side: THREE.DoubleSide
-    });
-
-    const basementMatTop = new THREE.MeshStandardMaterial({
-      map: basementTextures.map,
-      bumpMap: basementTextures.bumpMap,
-      bumpScale: 0.055,
-      emissiveMap: basementTextures.emissiveMap,
-      emissive: new THREE.Color(0xff4400),
-      emissiveIntensity: 0.65,
-      roughness: 0.78,
-      metalness: 0.10,
-      side: THREE.DoubleSide
-    });
-
-    // Material faces: [+X, -X, +Y, -Y, +Z, -Z]
-    const basementBaseMesh = new THREE.Mesh(basementBaseGeo, [
-      basementMatCutaway, // +X
-      basementMatCutaway, // -X (cutaway cross-section)
-      basementMatTop,     // +Y (top bedrock floor)
-      basementMatCutaway, // -Y
-      basementMatCutaway, // +Z
-      basementMatCutaway  // -Z (cutaway cross-section)
-    ]);
-    basementBaseMesh.position.set(craterOrigin.x + 0.775, -0.895, craterOrigin.z + 0.775);
-    basementMassifGroup.add(basementBaseMesh);
-
-    // 2. Teras Geologi Bertingkat (Stepped Granite Terraces & Fault Blocks)
-    // Menghilangkan kesan kosong dan menghadirkan struktur blok sesar alami di sekitar dapur magma
-    const terraceBlocksData = [
-      { w: 0.65, h: 0.16, d: 0.55, x: 0.38, y: -0.76, z: 0.32, rotY: 0.08 },
-      { w: 0.75, h: 0.12, d: 0.60, x: 0.68, y: -0.81, z: 0.28, rotY: -0.05 },
-      { w: 0.55, h: 0.14, d: 0.70, x: 0.26, y: -0.79, z: 0.65, rotY: 0.04 },
-      { w: 0.85, h: 0.10, d: 0.85, x: 0.75, y: -0.87, z: 0.75, rotY: 0.12 }
-    ];
-
-    terraceBlocksData.forEach(tb => {
-      const tbGeo = new THREE.BoxGeometry(tb.w, tb.h, tb.d);
-      const tbMesh = new THREE.Mesh(tbGeo, basementMatCutaway);
-      tbMesh.position.set(craterOrigin.x + tb.x, tb.y, craterOrigin.z + tb.z);
-      tbMesh.rotation.y = tb.rotY;
-      basementMassifGroup.add(tbMesh);
-    });
-
-    // 3. Cincin Kontak Termal (Thermal Contact Aureole / Hornfels Collar)
-    // Mengelilingi dasar dapur magma, memperlihatkan batuan samping yang terpanggang
-    const aureoleGeo = new THREE.CylinderGeometry(0.38, 0.44, 0.14, 32, 1, true, 0, Math.PI * 1.5);
-    const aureoleMat = new THREE.MeshStandardMaterial({
-      map: basementTextures.map,
-      bumpMap: basementTextures.bumpMap,
-      bumpScale: 0.04,
-      emissive: new THREE.Color(0xff3300),
-      emissiveIntensity: 0.85,
-      roughness: 0.86,
+    const basementRockMat = new THREE.MeshStandardMaterial({
+      map: basementDiffuseTex,
+      normalMap: basementNormalTex,
+      normalScale: new THREE.Vector2(1.6, 1.6),
+      roughnessMap: basementRoughnessTex,
+      roughness: 0.88,
+      aoMap: basementAoTex,
+      aoMapIntensity: 1.2,
       metalness: 0.05,
       side: THREE.DoubleSide
     });
-    const aureoleMesh = new THREE.Mesh(aureoleGeo, aureoleMat);
-    aureoleMesh.position.set(craterOrigin.x + 0.04, -0.74, craterOrigin.z + 0.04);
-    aureoleMesh.rotation.y = Math.PI / 4;
-    basementMassifGroup.add(aureoleMesh);
 
-    // 4. Volumetrik 3D Intrusive Dikes (Retas Dike Bercabang Menembus Batuan Dasar)
+    const basementMassifGroup = new THREE.Group();
+    interiorGroup.add(basementMassifGroup);
+
+    // Parameter Dimensi Batuan Dasar
+    const bmX0 = craterOrigin.x, bmX1 = craterOrigin.x + 1.55;
+    const bmZ0 = craterOrigin.z, bmZ1 = craterOrigin.z + 1.55;
+    const bmYBottom = -1.05;
+    const bmChamberCx = craterOrigin.x + 0.04;
+    const bmChamberCz = craterOrigin.z + 0.04;
+    const bmChamberRadius = 0.28;
+
+    // Fungsi Ketinggian Topografi Alami Batuan Dasar (Organik & Mencengkeram Dapur Magma)
+    function getBedrockYTop(x, z) {
+      const dx = x - bmChamberCx;
+      const dz = z - bmChamberCz;
+      const dist = Math.sqrt(dx * dx + dz * dz);
+
+      // Cekungan alami tempat bersarangnya dapur magma
+      if (dist < bmChamberRadius) {
+        return -0.86 + (dist / bmChamberRadius) * 0.09;
+      }
+
+      // Dataran batuan kristalin dengan undulasi relief geologis alami
+      const macroNoise = Math.sin(x * 6.5 + z * 5.2) * 0.014 + Math.cos(x * 9.2 - z * 7.4) * 0.009;
+      const plateauY = -0.77 + macroNoise;
+      const blend = Math.min(1.0, (dist - bmChamberRadius) / 0.16);
+      return -0.77 * (1.0 - blend) + plateauY * blend;
+    }
+
+    // 1. Permukaan Atas Batuan Dasar (Sculpted Top Bedrock Terrain Grid)
+    const topGridCols = 28;
+    const topGridRows = 28;
+    const topGeo = new THREE.BufferGeometry();
+    const topPositions = new Float32Array(topGridCols * topGridRows * 3);
+    const topUvs = new Float32Array(topGridCols * topGridRows * 2);
+    const topIndices = [];
+
+    for (let c = 0; c < topGridCols; c++) {
+      const u = c / (topGridCols - 1);
+      const x = bmX0 + u * (bmX1 - bmX0);
+      for (let r = 0; r < topGridRows; r++) {
+        const v = r / (topGridRows - 1);
+        const z = bmZ0 + v * (bmZ1 - bmZ0);
+        const y = getBedrockYTop(x, z);
+        const idx = c * topGridRows + r;
+
+        topPositions[idx * 3 + 0] = x;
+        topPositions[idx * 3 + 1] = y;
+        topPositions[idx * 3 + 2] = z;
+
+        topUvs[idx * 2 + 0] = u * 2.5;
+        topUvs[idx * 2 + 1] = v * 2.5;
+      }
+    }
+
+    for (let c = 0; c < topGridCols - 1; c++) {
+      for (let r = 0; r < topGridRows - 1; r++) {
+        const i00 = c * topGridRows + r;
+        const i01 = c * topGridRows + (r + 1);
+        const i10 = (c + 1) * topGridRows + r;
+        const i11 = (c + 1) * topGridRows + (r + 1);
+
+        topIndices.push(i00, i01, i11);
+        topIndices.push(i00, i11, i10);
+      }
+    }
+
+    topGeo.setAttribute('position', new THREE.BufferAttribute(topPositions, 3));
+    topGeo.setAttribute('uv', new THREE.BufferAttribute(topUvs, 2));
+    topGeo.setIndex(topIndices);
+    topGeo.computeVertexNormals();
+
+    const bedrockTopMesh = new THREE.Mesh(topGeo, basementRockMat);
+    basementMassifGroup.add(bedrockTopMesh);
+
+    // 2. Dinding Potong X Batuan Dasar (Vertical Cut Face at x = bmX0, Menghadap +X)
+    const wallXSteps = 28;
+    const wallXGeo = new THREE.BufferGeometry();
+    const wallXPositions = new Float32Array(wallXSteps * 2 * 3);
+    const wallXUvs = new Float32Array(wallXSteps * 2 * 2);
+    const wallXIndices = [];
+
+    for (let i = 0; i < wallXSteps; i++) {
+      const v = i / (wallXSteps - 1);
+      const z = bmZ0 + v * (bmZ1 - bmZ0);
+      const yTop = getBedrockYTop(bmX0, z);
+
+      // Bottom vertex
+      const idxB = i * 2;
+      wallXPositions[idxB * 3 + 0] = bmX0;
+      wallXPositions[idxB * 3 + 1] = bmYBottom;
+      wallXPositions[idxB * 3 + 2] = z;
+      wallXUvs[idxB * 2 + 0] = v * 2.5;
+      wallXUvs[idxB * 2 + 1] = 0.0;
+
+      // Top vertex
+      const idxT = i * 2 + 1;
+      wallXPositions[idxT * 3 + 0] = bmX0;
+      wallXPositions[idxT * 3 + 1] = yTop;
+      wallXPositions[idxT * 3 + 2] = z;
+      wallXUvs[idxT * 2 + 0] = v * 2.5;
+      wallXUvs[idxT * 2 + 1] = (yTop - bmYBottom) * 3.0;
+
+      if (i < wallXSteps - 1) {
+        const nextB = (i + 1) * 2;
+        const nextT = (i + 1) * 2 + 1;
+        wallXIndices.push(idxB, nextB, nextT);
+        wallXIndices.push(idxB, nextT, idxT);
+      }
+    }
+
+    wallXGeo.setAttribute('position', new THREE.BufferAttribute(wallXPositions, 3));
+    wallXGeo.setAttribute('uv', new THREE.BufferAttribute(wallXUvs, 2));
+    wallXGeo.setIndex(wallXIndices);
+    wallXGeo.computeVertexNormals();
+
+    const bedrockWallXMesh = new THREE.Mesh(wallXGeo, basementRockMat);
+    basementMassifGroup.add(bedrockWallXMesh);
+
+    // 3. Dinding Potong Z Batuan Dasar (Vertical Cut Face at z = bmZ0, Menghadap +Z)
+    const wallZSteps = 28;
+    const wallZGeo = new THREE.BufferGeometry();
+    const wallZPositions = new Float32Array(wallZSteps * 2 * 3);
+    const wallZUvs = new Float32Array(wallZSteps * 2 * 2);
+    const wallZIndices = [];
+
+    for (let i = 0; i < wallZSteps; i++) {
+      const u = i / (wallZSteps - 1);
+      const x = bmX0 + u * (bmX1 - bmX0);
+      const yTop = getBedrockYTop(x, bmZ0);
+
+      // Bottom vertex
+      const idxB = i * 2;
+      wallZPositions[idxB * 3 + 0] = x;
+      wallZPositions[idxB * 3 + 1] = bmYBottom;
+      wallZPositions[idxB * 3 + 2] = bmZ0;
+      wallZUvs[idxB * 2 + 0] = u * 2.5;
+      wallZUvs[idxB * 2 + 1] = 0.0;
+
+      // Top vertex
+      const idxT = i * 2 + 1;
+      wallZPositions[idxT * 3 + 0] = x;
+      wallZPositions[idxT * 3 + 1] = yTop;
+      wallZPositions[idxT * 3 + 2] = bmZ0;
+      wallZUvs[idxT * 2 + 0] = u * 2.5;
+      wallZUvs[idxT * 2 + 1] = (yTop - bmYBottom) * 3.0;
+
+      if (i < wallZSteps - 1) {
+        const nextB = (i + 1) * 2;
+        const nextT = (i + 1) * 2 + 1;
+        wallZIndices.push(idxB, nextT, nextB);
+        wallZIndices.push(idxB, idxT, nextT);
+      }
+    }
+
+    wallZGeo.setAttribute('position', new THREE.BufferAttribute(wallZPositions, 3));
+    wallZGeo.setAttribute('uv', new THREE.BufferAttribute(wallZUvs, 2));
+    wallZGeo.setIndex(wallZIndices);
+    wallZGeo.computeVertexNormals();
+
+    const bedrockWallZMesh = new THREE.Mesh(wallZGeo, basementRockMat);
+    basementMassifGroup.add(bedrockWallZMesh);
+
+    // 4. Retas Intrusi (Dike & Sill) Menyatu Alami pada Dinding Potong Batuan Dasar
     const dikeShaderMat = new THREE.ShaderMaterial({
       uniforms: {
         uLavaTex: { value: rockyLavaTex },
@@ -2409,10 +2314,8 @@
       },
       vertexShader: `
         varying vec2 vUv;
-        varying vec3 vNormal;
         void main() {
           vUv = uv;
-          vNormal = normalize(normalMatrix * normal);
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }
       `,
@@ -2420,80 +2323,72 @@
         uniform sampler2D uLavaTex;
         uniform float uTime;
         varying vec2 vUv;
-        varying vec3 vNormal;
         void main() {
-          vec2 flow = vec2(vUv.x * 2.0, vUv.y * 3.0 - uTime * 0.18);
+          vec2 flow = vec2(vUv.x * 2.0, vUv.y * 3.5 - uTime * 0.20);
           vec4 tex = texture2D(uLavaTex, flow);
           float heat = dot(tex.rgb, vec3(0.40, 0.45, 0.15));
-          vec3 magma = mix(vec3(0.85, 0.18, 0.02), vec3(1.0, 0.70, 0.15), smoothstep(0.18, 0.65, heat));
-          float edgeFade = smoothstep(0.0, 0.25, vUv.x) * smoothstep(1.0, 0.75, vUv.x);
+          vec3 magma = mix(vec3(0.88, 0.18, 0.02), vec3(1.0, 0.72, 0.15), smoothstep(0.18, 0.65, heat));
+          float edgeFade = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x);
           magma *= (0.75 + 0.25 * edgeFade);
-          float pulse = 0.88 + 0.16 * sin(uTime * 2.4 + vUv.y * 8.0);
+          float pulse = 0.88 + 0.18 * sin(uTime * 2.5 + vUv.y * 8.0);
           gl_FragColor = vec4(magma * 1.65 * pulse, 1.0);
         }
       `,
-      side: THREE.DoubleSide
+      side: THREE.DoubleSide,
+      transparent: true,
+      depthWrite: false
     });
 
-    // Dike A: Retas Vertikal Pengumpan Magma Dalam (Deep Feeder Dike dari Mantel ke Dapur Magma)
-    const feederDikeGeo = new THREE.CylinderGeometry(0.042, 0.065, 0.36, 24);
-    const feederDikeMesh = new THREE.Mesh(feederDikeGeo, dikeShaderMat);
-    feederDikeMesh.position.set(craterOrigin.x + 0.04, -0.94, craterOrigin.z + 0.04);
-    basementMassifGroup.add(feederDikeMesh);
+    // A. Feeder Dike Vertikal pada Dinding X (Magma Naik dari Mantel ke Dapur Magma)
+    const dikeXGeo = new THREE.PlaneGeometry(0.045, 0.25);
+    const dikeXMesh = new THREE.Mesh(dikeXGeo, dikeShaderMat);
+    dikeXMesh.position.set(bmX0 + 0.002, -0.93, bmZ0 + 0.06);
+    dikeXMesh.rotation.y = Math.PI / 2;
+    basementMassifGroup.add(dikeXMesh);
 
-    // Dike B: Retas Miring Menembus Dinding Granit ke Arah +Z
-    const diagDikeGeo = new THREE.BoxGeometry(0.038, 0.36, 0.42);
-    diagDikeGeo.rotateZ(0.24);
-    diagDikeGeo.rotateY(0.40);
-    const diagDikeMesh = new THREE.Mesh(diagDikeGeo, dikeShaderMat);
-    diagDikeMesh.position.set(craterOrigin.x + 0.22, -0.78, craterOrigin.z + 0.26);
-    basementMassifGroup.add(diagDikeMesh);
+    // B. Lembaran Sill Horizontal pada Dinding X (Merembes di Sela Lapisan Granit)
+    const sillXGeo = new THREE.PlaneGeometry(1.05, 0.026);
+    const sillXMesh = new THREE.Mesh(sillXGeo, dikeShaderMat);
+    sillXMesh.position.set(bmX0 + 0.002, -0.88, bmZ0 + 0.60);
+    sillXMesh.rotation.y = Math.PI / 2;
+    basementMassifGroup.add(sillXMesh);
 
-    // Dike C: Retas Sekunder ke Arah +X
-    const secDikeGeo = new THREE.BoxGeometry(0.48, 0.28, 0.035);
-    secDikeGeo.rotateX(-0.18);
-    const secDikeMesh = new THREE.Mesh(secDikeGeo, dikeShaderMat);
-    secDikeMesh.position.set(craterOrigin.x + 0.34, -0.82, craterOrigin.z + 0.16);
-    basementMassifGroup.add(secDikeMesh);
+    const sillXGeo2 = new THREE.PlaneGeometry(0.75, 0.020);
+    const sillXMesh2 = new THREE.Mesh(sillXGeo2, dikeShaderMat);
+    sillXMesh2.position.set(bmX0 + 0.002, -0.97, bmZ0 + 0.50);
+    sillXMesh2.rotation.y = Math.PI / 2;
+    basementMassifGroup.add(sillXMesh2);
 
-    // 5. Volumetrik 3D Intrusive Sills (Lembaran Sill Horizontal)
-    // Sill Atas di y = -0.82
-    const sillGeoA = new THREE.BoxGeometry(0.72, 0.032, 0.65);
-    const sillMeshA = new THREE.Mesh(sillGeoA, dikeShaderMat);
-    sillMeshA.position.set(craterOrigin.x + 0.42, -0.82, craterOrigin.z + 0.40);
-    basementMassifGroup.add(sillMeshA);
+    // C. Feeder Dike Vertikal & Miring pada Dinding Z
+    const dikeZGeo = new THREE.PlaneGeometry(0.048, 0.26);
+    const dikeZMesh = new THREE.Mesh(dikeZGeo, dikeShaderMat);
+    dikeZMesh.position.set(bmX0 + 0.06, -0.93, bmZ0 + 0.002);
+    basementMassifGroup.add(dikeZMesh);
 
-    // Sill Bawah di y = -0.94
-    const sillGeoB = new THREE.BoxGeometry(0.88, 0.038, 0.82);
-    const sillMeshB = new THREE.Mesh(sillGeoB, dikeShaderMat);
-    sillMeshB.position.set(craterOrigin.x + 0.52, -0.94, craterOrigin.z + 0.50);
-    basementMassifGroup.add(sillMeshB);
+    // D. Lembaran Sill Horizontal pada Dinding Z
+    const sillZGeo = new THREE.PlaneGeometry(0.95, 0.025);
+    const sillZMesh = new THREE.Mesh(sillZGeo, dikeShaderMat);
+    sillZMesh.position.set(bmX0 + 0.55, -0.90, bmZ0 + 0.002);
+    basementMassifGroup.add(sillZMesh);
 
-    // 6. Bongkahan Xenolit (Xenolith Blocks Terperangkap di Tepi Magma)
-    const xenolithMat = new THREE.MeshStandardMaterial({
-      map: basementTextures.map,
-      bumpMap: basementTextures.bumpMap,
-      bumpScale: 0.04,
-      roughness: 0.90,
-      metalness: 0.05
-    });
-    const xenoData = [
-      { size: 0.065, x: 0.16, y: -0.62, z: 0.18, rx: 0.4, ry: 0.8 },
-      { size: 0.048, x: 0.12, y: -0.72, z: 0.22, rx: -0.5, ry: 0.3 },
-      { size: 0.055, x: 0.22, y: -0.68, z: 0.10, rx: 0.7, ry: -0.4 },
-      { size: 0.042, x: 0.08, y: -0.75, z: 0.15, rx: 0.2, ry: 0.6 }
-    ];
-    xenoData.forEach(xd => {
-      const xg = new THREE.DodecahedronGeometry(xd.size, 0);
-      const xm = new THREE.Mesh(xg, xenolithMat);
-      xm.position.set(craterOrigin.x + xd.x, xd.y, craterOrigin.z + xd.z);
-      xm.rotation.set(xd.rx, xd.ry, 0);
-      basementMassifGroup.add(xm);
-    });
+    // E. Retakan Magma Organik Bercabang di Lantai Batuan Dasar (Flush Fissures)
+    const floorFissureGeo1 = new THREE.PlaneGeometry(0.55, 0.022);
+    const floorFissure1 = new THREE.Mesh(floorFissureGeo1, dikeShaderMat);
+    floorFissure1.position.set(bmChamberCx + 0.32, -0.768, bmChamberCz + 0.16);
+    floorFissure1.rotation.x = -Math.PI / 2;
+    floorFissure1.rotation.z = 0.42;
+    basementMassifGroup.add(floorFissure1);
 
-    // 7. Pencahayaan Spesifik Batuan Dasar & Intrusi (Basement Bedrock Lighting)
-    const basementRockLight = new THREE.PointLight(0xff6611, 2.8, 1.8, 1.3);
-    basementRockLight.position.set(craterOrigin.x + 0.35, -0.84, craterOrigin.z + 0.35);
+    const floorFissureGeo2 = new THREE.PlaneGeometry(0.48, 0.018);
+    const floorFissure2 = new THREE.Mesh(floorFissureGeo2, dikeShaderMat);
+    floorFissure2.position.set(bmChamberCx + 0.18, -0.768, bmChamberCz + 0.30);
+    floorFissure2.rotation.x = -Math.PI / 2;
+    floorFissure2.rotation.z = -0.55;
+    basementMassifGroup.add(floorFissure2);
+
+    // 5. Pencahayaan Khusus Batuan Dasar
+    const basementRockLight = new THREE.PointLight(0xff6611, 2.4, 2.2, 1.4);
+    basementRockLight.position.set(craterOrigin.x + 0.45, -0.74, craterOrigin.z + 0.45);
     scene.add(basementRockLight);
 
     // Generator Tekstur Kerak Bumi & Mantel (Litosfer & Zona Peleburan Subduksi)
