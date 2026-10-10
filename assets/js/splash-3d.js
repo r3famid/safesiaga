@@ -279,23 +279,24 @@ class SafeSiagaScrollExploration {
     }
 
     setupEruptionSystem() {
-        this.eruptionTimer = 60.0; // Otomatis setiap 1 menit (60 detik)
+        this.eruptionTimer = 60.0;
         this.isErupting = false;
         this.eruptionElapsed = 0;
         this.eruptionDuration = 14.0;
         this.eruptionShake = 0;
 
         const craterOrigin = new THREE.Vector3(0.174, 0.345, 0.023);
+        const textureLoader = new THREE.TextureLoader();
 
-        // 1. Crater Eruption Flash Light (Penerangan Termal Kawah)
-        this.eruptionLight = new THREE.PointLight(0xff4400, 0, 10.0);
-        this.eruptionLight.position.set(craterOrigin.x, craterOrigin.y + 0.08, craterOrigin.z);
+        // 1. Crater Thermal Blast Light
+        this.eruptionLight = new THREE.PointLight(0xff4400, 0, 16.0);
+        this.eruptionLight.position.set(craterOrigin.x, craterOrigin.y + 0.10, craterOrigin.z);
         this.volcanoGroup.add(this.eruptionLight);
 
-        // 2. Detonation Shockwave Ring (Cincin Gelombang Kejut Ledakan)
-        const ringGeo = new THREE.RingGeometry(0.04, 0.14, 36);
+        // 2. Detonation Shockwave Ring
+        const ringGeo = new THREE.RingGeometry(0.04, 0.22, 48);
         const ringMat = new THREE.MeshBasicMaterial({
-            color: 0xff8822,
+            color: 0xff6611,
             transparent: true,
             opacity: 0,
             side: THREE.DoubleSide,
@@ -305,23 +306,123 @@ class SafeSiagaScrollExploration {
         this.eruptionShockRing = new THREE.Mesh(ringGeo, ringMat);
         this.eruptionShockRing.rotation.x = -Math.PI / 2;
         this.eruptionShockRing.position.set(craterOrigin.x, craterOrigin.y + 0.02, craterOrigin.z);
+        this.eruptionShockRing.renderOrder = 4;
         this.volcanoGroup.add(this.eruptionShockRing);
 
-        // 3. Molten Lava Bombs (Lontaran Bom Lava Pijar Fuego - Ratusan Fragmen Magma Balistik)
-        const bombCanvas = document.createElement('canvas');
-        bombCanvas.width = bombCanvas.height = 64;
-        const bctx = bombCanvas.getContext('2d');
-        const bgrad = bctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        bgrad.addColorStop(0, 'rgba(255, 255, 255, 1.0)');
-        bgrad.addColorStop(0.20, 'rgba(255, 245, 140, 0.95)');
-        bgrad.addColorStop(0.50, 'rgba(255, 110, 20, 0.75)');
-        bgrad.addColorStop(0.80, 'rgba(200, 30, 0, 0.35)');
-        bgrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        bctx.fillStyle = bgrad;
-        bctx.beginPath(); bctx.arc(32, 32, 32, 0, Math.PI * 2); bctx.fill();
+        // 3. Photorealistic Volumetric Ash Cloud Plume (Shader-Driven Cauliflower Billows)
+        const ashTex = textureLoader.load('volcano/texture_ash_puff.png');
+        ashTex.colorSpace = THREE.SRGBColorSpace;
 
-        const bombTex = new THREE.CanvasTexture(bombCanvas);
-        const bombCount = this.isMobile ? 140 : 260;
+        const ashCount = this.isMobile ? 130 : 250;
+        const ashGeo = new THREE.BufferGeometry();
+        const ashPositions = new Float32Array(ashCount * 3);
+        const ashSizes = new Float32Array(ashCount);
+        const ashAngles = new Float32Array(ashCount);
+        const ashProgress = new Float32Array(ashCount);
+        const ashColors = new Float32Array(ashCount * 3);
+
+        this.ashData = [];
+        for (let i = 0; i < ashCount; i++) {
+            ashPositions[i * 3] = craterOrigin.x;
+            ashPositions[i * 3 + 1] = -999;
+            ashPositions[i * 3 + 2] = craterOrigin.z;
+
+            const isCore = i < (ashCount * 0.40);
+            ashSizes[i] = isCore ? (this.isMobile ? 0.28 : 0.44) : (this.isMobile ? 0.48 : 0.76);
+            ashAngles[i] = Math.random() * Math.PI * 2;
+            ashProgress[i] = 0.0;
+
+            ashColors[i * 3] = 0.85;
+            ashColors[i * 3 + 1] = 0.82;
+            ashColors[i * 3 + 2] = 0.80;
+
+            this.ashData.push({
+                active: false,
+                delay: 0,
+                vx: 0,
+                vy: 0,
+                vz: 0,
+                angle: ashAngles[i],
+                rotSpeed: (Math.random() - 0.5) * 0.35,
+                life: 0,
+                maxLife: 0,
+                isCore: isCore,
+                radialDirX: 0,
+                radialDirZ: 0
+            });
+        }
+
+        ashGeo.setAttribute('position', new THREE.BufferAttribute(ashPositions, 3));
+        ashGeo.setAttribute('aSize', new THREE.BufferAttribute(ashSizes, 1));
+        ashGeo.setAttribute('aAngle', new THREE.BufferAttribute(ashAngles, 1));
+        ashGeo.setAttribute('aLifeProgress', new THREE.BufferAttribute(ashProgress, 1));
+        ashGeo.setAttribute('aColor', new THREE.BufferAttribute(ashColors, 3));
+
+        const ashShaderMat = new THREE.ShaderMaterial({
+            uniforms: {
+                uTexture: { value: ashTex }
+            },
+            vertexShader: `
+                attribute float aSize;
+                attribute float aAngle;
+                attribute float aLifeProgress;
+                attribute vec3 aColor;
+
+                varying float vAngle;
+                varying float vLifeProgress;
+                varying vec3 vColor;
+
+                void main() {
+                    vAngle = aAngle;
+                    vLifeProgress = aLifeProgress;
+                    vColor = aColor;
+
+                    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+                    float currentScale = aSize * (1.0 + aLifeProgress * 2.3);
+                    gl_PointSize = currentScale * (360.0 / -mvPos.z);
+                    gl_Position = projectionMatrix * mvPos;
+                }
+            `,
+            fragmentShader: `
+                uniform sampler2D uTexture;
+                varying float vAngle;
+                varying float vLifeProgress;
+                varying vec3 vColor;
+
+                void main() {
+                    vec2 uv = gl_PointCoord - 0.5;
+                    float s = sin(vAngle);
+                    float c = cos(vAngle);
+                    uv = mat2(c, -s, s, c) * uv + 0.5;
+
+                    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
+
+                    vec4 tex = texture2D(uTexture, uv);
+
+                    float fadeIn = smoothstep(0.0, 0.10, vLifeProgress);
+                    float fadeOut = 1.0 - smoothstep(0.68, 1.0, vLifeProgress);
+                    float alpha = tex.a * fadeIn * fadeOut * 0.95;
+
+                    if (alpha < 0.015) discard;
+
+                    gl_FragColor = vec4(tex.rgb * vColor, alpha);
+                }
+            `,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.NormalBlending
+        });
+
+        this.ashParticles = new THREE.Points(ashGeo, ashShaderMat);
+        this.ashParticles.frustumCulled = false;
+        this.ashParticles.renderOrder = 2; // Render awan abu sebelum bom lava pijar
+        this.volcanoGroup.add(this.ashParticles);
+
+        // 4. Photorealistic Molten Magma Projectiles & Fiery Ejecta (RenderOrder Tinggi Agar Bersinar Di Depan Abu)
+        const bombTex = textureLoader.load('volcano/texture_lava_bomb.png');
+        bombTex.colorSpace = THREE.SRGBColorSpace;
+
+        const bombCount = this.isMobile ? 140 : 250;
         const bombGeo = new THREE.BufferGeometry();
         const bombPositions = new Float32Array(bombCount * 3);
         const bombColors = new Float32Array(bombCount * 3);
@@ -332,9 +433,9 @@ class SafeSiagaScrollExploration {
             bombPositions[i * 3 + 1] = -999;
             bombPositions[i * 3 + 2] = craterOrigin.z;
 
-            bombColors[i * 3] = 1.0;
-            bombColors[i * 3 + 1] = 0.9;
-            bombColors[i * 3 + 2] = 0.5;
+            bombColors[i * 3] = 2.0;
+            bombColors[i * 3 + 1] = 1.6;
+            bombColors[i * 3 + 2] = 0.8;
 
             this.bombData.push({
                 active: false,
@@ -343,7 +444,8 @@ class SafeSiagaScrollExploration {
                 vy: 0,
                 vz: 0,
                 life: 0,
-                maxLife: 0
+                maxLife: 0,
+                isJet: i < (bombCount * 0.40)
             });
         }
 
@@ -351,10 +453,10 @@ class SafeSiagaScrollExploration {
         bombGeo.setAttribute('color', new THREE.BufferAttribute(bombColors, 3));
 
         const bombMat = new THREE.PointsMaterial({
-            size: this.isMobile ? 0.15 : 0.22,
+            size: this.isMobile ? 0.085 : 0.125,
             map: bombTex,
             transparent: true,
-            opacity: 0.95,
+            opacity: 1.0,
             vertexColors: true,
             depthWrite: false,
             blending: THREE.AdditiveBlending
@@ -362,65 +464,8 @@ class SafeSiagaScrollExploration {
 
         this.bombParticles = new THREE.Points(bombGeo, bombMat);
         this.bombParticles.frustumCulled = false;
+        this.bombParticles.renderOrder = 10; // RENDER DI ATAS ABU: bersinar menyala menembus kepulan asap!
         this.volcanoGroup.add(this.bombParticles);
-
-        // 4. Towering Cauliflower Ash Plume (Kolom Abu Halus & Kepulan Awan Piroklastik)
-        const ashCanvas = document.createElement('canvas');
-        ashCanvas.width = ashCanvas.height = 128;
-        const actx = ashCanvas.getContext('2d');
-        const agrad = actx.createRadialGradient(64, 64, 0, 64, 64, 64);
-        agrad.addColorStop(0, 'rgba(40, 35, 38, 0.60)');
-        agrad.addColorStop(0.35, 'rgba(52, 46, 50, 0.42)');
-        agrad.addColorStop(0.70, 'rgba(70, 65, 68, 0.18)');
-        agrad.addColorStop(1, 'rgba(75, 70, 75, 0)');
-        actx.fillStyle = agrad;
-        actx.beginPath(); actx.arc(64, 64, 64, 0, Math.PI * 2); actx.fill();
-
-        const ashTex = new THREE.CanvasTexture(ashCanvas);
-        const ashCount = this.isMobile ? 90 : 180;
-        const ashGeo = new THREE.BufferGeometry();
-        const ashPositions = new Float32Array(ashCount * 3);
-        const ashColors = new Float32Array(ashCount * 3);
-
-        this.ashData = [];
-        for (let i = 0; i < ashCount; i++) {
-            ashPositions[i * 3] = craterOrigin.x;
-            ashPositions[i * 3 + 1] = -999;
-            ashPositions[i * 3 + 2] = craterOrigin.z;
-
-            ashColors[i * 3] = 0.25;
-            ashColors[i * 3 + 1] = 0.22;
-            ashColors[i * 3 + 2] = 0.23;
-
-            this.ashData.push({
-                active: false,
-                delay: 0,
-                vx: 0,
-                vy: 0,
-                vz: 0,
-                driftX: 0,
-                driftZ: 0,
-                life: 0,
-                maxLife: 0
-            });
-        }
-
-        ashGeo.setAttribute('position', new THREE.BufferAttribute(ashPositions, 3));
-        ashGeo.setAttribute('color', new THREE.BufferAttribute(ashColors, 3));
-
-        const ashMat = new THREE.PointsMaterial({
-            size: this.isMobile ? 0.48 : 0.72,
-            map: ashTex,
-            transparent: true,
-            opacity: 0.82,
-            vertexColors: true,
-            depthWrite: false,
-            blending: THREE.NormalBlending
-        });
-
-        this.ashParticles = new THREE.Points(ashGeo, ashMat);
-        this.ashParticles.frustumCulled = false;
-        this.volcanoGroup.add(this.ashParticles);
 
         window.triggerVolcanicEruption = (e) => {
             if (e && e.preventDefault) e.preventDefault();
@@ -433,7 +478,7 @@ class SafeSiagaScrollExploration {
         this.isErupting = true;
         this.eruptionElapsed = 0;
         this.eruptionTimer = 60.0;
-        this.eruptionShake = 1.6;
+        this.eruptionShake = 2.0;
 
         if (window.playVolcanicEruptionSound) {
             window.playVolcanicEruptionSound();
@@ -441,33 +486,56 @@ class SafeSiagaScrollExploration {
 
         const craterOrigin = new THREE.Vector3(0.174, 0.345, 0.023);
 
-        // Siapkan semburan bom lava beruntun
+        // Siapkan semburan bom lava pijar
         const bombCount = this.bombData.length;
         for (let i = 0; i < bombCount; i++) {
             const b = this.bombData[i];
             b.active = false;
-            b.delay = Math.random() * 2.8;
             b.life = 0;
-            b.maxLife = 3.6 + Math.random() * 3.2;
 
-            const angle = Math.random() * Math.PI * 2;
-            const spread = 0.06 + Math.random() * 0.38;
-            b.vx = Math.cos(angle) * spread;
-            b.vz = Math.sin(angle) * spread;
-            b.vy = 0.55 + Math.random() * 0.90;
+            if (b.isJet) {
+                // Pancuran magma kawah: langsung meledak dari detik 0
+                b.delay = Math.random() * 2.6;
+                b.maxLife = 1.8 + Math.random() * 1.6;
+                const angle = Math.random() * Math.PI * 2;
+                const spread = 0.05 + Math.random() * 0.16;
+                b.vx = Math.cos(angle) * spread;
+                b.vz = Math.sin(angle) * spread;
+                b.vy = 0.65 + Math.random() * 0.85;
+            } else {
+                // Lontaran tephra balistik melengkung ke langit dan lereng
+                b.delay = Math.random() * 2.4;
+                b.maxLife = 3.2 + Math.random() * 2.8;
+                const angle = Math.random() * Math.PI * 2;
+                const spread = 0.12 + Math.random() * 0.42;
+                b.vx = Math.cos(angle) * spread;
+                b.vz = Math.sin(angle) * spread;
+                b.vy = 0.75 + Math.random() * 1.10;
+            }
         }
 
-        // Siapkan kolom abu piroklastik bertingkat
+        // Siapkan semburan kolom abu piroklastik
         const ashCount = this.ashData.length;
         for (let i = 0; i < ashCount; i++) {
             const a = this.ashData[i];
             a.active = false;
-            a.delay = Math.random() * 4.0;
+            a.delay = Math.random() * 3.6;
             a.life = 0;
-            a.maxLife = 5.5 + Math.random() * 4.5;
-            a.vy = 0.28 + Math.random() * 0.34;
-            a.driftX = 0.04 + (Math.random() - 0.5) * 0.07;
-            a.driftZ = (Math.random() - 0.5) * 0.07;
+            a.maxLife = 6.2 + Math.random() * 4.2;
+
+            const angle = Math.random() * Math.PI * 2;
+            a.radialDirX = Math.cos(angle);
+            a.radialDirZ = Math.sin(angle);
+
+            if (a.isCore) {
+                a.vy = 0.44 + Math.random() * 0.38;
+                a.vx = a.radialDirX * (0.02 + Math.random() * 0.05);
+                a.vz = a.radialDirZ * (0.02 + Math.random() * 0.05);
+            } else {
+                a.vy = 0.22 + Math.random() * 0.28;
+                a.vx = a.radialDirX * (0.06 + Math.random() * 0.15);
+                a.vz = a.radialDirZ * (0.06 + Math.random() * 0.15);
+            }
         }
     }
 
@@ -477,29 +545,29 @@ class SafeSiagaScrollExploration {
         if (this.isErupting) {
             this.eruptionElapsed += delta;
 
-            // Kilatan cahaya kawah
+            // 1. Kilatan cahaya termal kawah
             if (this.eruptionLight) {
-                if (this.eruptionElapsed < 0.4) {
-                    this.eruptionLight.intensity = (this.eruptionElapsed / 0.4) * 9.5;
+                if (this.eruptionElapsed < 0.35) {
+                    this.eruptionLight.intensity = (this.eruptionElapsed / 0.35) * 16.0;
                 } else {
-                    const decay = Math.max(0, 1.0 - (this.eruptionElapsed - 0.4) / 5.0);
-                    this.eruptionLight.intensity = decay * 9.5;
+                    const decay = Math.max(0, 1.0 - (this.eruptionElapsed - 0.35) / 5.0);
+                    this.eruptionLight.intensity = decay * 16.0;
                 }
             }
 
-            // Kilatan lava kawah shader
+            // 2. Kilatan lava shader
             if (this.lavaMaterial && this.lavaMaterial.uniforms) {
-                const blastPulse = Math.max(1.0, 1.0 + (1.0 - Math.min(1.0, this.eruptionElapsed / 3.0)) * 4.0);
+                const blastPulse = Math.max(1.0, 1.0 + (1.0 - Math.min(1.0, this.eruptionElapsed / 3.0)) * 5.0);
                 this.lavaMaterial.uniforms.uIntensity.value = blastPulse;
             }
 
-            // Cincin gelombang kejut
+            // 3. Cincin gelombang kejut detonation
             if (this.eruptionShockRing) {
-                if (this.eruptionElapsed < 1.4) {
-                    const prog = this.eruptionElapsed / 1.4;
-                    const scale = 0.35 + prog * 7.5;
+                if (this.eruptionElapsed < 1.3) {
+                    const prog = this.eruptionElapsed / 1.3;
+                    const scale = 0.3 + prog * 9.5;
                     this.eruptionShockRing.scale.set(scale, scale, scale);
-                    this.eruptionShockRing.material.opacity = (1.0 - prog) * 0.92;
+                    this.eruptionShockRing.material.opacity = (1.0 - prog) * 0.90;
                 } else {
                     this.eruptionShockRing.material.opacity = 0;
                 }
@@ -527,7 +595,7 @@ class SafeSiagaScrollExploration {
             }
         }
 
-        // Pergerakan bom lava pijar
+        // 4. Pergerakan lontaran lava pijar (RenderOrder 10)
         if (this.bombParticles && this.bombData) {
             const positions = this.bombParticles.geometry.attributes.position.array;
             const colors = this.bombParticles.geometry.attributes.color.array;
@@ -538,9 +606,9 @@ class SafeSiagaScrollExploration {
                 if (!b.active) {
                     if (this.isErupting && this.eruptionElapsed >= b.delay) {
                         b.active = true;
-                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.04;
-                        positions[i * 3 + 1] = craterOrigin.y;
-                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.04;
+                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.035;
+                        positions[i * 3 + 1] = craterOrigin.y + 0.01;
+                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.035;
                     } else {
                         positions[i * 3 + 1] = -999;
                         continue;
@@ -548,37 +616,38 @@ class SafeSiagaScrollExploration {
                 }
 
                 b.life += delta;
-                if (b.life >= b.maxLife || positions[i * 3 + 1] < -0.15) {
+                if (b.life >= b.maxLife || (b.vy < 0 && positions[i * 3 + 1] < -0.10)) {
                     b.active = false;
                     positions[i * 3 + 1] = -999;
                     continue;
                 }
 
                 // Gravitasi balistik
-                b.vy -= 0.60 * delta;
-                b.vx *= 0.994;
-                b.vz *= 0.994;
+                b.vy -= 0.62 * delta;
+                b.vx *= 0.996;
+                b.vz *= 0.996;
 
                 positions[i * 3] += b.vx * delta;
                 positions[i * 3 + 1] += b.vy * delta;
                 positions[i * 3 + 2] += b.vz * delta;
 
-                // Transisi warna pijar
+                // Pendinginan magma pijar bersinar terang
                 const lifeProg = b.life / b.maxLife;
-                if (lifeProg < 0.25) {
-                    colors[i * 3] = 1.0;
-                    colors[i * 3 + 1] = 0.95;
-                    colors[i * 3 + 2] = 0.60;
-                } else if (lifeProg < 0.65) {
-                    const t = (lifeProg - 0.25) / 0.40;
-                    colors[i * 3] = 1.0;
-                    colors[i * 3 + 1] = THREE.MathUtils.lerp(0.95, 0.35, t);
-                    colors[i * 3 + 2] = THREE.MathUtils.lerp(0.60, 0.03, t);
+                if (lifeProg < 0.35) {
+                    colors[i * 3] = 2.4;
+                    colors[i * 3 + 1] = 1.9;
+                    colors[i * 3 + 2] = 0.9;
+                } else if (lifeProg < 0.70) {
+                    const t = (lifeProg - 0.35) / 0.35;
+                    colors[i * 3] = THREE.MathUtils.lerp(2.4, 1.5, t);
+                    colors[i * 3 + 1] = THREE.MathUtils.lerp(1.9, 0.60, t);
+                    colors[i * 3 + 2] = THREE.MathUtils.lerp(0.9, 0.08, t);
                 } else {
-                    const t = (lifeProg - 0.65) / 0.35;
-                    colors[i * 3] = THREE.MathUtils.lerp(1.0, 0.50, t);
-                    colors[i * 3 + 1] = THREE.MathUtils.lerp(0.35, 0.08, t);
-                    colors[i * 3 + 2] = 0.01;
+                    const t = (lifeProg - 0.70) / 0.30;
+                    const fade = 1.0 - t;
+                    colors[i * 3] = THREE.MathUtils.lerp(1.5, 0.8, t) * fade;
+                    colors[i * 3 + 1] = 0.35 * fade;
+                    colors[i * 3 + 2] = 0.04 * fade;
                 }
             }
 
@@ -586,10 +655,12 @@ class SafeSiagaScrollExploration {
             this.bombParticles.geometry.attributes.color.needsUpdate = true;
         }
 
-        // Pergerakan kolom abu tebal (pyroclastic plume)
+        // 5. Pergerakan kepulan abu piroklastik (Shader-driven organic cauliflower)
         if (this.ashParticles && this.ashData) {
             const positions = this.ashParticles.geometry.attributes.position.array;
-            const colors = this.ashParticles.geometry.attributes.color.array;
+            const angles = this.ashParticles.geometry.attributes.aAngle.array;
+            const progress = this.ashParticles.geometry.attributes.aLifeProgress.array;
+            const colors = this.ashParticles.geometry.attributes.aColor.array;
 
             for (let i = 0; i < this.ashData.length; i++) {
                 const a = this.ashData[i];
@@ -597,9 +668,9 @@ class SafeSiagaScrollExploration {
                 if (!a.active) {
                     if (this.isErupting && this.eruptionElapsed >= a.delay) {
                         a.active = true;
-                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.05;
+                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.04;
                         positions[i * 3 + 1] = craterOrigin.y;
-                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.05;
+                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.04;
                     } else {
                         positions[i * 3 + 1] = -999;
                         continue;
@@ -613,24 +684,31 @@ class SafeSiagaScrollExploration {
                     continue;
                 }
 
-                // Abu naik & mengembang
-                positions[i * 3 + 1] += a.vy * delta;
-                positions[i * 3] += a.driftX * delta + Math.sin(time * 0.7 + i) * 0.015 * delta;
-                positions[i * 3 + 2] += a.driftZ * delta + Math.cos(time * 0.6 + i) * 0.015 * delta;
+                const lifeProg = a.life / a.maxLife;
+                progress[i] = lifeProg;
 
-                // Pangkal kawah berpendar panas, atas berubah menjadi abu gelap
-                const heightProg = Math.min(1.0, (positions[i * 3 + 1] - craterOrigin.y) / 1.6);
-                const emberGlow = Math.max(0, 1.0 - heightProg * 3.5);
-                colors[i * 3] = THREE.MathUtils.lerp(0.24, 1.0, emberGlow);
-                colors[i * 3 + 1] = THREE.MathUtils.lerp(0.20, 0.60, emberGlow);
-                colors[i * 3 + 2] = THREE.MathUtils.lerp(0.22, 0.15, emberGlow);
+                a.angle += a.rotSpeed * delta;
+                angles[i] = a.angle;
+
+                positions[i * 3 + 1] += a.vy * delta;
+                const expansionMult = 1.0 + Math.min(2.5, (positions[i * 3 + 1] - craterOrigin.y) * 1.5);
+                positions[i * 3] += (a.vx * expansionMult + Math.sin(time * 0.8 + i) * 0.02) * delta;
+                positions[i * 3 + 2] += (a.vz * expansionMult + Math.cos(time * 0.7 + i) * 0.02) * delta;
+
+                const heightFromCrater = positions[i * 3 + 1] - craterOrigin.y;
+                const thermalGlow = Math.max(0.0, 1.0 - heightFromCrater * 2.8);
+
+                colors[i * 3] = THREE.MathUtils.lerp(0.80, 1.25, thermalGlow);
+                colors[i * 3 + 1] = THREE.MathUtils.lerp(0.78, 0.85, thermalGlow);
+                colors[i * 3 + 2] = THREE.MathUtils.lerp(0.80, 0.45, thermalGlow);
             }
 
             this.ashParticles.geometry.attributes.position.needsUpdate = true;
-            this.ashParticles.geometry.attributes.color.needsUpdate = true;
+            this.ashParticles.geometry.attributes.aAngle.needsUpdate = true;
+            this.ashParticles.geometry.attributes.aLifeProgress.needsUpdate = true;
+            this.ashParticles.geometry.attributes.aColor.needsUpdate = true;
         }
     }
-
     getOceanWave(x, z, time) {
         return Math.sin(x*1.60+z*1.15+time*1.30)*0.015 + Math.cos(x*0.85-z*1.50+time*1.05)*0.010 + Math.sin((x+z)*2.10+time*1.70)*0.005;
     }

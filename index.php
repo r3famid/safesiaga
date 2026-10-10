@@ -637,10 +637,52 @@ if ($conn && !$conn->connect_error) {
 
     let lastToggleTimestamp = 0;
     // -------------------------------------------------------------
-    // Suara Erupsi Vulkanik Autentik (Ledakan Shockwave & Deru Magma)
+    // Suara Erupsi Vulkanik Autentik (Rekaman Asli + Web Audio Sub-Bass)
     // Berdasarkan dinamika erupsi Fuego (BBC Earth Science)
     // -------------------------------------------------------------
+    const sfxVolcanoExplosion = new Audio('volcano/sfx_epic_explosion.mp3');
+    sfxVolcanoExplosion.preload = 'auto';
+    sfxVolcanoExplosion.volume = 0.95;
+
+    const sfxVolcanoAshBurst = new Audio('volcano/sfx_volcano_ash_burst.mp3');
+    sfxVolcanoAshBurst.preload = 'auto';
+    sfxVolcanoAshBurst.volume = 0.90;
+
+    const sfxVolcanoRoar = new Audio('volcano/sfx_volcano_eruption.mp3');
+    sfxVolcanoRoar.preload = 'auto';
+    sfxVolcanoRoar.volume = 0.85;
+
+    const sfxVolcanoRumble = new Audio('volcano/sfx_underground_rumble.mp3');
+    sfxVolcanoRumble.preload = 'auto';
+    sfxVolcanoRumble.volume = 0.90;
+
     window.playVolcanicEruptionSound = function() {
+      // Putar sampel rekaman audio letusan asli
+      try {
+        sfxVolcanoExplosion.currentTime = 0;
+        sfxVolcanoExplosion.play().catch(e => console.warn('Audio play prevented:', e));
+
+        setTimeout(() => {
+          try {
+            sfxVolcanoAshBurst.currentTime = 0;
+            sfxVolcanoAshBurst.play().catch(() => {});
+          } catch(e) {}
+        }, 350);
+
+        setTimeout(() => {
+          try {
+            sfxVolcanoRoar.currentTime = 0;
+            sfxVolcanoRoar.play().catch(() => {});
+          } catch(e) {}
+        }, 750);
+
+        try {
+          sfxVolcanoRumble.currentTime = 0;
+          sfxVolcanoRumble.play().catch(() => {});
+        } catch(e) {}
+      } catch (err) {
+        console.warn('Real volcanic audio error:', err);
+      }
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
 
