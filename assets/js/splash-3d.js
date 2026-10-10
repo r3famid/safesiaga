@@ -278,6 +278,129 @@ class SafeSiagaScrollExploration {
         this.volcanoGroup.add(this.smokeParticles);
     }
 
+    // Sistem Aliran Lava Meluber (Cascading Molten Magma Streams)
+    setupLavaFlows() {
+        if (!this.volcanoMesh) return;
+        const textureLoader = new THREE.TextureLoader();
+        const rockyLavaTex = textureLoader.load('volcano/rocky_lava_texture.png');
+        rockyLavaTex.wrapS = THREE.RepeatWrapping;
+        rockyLavaTex.wrapT = THREE.RepeatWrapping;
+        rockyLavaTex.repeat.set(1.5, 7.0);
+        rockyLavaTex.colorSpace = THREE.SRGBColorSpace;
+        this.rockyLavaTex = rockyLavaTex;
+
+        this.lavaFlowMat = new THREE.MeshStandardMaterial({
+            map: rockyLavaTex,
+            emissiveMap: rockyLavaTex,
+            emissive: new THREE.Color(0xff4400),
+            emissiveIntensity: 0.1,
+            roughness: 0.35,
+            metalness: 0.15,
+            transparent: true,
+            opacity: 0.0,
+            depthWrite: false,
+            side: THREE.DoubleSide
+        });
+
+        const raycaster = new THREE.Raycaster();
+        const streams2D = [
+            // Jalur 1: Lembah Utama Depan (Front Gully)
+            [
+                [0.174, 0.023], [0.176, 0.07], [0.180, 0.14], [0.185, 0.22], [0.190, 0.32], [0.198, 0.44], [0.205, 0.58]
+            ],
+            // Jalur 2: Lereng Barat / Kiri (West Ridge)
+            [
+                [0.174, 0.023], [0.135, 0.05], [0.075, 0.11], [0.005, 0.19], [-0.075, 0.28], [-0.155, 0.39], [-0.245, 0.52]
+            ],
+            // Jalur 3: Lereng Timur / Kanan (East Ridge)
+            [
+                [0.174, 0.023], [0.225, 0.04], [0.295, 0.09], [0.385, 0.16], [0.485, 0.26], [0.595, 0.38], [0.705, 0.52]
+            ],
+            // Jalur 4: Lereng Belakang / Kaldera Samping (Back Ridge)
+            [
+                [0.174, 0.023], [0.215, -0.04], [0.275, -0.12], [0.355, -0.22], [0.445, -0.34], [0.545, -0.48]
+            ]
+        ];
+
+        this.lavaFlowMeshes = [];
+        this.lavaFlowGroup = new THREE.Group();
+
+        streams2D.forEach((pts2D) => {
+            const sampledPoints = [];
+            for (let i = 0; i < pts2D.length; i++) {
+                const [x, z] = pts2D[i];
+                raycaster.set(new THREE.Vector3(x, 1.2, z), new THREE.Vector3(0, -1, 0));
+                const hits = raycaster.intersectObject(this.volcanoMesh, true);
+                if (hits.length > 0) {
+                    const hit = hits[0];
+                    const pt = hit.point.clone().addScaledVector(hit.face.normal, 0.006);
+                    sampledPoints.push(pt);
+                } else {
+                    sampledPoints.push(new THREE.Vector3(x, 0.345 - i * 0.055, z));
+                }
+            }
+
+            if (sampledPoints.length < 2) return;
+
+            const curve = new THREE.CatmullRomCurve3(sampledPoints);
+            const divisions = 36;
+            const curvePoints = curve.getPoints(divisions);
+
+            const geom = new THREE.BufferGeometry();
+            const positions = [];
+            const uvs = [];
+            const indices = [];
+
+            const startWidth = 0.035;
+            const endWidth = 0.072;
+
+            for (let i = 0; i <= divisions; i++) {
+                const t = i / divisions;
+                const p = curvePoints[i];
+                const tangent = curve.getTangent(t).normalize();
+                const up = new THREE.Vector3(0, 1, 0);
+                const side = new THREE.Vector3().crossVectors(tangent, up).normalize();
+                const w = THREE.MathUtils.lerp(startWidth, endWidth, t);
+
+                const pLeft = p.clone().addScaledVector(side, -w * 0.5);
+                const pRight = p.clone().addScaledVector(side, w * 0.5);
+
+                positions.push(pLeft.x, pLeft.y, pLeft.z);
+                positions.push(pRight.x, pRight.y, pRight.z);
+
+                uvs.push(0, t * 6.0);
+                uvs.push(1, t * 6.0);
+
+                if (i < divisions) {
+                    const base = i * 2;
+                    indices.push(base, base + 1, base + 2);
+                    indices.push(base + 1, base + 3, base + 2);
+                }
+            }
+
+            geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+            geom.setIndex(indices);
+            geom.computeVertexNormals();
+
+            const mesh = new THREE.Mesh(geom, this.lavaFlowMat);
+            mesh.renderOrder = 3;
+            this.lavaFlowGroup.add(mesh);
+            this.lavaFlowMeshes.push(mesh);
+        });
+
+        // Cahaya termal lelehan lava di lereng
+        this.lavaStreamLight1 = new THREE.PointLight(0xff3a00, 0, 4.0);
+        this.lavaStreamLight1.position.set(0.18, 0.22, 0.25);
+        this.volcanoGroup.add(this.lavaStreamLight1);
+
+        this.lavaStreamLight2 = new THREE.PointLight(0xff4400, 0, 3.5);
+        this.lavaStreamLight2.position.set(0.04, 0.16, 0.22);
+        this.volcanoGroup.add(this.lavaStreamLight2);
+
+        this.volcanoGroup.add(this.lavaFlowGroup);
+    }
+
     setupEruptionSystem() {
         this.eruptionTimer = 60.0;
         this.isErupting = false;
@@ -288,13 +411,13 @@ class SafeSiagaScrollExploration {
         const craterOrigin = new THREE.Vector3(0.174, 0.345, 0.023);
         const textureLoader = new THREE.TextureLoader();
 
-        // 1. Crater Thermal Blast Light
-        this.eruptionLight = new THREE.PointLight(0xff4400, 0, 16.0);
-        this.eruptionLight.position.set(craterOrigin.x, craterOrigin.y + 0.10, craterOrigin.z);
+        // 1. Kilatan Cahaya Termal Kawah & Ledakan Detonasi
+        this.eruptionLight = new THREE.PointLight(0xff4400, 0, 20.0);
+        this.eruptionLight.position.set(craterOrigin.x, craterOrigin.y + 0.12, craterOrigin.z);
         this.volcanoGroup.add(this.eruptionLight);
 
-        // 2. Detonation Shockwave Ring
-        const ringGeo = new THREE.RingGeometry(0.04, 0.22, 48);
+        // 2. Cincin Gelombang Kejut Ledakan (Detonation Shockwave Ring)
+        const ringGeo = new THREE.RingGeometry(0.04, 0.25, 48);
         const ringMat = new THREE.MeshBasicMaterial({
             color: 0xff6611,
             transparent: true,
@@ -309,11 +432,11 @@ class SafeSiagaScrollExploration {
         this.eruptionShockRing.renderOrder = 4;
         this.volcanoGroup.add(this.eruptionShockRing);
 
-        // 3. Photorealistic Volumetric Ash Cloud Plume (Shader-Driven Cauliflower Billows)
+        // 3. Kolom Awan Abu Vulkanik Berkelanjutan (Continuous Volumetric Pyroclastic Plume)
         const ashTex = textureLoader.load('volcano/texture_ash_puff.png');
         ashTex.colorSpace = THREE.SRGBColorSpace;
 
-        const ashCount = this.isMobile ? 130 : 250;
+        const ashCount = this.isMobile ? 180 : 340;
         const ashGeo = new THREE.BufferGeometry();
         const ashPositions = new Float32Array(ashCount * 3);
         const ashSizes = new Float32Array(ashCount);
@@ -327,8 +450,12 @@ class SafeSiagaScrollExploration {
             ashPositions[i * 3 + 1] = -999;
             ashPositions[i * 3 + 2] = craterOrigin.z;
 
-            const isCore = i < (ashCount * 0.40);
-            ashSizes[i] = isCore ? (this.isMobile ? 0.28 : 0.44) : (this.isMobile ? 0.48 : 0.76);
+            let layerType = 0;
+            if (i < ashCount * 0.45) layerType = 0;
+            else if (i < ashCount * 0.82) layerType = 1;
+            else layerType = 2;
+
+            ashSizes[i] = layerType === 0 ? (this.isMobile ? 0.35 : 0.52) : (this.isMobile ? 0.58 : 0.88);
             ashAngles[i] = Math.random() * Math.PI * 2;
             ashProgress[i] = 0.0;
 
@@ -339,16 +466,14 @@ class SafeSiagaScrollExploration {
             this.ashData.push({
                 active: false,
                 delay: 0,
+                layerType: layerType,
                 vx: 0,
                 vy: 0,
                 vz: 0,
                 angle: ashAngles[i],
-                rotSpeed: (Math.random() - 0.5) * 0.35,
+                rotSpeed: (Math.random() - 0.5) * 0.45,
                 life: 0,
-                maxLife: 0,
-                isCore: isCore,
-                radialDirX: 0,
-                radialDirZ: 0
+                maxLife: 0
             });
         }
 
@@ -378,8 +503,8 @@ class SafeSiagaScrollExploration {
                     vColor = aColor;
 
                     vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-                    float currentScale = aSize * (1.0 + aLifeProgress * 2.3);
-                    gl_PointSize = currentScale * (360.0 / -mvPos.z);
+                    float currentScale = aSize * (1.0 + aLifeProgress * 2.8);
+                    gl_PointSize = currentScale * (380.0 / -mvPos.z);
                     gl_Position = projectionMatrix * mvPos;
                 }
             `,
@@ -399,9 +524,9 @@ class SafeSiagaScrollExploration {
 
                     vec4 tex = texture2D(uTexture, uv);
 
-                    float fadeIn = smoothstep(0.0, 0.10, vLifeProgress);
+                    float fadeIn = smoothstep(0.0, 0.08, vLifeProgress);
                     float fadeOut = 1.0 - smoothstep(0.68, 1.0, vLifeProgress);
-                    float alpha = tex.a * fadeIn * fadeOut * 0.95;
+                    float alpha = tex.a * fadeIn * fadeOut * 0.96;
 
                     if (alpha < 0.015) discard;
 
@@ -415,17 +540,18 @@ class SafeSiagaScrollExploration {
 
         this.ashParticles = new THREE.Points(ashGeo, ashShaderMat);
         this.ashParticles.frustumCulled = false;
-        this.ashParticles.renderOrder = 2; // Render awan abu sebelum bom lava pijar
+        this.ashParticles.renderOrder = 2;
         this.volcanoGroup.add(this.ashParticles);
 
-        // 4. Photorealistic Molten Magma Projectiles & Fiery Ejecta (RenderOrder Tinggi Agar Bersinar Di Depan Abu)
+        // 4. Air Mancur Magma Pijar Berkelanjutan & Lontaran Bom Lava (Additive Incandescent Ejecta)
         const bombTex = textureLoader.load('volcano/texture_lava_bomb.png');
         bombTex.colorSpace = THREE.SRGBColorSpace;
 
-        const bombCount = this.isMobile ? 140 : 250;
+        const bombCount = this.isMobile ? 220 : 380;
         const bombGeo = new THREE.BufferGeometry();
         const bombPositions = new Float32Array(bombCount * 3);
         const bombColors = new Float32Array(bombCount * 3);
+        const bombSizes = new Float32Array(bombCount);
 
         this.bombData = [];
         for (let i = 0; i < bombCount; i++) {
@@ -433,38 +559,62 @@ class SafeSiagaScrollExploration {
             bombPositions[i * 3 + 1] = -999;
             bombPositions[i * 3 + 2] = craterOrigin.z;
 
-            bombColors[i * 3] = 2.0;
-            bombColors[i * 3 + 1] = 1.6;
-            bombColors[i * 3 + 2] = 0.8;
+            bombColors[i * 3] = 3.0;
+            bombColors[i * 3 + 1] = 2.4;
+            bombColors[i * 3 + 2] = 1.2;
+
+            const isFountain = i < (bombCount * 0.65);
+            bombSizes[i] = isFountain ? (0.045 + Math.random() * 0.040) : (0.095 + Math.random() * 0.075);
 
             this.bombData.push({
                 active: false,
                 delay: 0,
+                isFountain: isFountain,
                 vx: 0,
                 vy: 0,
                 vz: 0,
                 life: 0,
                 maxLife: 0,
-                isJet: i < (bombCount * 0.40)
+                isGrounded: false
             });
         }
 
         bombGeo.setAttribute('position', new THREE.BufferAttribute(bombPositions, 3));
         bombGeo.setAttribute('color', new THREE.BufferAttribute(bombColors, 3));
+        bombGeo.setAttribute('aSize', new THREE.BufferAttribute(bombSizes, 1));
 
-        const bombMat = new THREE.PointsMaterial({
-            size: this.isMobile ? 0.085 : 0.125,
-            map: bombTex,
+        const bombShaderMat = new THREE.ShaderMaterial({
+            uniforms: {
+                uTexture: { value: bombTex }
+            },
+            vertexShader: `
+                attribute float aSize;
+                attribute vec3 color;
+                varying vec3 vColor;
+                void main() {
+                    vColor = color;
+                    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+                    gl_PointSize = aSize * (360.0 / -mvPos.z);
+                    gl_Position = projectionMatrix * mvPos;
+                }
+            `,
+            fragmentShader: `
+                uniform sampler2D uTexture;
+                varying vec3 vColor;
+                void main() {
+                    vec4 tex = texture2D(uTexture, gl_PointCoord);
+                    if (tex.a < 0.015) discard;
+                    gl_FragColor = vec4(tex.rgb * vColor, tex.a);
+                }
+            `,
             transparent: true,
-            opacity: 1.0,
-            vertexColors: true,
             depthWrite: false,
             blending: THREE.AdditiveBlending
         });
 
-        this.bombParticles = new THREE.Points(bombGeo, bombMat);
+        this.bombParticles = new THREE.Points(bombGeo, bombShaderMat);
         this.bombParticles.frustumCulled = false;
-        this.bombParticles.renderOrder = 10; // RENDER DI ATAS ABU: bersinar menyala menembus kepulan asap!
+        this.bombParticles.renderOrder = 10;
         this.volcanoGroup.add(this.bombParticles);
 
         window.triggerVolcanicEruption = (e) => {
@@ -478,7 +628,7 @@ class SafeSiagaScrollExploration {
         this.isErupting = true;
         this.eruptionElapsed = 0;
         this.eruptionTimer = 60.0;
-        this.eruptionShake = 2.0;
+        this.eruptionShake = 2.4;
 
         if (window.playVolcanicEruptionSound) {
             window.playVolcanicEruptionSound();
@@ -486,55 +636,61 @@ class SafeSiagaScrollExploration {
 
         const craterOrigin = new THREE.Vector3(0.174, 0.345, 0.023);
 
-        // Siapkan semburan bom lava pijar
+        // Siapkan lontaran bom lava & air mancur pijar
         const bombCount = this.bombData.length;
         for (let i = 0; i < bombCount; i++) {
             const b = this.bombData[i];
             b.active = false;
+            b.isGrounded = false;
             b.life = 0;
 
-            if (b.isJet) {
-                // Pancuran magma kawah: langsung meledak dari detik 0
-                b.delay = Math.random() * 2.6;
-                b.maxLife = 1.8 + Math.random() * 1.6;
-                const angle = Math.random() * Math.PI * 2;
-                const spread = 0.05 + Math.random() * 0.16;
+            const angle = Math.random() * Math.PI * 2;
+            if (b.isFountain) {
+                b.delay = Math.random() * 0.9;
+                b.maxLife = 0.9 + Math.random() * 1.1;
+                const spread = 0.05 + Math.random() * 0.14;
                 b.vx = Math.cos(angle) * spread;
                 b.vz = Math.sin(angle) * spread;
-                b.vy = 0.65 + Math.random() * 0.85;
+                b.vy = 0.95 + Math.random() * 1.25;
             } else {
-                // Lontaran tephra balistik melengkung ke langit dan lereng
-                b.delay = Math.random() * 2.4;
-                b.maxLife = 3.2 + Math.random() * 2.8;
-                const angle = Math.random() * Math.PI * 2;
-                const spread = 0.12 + Math.random() * 0.42;
+                b.delay = Math.random() * 2.2;
+                b.maxLife = 2.6 + Math.random() * 2.8;
+                const spread = 0.12 + Math.random() * 0.38;
                 b.vx = Math.cos(angle) * spread;
                 b.vz = Math.sin(angle) * spread;
-                b.vy = 0.75 + Math.random() * 1.10;
+                b.vy = 1.35 + Math.random() * 1.55;
             }
         }
 
-        // Siapkan semburan kolom abu piroklastik
+        // Siapkan semburan kolom abu piroklastik berkelanjutan
         const ashCount = this.ashData.length;
         for (let i = 0; i < ashCount; i++) {
             const a = this.ashData[i];
             a.active = false;
-            a.delay = Math.random() * 3.6;
             a.life = 0;
-            a.maxLife = 6.2 + Math.random() * 4.2;
 
             const angle = Math.random() * Math.PI * 2;
-            a.radialDirX = Math.cos(angle);
-            a.radialDirZ = Math.sin(angle);
+            const radialX = Math.cos(angle);
+            const radialZ = Math.sin(angle);
 
-            if (a.isCore) {
-                a.vy = 0.44 + Math.random() * 0.38;
-                a.vx = a.radialDirX * (0.02 + Math.random() * 0.05);
-                a.vz = a.radialDirZ * (0.02 + Math.random() * 0.05);
+            if (a.layerType === 0) {
+                a.delay = (i / (ashCount * 0.45)) * 2.2;
+                a.maxLife = 5.5 + Math.random() * 3.5;
+                a.vy = 0.58 + Math.random() * 0.38;
+                a.vx = radialX * (0.015 + Math.random() * 0.04);
+                a.vz = radialZ * (0.015 + Math.random() * 0.04);
+            } else if (a.layerType === 1) {
+                a.delay = 0.5 + Math.random() * 3.2;
+                a.maxLife = 7.0 + Math.random() * 4.5;
+                a.vy = 0.30 + Math.random() * 0.32;
+                a.vx = radialX * (0.08 + Math.random() * 0.20);
+                a.vz = radialZ * (0.08 + Math.random() * 0.20);
             } else {
-                a.vy = 0.22 + Math.random() * 0.28;
-                a.vx = a.radialDirX * (0.06 + Math.random() * 0.15);
-                a.vz = a.radialDirZ * (0.06 + Math.random() * 0.15);
+                a.delay = Math.random() * 2.0;
+                a.maxLife = 4.0 + Math.random() * 3.0;
+                a.vy = 0.12 + Math.random() * 0.15;
+                a.vx = radialX * (0.06 + Math.random() * 0.14);
+                a.vz = radialZ * (0.06 + Math.random() * 0.14);
             }
         }
     }
@@ -545,32 +701,39 @@ class SafeSiagaScrollExploration {
         if (this.isErupting) {
             this.eruptionElapsed += delta;
 
-            // 1. Kilatan cahaya termal kawah
+            // 1. Kilatan cahaya kawah
             if (this.eruptionLight) {
                 if (this.eruptionElapsed < 0.35) {
-                    this.eruptionLight.intensity = (this.eruptionElapsed / 0.35) * 16.0;
+                    this.eruptionLight.intensity = (this.eruptionElapsed / 0.35) * 20.0;
                 } else {
-                    const decay = Math.max(0, 1.0 - (this.eruptionElapsed - 0.35) / 5.0);
-                    this.eruptionLight.intensity = decay * 16.0;
+                    const decay = Math.max(0, 1.0 - (this.eruptionElapsed - 0.35) / 5.5);
+                    this.eruptionLight.intensity = decay * 20.0;
                 }
             }
 
-            // 2. Kilatan lava shader
+            // 2. Kilatan lava kawah
             if (this.lavaMaterial && this.lavaMaterial.uniforms) {
-                const blastPulse = Math.max(1.0, 1.0 + (1.0 - Math.min(1.0, this.eruptionElapsed / 3.0)) * 5.0);
+                const blastPulse = Math.max(1.0, 1.0 + (1.0 - Math.min(1.0, this.eruptionElapsed / 3.0)) * 6.0);
                 this.lavaMaterial.uniforms.uIntensity.value = blastPulse;
             }
 
-            // 3. Cincin gelombang kejut detonation
+            // 3. Gelombang kejut detonation ring
             if (this.eruptionShockRing) {
                 if (this.eruptionElapsed < 1.3) {
                     const prog = this.eruptionElapsed / 1.3;
-                    const scale = 0.3 + prog * 9.5;
+                    const scale = 0.3 + prog * 10.0;
                     this.eruptionShockRing.scale.set(scale, scale, scale);
-                    this.eruptionShockRing.material.opacity = (1.0 - prog) * 0.90;
+                    this.eruptionShockRing.material.opacity = (1.0 - prog) * 0.92;
                 } else {
                     this.eruptionShockRing.material.opacity = 0;
                 }
+            }
+
+            // 4. Simulasi Lava Meluber Pada Permukaan Gunung (Shader Surface Overflow)
+            if (this.volcanoUniforms) {
+                this.volcanoUniforms.uTime.value = time;
+                const flowProg = Math.min(1.0, this.eruptionElapsed / 2.2);
+                this.volcanoUniforms.uLavaFlow.value = flowProg;
             }
 
             if (this.eruptionElapsed >= this.eruptionDuration) {
@@ -581,6 +744,11 @@ class SafeSiagaScrollExploration {
             this.eruptionTimer -= delta;
             if (this.eruptionTimer <= 0) {
                 this.triggerEruption();
+            }
+
+            if (this.volcanoUniforms && this.volcanoUniforms.uLavaFlow.value > 0) {
+                this.volcanoUniforms.uTime.value = time;
+                this.volcanoUniforms.uLavaFlow.value = Math.max(0, this.volcanoUniforms.uLavaFlow.value - delta * 0.15);
             }
         }
 
@@ -595,7 +763,7 @@ class SafeSiagaScrollExploration {
             }
         }
 
-        // 4. Pergerakan lontaran lava pijar (RenderOrder 10)
+        // 5. Pergerakan Bom Lava & Air Mancur Magma Pijar Berkelanjutan
         if (this.bombParticles && this.bombData) {
             const positions = this.bombParticles.geometry.attributes.position.array;
             const colors = this.bombParticles.geometry.attributes.color.array;
@@ -606,6 +774,7 @@ class SafeSiagaScrollExploration {
                 if (!b.active) {
                     if (this.isErupting && this.eruptionElapsed >= b.delay) {
                         b.active = true;
+                        b.isGrounded = false;
                         positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.035;
                         positions[i * 3 + 1] = craterOrigin.y + 0.01;
                         positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.035;
@@ -616,38 +785,59 @@ class SafeSiagaScrollExploration {
                 }
 
                 b.life += delta;
-                if (b.life >= b.maxLife || (b.vy < 0 && positions[i * 3 + 1] < -0.10)) {
-                    b.active = false;
-                    positions[i * 3 + 1] = -999;
-                    continue;
+                if (b.life >= b.maxLife || positions[i * 3 + 1] < -0.10) {
+                    if (this.isErupting && b.isFountain) {
+                        b.life = 0;
+                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.035;
+                        positions[i * 3 + 1] = craterOrigin.y + 0.01;
+                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.035;
+                        const angle = Math.random() * Math.PI * 2;
+                        const spread = 0.05 + Math.random() * 0.14;
+                        b.vx = Math.cos(angle) * spread;
+                        b.vz = Math.sin(angle) * spread;
+                        b.vy = 0.95 + Math.random() * 1.25;
+                    } else {
+                        b.active = false;
+                        positions[i * 3 + 1] = -999;
+                        continue;
+                    }
                 }
 
-                // Gravitasi balistik
-                b.vy -= 0.62 * delta;
-                b.vx *= 0.996;
-                b.vz *= 0.996;
+                if (b.vy < 0 && positions[i * 3 + 1] < (craterOrigin.y - 0.16) && !b.isGrounded) {
+                    b.isGrounded = true;
+                    b.vx *= 0.35;
+                    b.vz *= 0.35;
+                }
 
-                positions[i * 3] += b.vx * delta;
-                positions[i * 3 + 1] += b.vy * delta;
-                positions[i * 3 + 2] += b.vz * delta;
-
-                // Pendinginan magma pijar bersinar terang
-                const lifeProg = b.life / b.maxLife;
-                if (lifeProg < 0.35) {
-                    colors[i * 3] = 2.4;
-                    colors[i * 3 + 1] = 1.9;
-                    colors[i * 3 + 2] = 0.9;
-                } else if (lifeProg < 0.70) {
-                    const t = (lifeProg - 0.35) / 0.35;
-                    colors[i * 3] = THREE.MathUtils.lerp(2.4, 1.5, t);
-                    colors[i * 3 + 1] = THREE.MathUtils.lerp(1.9, 0.60, t);
-                    colors[i * 3 + 2] = THREE.MathUtils.lerp(0.9, 0.08, t);
+                if (!b.isGrounded) {
+                    b.vy -= 1.15 * delta;
+                    b.vx *= 0.994;
+                    b.vz *= 0.994;
+                    positions[i * 3] += b.vx * delta;
+                    positions[i * 3 + 1] += b.vy * delta;
+                    positions[i * 3 + 2] += b.vz * delta;
                 } else {
-                    const t = (lifeProg - 0.70) / 0.30;
+                    positions[i * 3] += b.vx * delta * 0.4;
+                    positions[i * 3 + 1] -= 0.05 * delta;
+                    positions[i * 3 + 2] += b.vz * delta * 0.4;
+                }
+
+                const lifeProg = b.life / b.maxLife;
+                if (lifeProg < 0.25) {
+                    colors[i * 3] = 3.0;
+                    colors[i * 3 + 1] = 2.4;
+                    colors[i * 3 + 2] = 1.2;
+                } else if (lifeProg < 0.60) {
+                    const t = (lifeProg - 0.25) / 0.35;
+                    colors[i * 3] = THREE.MathUtils.lerp(3.0, 1.8, t);
+                    colors[i * 3 + 1] = THREE.MathUtils.lerp(2.4, 0.70, t);
+                    colors[i * 3 + 2] = THREE.MathUtils.lerp(1.2, 0.08, t);
+                } else {
+                    const t = (lifeProg - 0.60) / 0.40;
                     const fade = 1.0 - t;
-                    colors[i * 3] = THREE.MathUtils.lerp(1.5, 0.8, t) * fade;
-                    colors[i * 3 + 1] = 0.35 * fade;
-                    colors[i * 3 + 2] = 0.04 * fade;
+                    colors[i * 3] = THREE.MathUtils.lerp(1.8, 0.65, t) * fade;
+                    colors[i * 3 + 1] = 0.20 * fade;
+                    colors[i * 3 + 2] = 0.02 * fade;
                 }
             }
 
@@ -655,7 +845,7 @@ class SafeSiagaScrollExploration {
             this.bombParticles.geometry.attributes.color.needsUpdate = true;
         }
 
-        // 5. Pergerakan kepulan abu piroklastik (Shader-driven organic cauliflower)
+        // 6. Pergerakan Kolom Awan Abu Vulkanik 3 Lapisan (Shader-Driven)
         if (this.ashParticles && this.ashData) {
             const positions = this.ashParticles.geometry.attributes.position.array;
             const angles = this.ashParticles.geometry.attributes.aAngle.array;
@@ -668,9 +858,9 @@ class SafeSiagaScrollExploration {
                 if (!a.active) {
                     if (this.isErupting && this.eruptionElapsed >= a.delay) {
                         a.active = true;
-                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.04;
+                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.035;
                         positions[i * 3 + 1] = craterOrigin.y;
-                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.04;
+                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.035;
                     } else {
                         positions[i * 3 + 1] = -999;
                         continue;
@@ -679,9 +869,16 @@ class SafeSiagaScrollExploration {
 
                 a.life += delta;
                 if (a.life >= a.maxLife) {
-                    a.active = false;
-                    positions[i * 3 + 1] = -999;
-                    continue;
+                    if (this.isErupting && a.layerType === 0) {
+                        a.life = 0;
+                        positions[i * 3] = craterOrigin.x + (Math.random() - 0.5) * 0.035;
+                        positions[i * 3 + 1] = craterOrigin.y;
+                        positions[i * 3 + 2] = craterOrigin.z + (Math.random() - 0.5) * 0.035;
+                    } else {
+                        a.active = false;
+                        positions[i * 3 + 1] = -999;
+                        continue;
+                    }
                 }
 
                 const lifeProg = a.life / a.maxLife;
@@ -691,16 +888,16 @@ class SafeSiagaScrollExploration {
                 angles[i] = a.angle;
 
                 positions[i * 3 + 1] += a.vy * delta;
-                const expansionMult = 1.0 + Math.min(2.5, (positions[i * 3 + 1] - craterOrigin.y) * 1.5);
+                const heightFromCrater = positions[i * 3 + 1] - craterOrigin.y;
+                const expansionMult = 1.0 + Math.min(3.2, heightFromCrater * 1.8);
                 positions[i * 3] += (a.vx * expansionMult + Math.sin(time * 0.8 + i) * 0.02) * delta;
                 positions[i * 3 + 2] += (a.vz * expansionMult + Math.cos(time * 0.7 + i) * 0.02) * delta;
 
-                const heightFromCrater = positions[i * 3 + 1] - craterOrigin.y;
-                const thermalGlow = Math.max(0.0, 1.0 - heightFromCrater * 2.8);
+                const thermalGlow = Math.max(0.0, 1.0 - heightFromCrater * 2.5);
 
-                colors[i * 3] = THREE.MathUtils.lerp(0.80, 1.25, thermalGlow);
-                colors[i * 3 + 1] = THREE.MathUtils.lerp(0.78, 0.85, thermalGlow);
-                colors[i * 3 + 2] = THREE.MathUtils.lerp(0.80, 0.45, thermalGlow);
+                colors[i * 3] = THREE.MathUtils.lerp(0.35, 1.45, thermalGlow);
+                colors[i * 3 + 1] = THREE.MathUtils.lerp(0.32, 0.85, thermalGlow);
+                colors[i * 3 + 2] = THREE.MathUtils.lerp(0.30, 0.35, thermalGlow);
             }
 
             this.ashParticles.geometry.attributes.position.needsUpdate = true;
@@ -778,13 +975,133 @@ class SafeSiagaScrollExploration {
             updateProgress();
         }, undefined, () => updateProgress());
 
-        const darkVolcanoTex = textureLoader.load('volcano/text2.jpg', (tex) => { tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = false; });
+        const darkVolcanoTex = textureLoader.load('volcano/text2.jpg', (tex) => { 
+            tex.colorSpace = THREE.SRGBColorSpace; 
+            tex.flipY = false; 
+        });
+
+        const rockyLavaTex = textureLoader.load('volcano/rocky_lava_texture.png');
+        rockyLavaTex.wrapS = THREE.RepeatWrapping;
+        rockyLavaTex.wrapT = THREE.RepeatWrapping;
+        rockyLavaTex.repeat.set(4.0, 4.0);
+        rockyLavaTex.colorSpace = THREE.SRGBColorSpace;
+        this.rockyLavaTex = rockyLavaTex;
+
+        this.volcanoUniforms = {
+            uLavaFlow: { value: 0.0 },
+            uTime: { value: 0.0 },
+            uLavaTex: { value: rockyLavaTex }
+        };
+
+        const volcanoMat = new THREE.MeshStandardMaterial({ 
+            map: darkVolcanoTex, 
+            roughness: 0.86, 
+            metalness: 0.06, 
+            color: new THREE.Color(0.95, 0.95, 0.95) 
+        });
+
+        volcanoMat.onBeforeCompile = (shader) => {
+            shader.uniforms.uLavaFlow = this.volcanoUniforms.uLavaFlow;
+            shader.uniforms.uTime = this.volcanoUniforms.uTime;
+            shader.uniforms.uLavaTex = this.volcanoUniforms.uLavaTex;
+
+            shader.fragmentShader = shader.fragmentShader.replace(
+                '#include <common>',
+                `#include <common>
+                uniform float uLavaFlow;
+                uniform float uTime;
+                uniform sampler2D uLavaTex;
+                `
+            );
+
+            shader.fragmentShader = shader.fragmentShader.replace(
+                '#include <emissivemap_fragment>',
+                `#include <emissivemap_fragment>
+                #ifdef USE_MAP
+                if (uLavaFlow > 0.001) {
+                    vec2 craterUV = vec2(0.53, 0.49);
+                    vec2 delta = vMapUv - craterUV;
+                    float dist = length(delta);
+                    float ang = atan(delta.y, delta.x);
+                    
+                    // 1. Danau Magma Kawah Inti (Caldera Core Lake)
+                    float calderaMask = 1.0 - smoothstep(0.012, 0.042, dist);
+                    vec2 calderaUv = vMapUv * 26.0 + vec2(sin(uTime * 1.8 + dist * 40.0) * 0.04, cos(uTime * 1.4) * 0.04);
+                    vec4 calderaTex = texture2D(uLavaTex, calderaUv);
+                    
+                    // 2. Aliran Lava Meluber Menuruni Lereng (Braided Lava River Channels)
+                    // Sungai 1: Menuruni lereng depan kiri (lembah utama menghadap kamera)
+                    float meander1 = sin(dist * 38.0) * 0.14 + cos(dist * 75.0) * 0.06;
+                    float diff1 = abs(ang - (-1.85) + meander1);
+                    diff1 = min(diff1, 6.28318 - diff1);
+                    float width1 = 0.045 + dist * 0.16;
+                    float river1 = 1.0 - smoothstep(width1 * 0.25, width1, diff1);
+                    float reach1 = smoothstep(uLavaFlow * 0.34, uLavaFlow * 0.34 - 0.04, dist);
+                    float bank1 = exp(-diff1 * 24.0) * 0.5;
+                    float stream1 = (river1 + bank1) * reach1;
+                    
+                    // Sungai 2: Cabang lereng depan tengah-kanan
+                    float meander2 = sin(dist * 42.0 + 1.2) * 0.12;
+                    float diff2 = abs(ang - (-1.35) + meander2);
+                    diff2 = min(diff2, 6.28318 - diff2);
+                    float width2 = 0.040 + dist * 0.14;
+                    float river2 = 1.0 - smoothstep(width2 * 0.20, width2, diff2);
+                    float reach2 = smoothstep(uLavaFlow * 0.28, uLavaFlow * 0.28 - 0.04, dist);
+                    float bank2 = exp(-diff2 * 24.0) * 0.5;
+                    float stream2 = (river2 + bank2) * reach2;
+                    
+                    // Sungai 3: Cabang lereng kanan depan
+                    float meander3 = cos(dist * 35.0 - 0.8) * 0.13;
+                    float diff3 = abs(ang - (-0.75) + meander3);
+                    diff3 = min(diff3, 6.28318 - diff3);
+                    float width3 = 0.042 + dist * 0.15;
+                    float river3 = 1.0 - smoothstep(width3 * 0.20, width3, diff3);
+                    float reach3 = smoothstep(uLavaFlow * 0.32, uLavaFlow * 0.32 - 0.04, dist);
+                    float bank3 = exp(-diff3 * 24.0) * 0.5;
+                    float stream3 = (river3 + bank3) * reach3;
+                    
+                    // Sungai 4: Aliran lereng samping barat
+                    float meander4 = sin(dist * 30.0 + 2.0) * 0.15;
+                    float diff4 = abs(ang - 2.20 + meander4);
+                    diff4 = min(diff4, 6.28318 - diff4);
+                    float width4 = 0.040 + dist * 0.14;
+                    float river4 = 1.0 - smoothstep(width4 * 0.22, width4, diff4);
+                    float reach4 = smoothstep(uLavaFlow * 0.24, uLavaFlow * 0.24 - 0.04, dist);
+                    float bank4 = exp(-diff4 * 24.0) * 0.5;
+                    float stream4 = (river4 + bank4) * reach4;
+                    
+                    float allStreams = max(max(stream1, stream2), max(stream3, stream4));
+                    
+                    // 3. Tekstur Aliran Mengalir Menuruni Lereng (Downhill Flowing Molten Crust)
+                    vec2 streamUv = vec2(ang * 3.5, dist * 24.0 - uTime * 0.32);
+                    vec4 streamLava = texture2D(uLavaTex, streamUv);
+                    
+                    // Inti aliran berpendar membara, kerak basalt mendingin di tepian
+                    float moltenCore = smoothstep(0.20, 0.80, streamLava.r) * allStreams;
+                    float totalLava = max(calderaMask, moltenCore) * uLavaFlow;
+                    
+                    if (totalLava > 0.01) {
+                        // Gradasi warna magma: Putih keemasan (sangat panas) -> Kuning oranye -> Merah pijar membara
+                        vec3 coreFire = mix(vec3(1.0, 0.22, 0.02), vec3(1.0, 0.88, 0.35), streamLava.r);
+                        vec3 hotWhite = mix(coreFire, vec3(1.0, 0.98, 0.85), smoothstep(0.70, 0.98, streamLava.r) * (calderaMask + allStreams));
+                        totalEmissiveRadiance += hotWhite * totalLava * 3.2;
+                    }
+                }
+                #endif
+                `
+            );
+        };
+
         gltfLoader.load('volcano/volcano_island.glb', (gltf) => {
-            gltf.scene.traverse((c) => { if (c.isMesh && c.material) c.material = new THREE.MeshStandardMaterial({ map: darkVolcanoTex, roughness: 0.88, metalness: 0.04, color: new THREE.Color(0.92, 0.92, 0.92) }); });
+            gltf.scene.traverse((c) => { 
+                if (c.isMesh) {
+                    c.material = volcanoMat;
+                    this.volcanoMesh = c;
+                }
+            });
             this.volcanoGroup.add(gltf.scene);
             updateProgress();
         }, undefined, () => updateProgress());
-
         gltfLoader.load('volcano/boat.glb', (gltf) => {
             this.boat = gltf.scene;
             this.boat.position.copy(this.baseBoatPos);
