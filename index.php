@@ -424,6 +424,15 @@ if ($conn && !$conn->connect_error) {
     <!-- Actions: Ambient Audio Toggle & Quick Skip -->
     <div class="flex items-center gap-2 sm:gap-3">
       <!-- Ambient Audio Toggle Button -->
+      <!-- Volcanic Eruption Controller Button (Every 1 Minute & Manual Trigger) -->
+      <button id="btn-eruption-trigger" type="button" onclick="window.triggerVolcanicEruption && window.triggerVolcanicEruption(event)" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;" class="relative z-[1000001] pointer-events-auto cursor-pointer group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-orange-500/40 bg-slate-950/80 hover:bg-orange-600 hover:text-white text-orange-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md shadow-lg whitespace-nowrap select-none active:scale-95" title="Simulasi Erupsi Kawah Gunung Api (Otomatis Setiap 1 Menit - Klik untuk Picu Sekarang)">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+        </span>
+        <span id="eruption-timer-text" class="pointer-events-none">Erupsi: 00:59</span>
+      </button>
+
       <button id="btn-splash-audio" type="button" onclick="window.toggleSplashAudio && window.toggleSplashAudio(event)" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;" class="relative z-[1000001] pointer-events-auto cursor-pointer group flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/20 bg-slate-950/80 hover:bg-white hover:text-slate-950 text-slate-200 text-[10.5px] sm:text-xs font-semibold tracking-wide transition-all duration-300 backdrop-blur-md shadow-lg whitespace-nowrap select-none active:scale-95" title="Aktifkan Suara Alam (Ombak Laut, Angin Gunung & Gemuruh Kawah)" aria-label="Suara Alam Vulkanik">
         <span id="splash-audio-icon" class="pointer-events-none material-symbols-outlined text-xs sm:text-sm transition-transform group-hover:scale-110">volume_off</span>
         <span id="splash-audio-text" class="pointer-events-none hidden sm:inline">Audio: Nonaktif</span>
@@ -627,6 +636,105 @@ if ($conn && !$conn->connect_error) {
     }
 
     let lastToggleTimestamp = 0;
+    // -------------------------------------------------------------
+    // Suara Erupsi Vulkanik Autentik (Ledakan Shockwave & Deru Magma)
+    // Berdasarkan dinamika erupsi Fuego (BBC Earth Science)
+    // -------------------------------------------------------------
+    window.playVolcanicEruptionSound = function() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      if (!masterGain) {
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.75, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+
+      const now = audioCtx.currentTime;
+
+      // 1. Ledakan Gelombang Kejut Awal (Detonating Shockwave Boom - Sub-Bass Punch)
+      const boomOsc = audioCtx.createOscillator();
+      const boomGain = audioCtx.createGain();
+      boomOsc.type = 'triangle';
+      boomOsc.frequency.setValueAtTime(145, now);
+      boomOsc.frequency.exponentialRampToValueAtTime(26, now + 1.4);
+
+      boomGain.gain.setValueAtTime(0.001, now);
+      boomGain.gain.exponentialRampToValueAtTime(0.95, now + 0.035);
+      boomGain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+
+      boomOsc.connect(boomGain);
+      boomGain.connect(masterGain);
+      boomOsc.start(now);
+      boomOsc.stop(now + 2.6);
+
+      // 2. Deru Kolom Gas & Abu Bertekanan Tinggi (High-Pressure Jet Blast Roar)
+      const bufferSize = Math.floor(audioCtx.sampleRate * 6.5);
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * 0.85;
+      }
+      const noiseSource = audioCtx.createBufferSource();
+      noiseSource.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(850, now);
+      filter.frequency.exponentialRampToValueAtTime(160, now + 5.0);
+      filter.Q.setValueAtTime(3.2, now);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.001, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.75, now + 0.12);
+      noiseGain.gain.exponentialRampToValueAtTime(0.30, now + 2.5);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 6.2);
+
+      noiseSource.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noiseSource.start(now);
+
+      // 3. Gemuruh Seismik Subterranean Surge
+      if (rumbleGain) {
+        rumbleGain.gain.cancelScheduledValues(now);
+        rumbleGain.gain.setValueAtTime(0.85, now);
+        rumbleGain.gain.exponentialRampToValueAtTime(0.18, now + 7.5);
+      }
+
+      // 4. Gemeretak Lontaran Bom Lava Piroklastik (Crackle & Clatter)
+      for (let k = 0; k < 14; k++) {
+        const popDelay = 0.35 + Math.random() * 3.8;
+        setTimeout(() => {
+          if (typeof triggerMagmaBubble === 'function') {
+            triggerMagmaBubble(1.0);
+          }
+        }, popDelay * 1000);
+      }
+    };
+
+    // Unlock AudioContext pada interaksi pertama pengguna
+    function unlockAudioOnFirstInteraction() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass && !audioCtx) {
+        audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+      window.removeEventListener('click', unlockAudioOnFirstInteraction);
+      window.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+      window.removeEventListener('keydown', unlockAudioOnFirstInteraction);
+    }
+    window.addEventListener('click', unlockAudioOnFirstInteraction, { once: true });
+    window.addEventListener('touchstart', unlockAudioOnFirstInteraction, { once: true });
+    window.addEventListener('keydown', unlockAudioOnFirstInteraction, { once: true });
+
     window.toggleSplashAudio = function(e) {
       if (e) {
         if (typeof e.preventDefault === 'function') e.preventDefault();
